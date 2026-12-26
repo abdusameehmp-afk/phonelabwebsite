@@ -234,6 +234,11 @@
   function safeImgUrl(url) {
     const clean = String(url || '').trim();
     if (!clean) return '';
+    // Auto-convert Google Drive share/viewer links to a direct thumbnail image URL
+    const gdFileMatch = clean.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (gdFileMatch) return 'https://drive.google.com/thumbnail?id=' + gdFileMatch[1] + '&sz=w1000';
+    const gdIdMatch = clean.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+    if (gdIdMatch) return 'https://drive.google.com/thumbnail?id=' + gdIdMatch[1] + '&sz=w1000';
     if (/^https?:\/\//i.test(clean) || clean.startsWith('assets/')) return clean;
     return '';
   }
