@@ -265,6 +265,25 @@
           </div>
         </div>
 
+        <!-- Current Live Theme & Animation Quick Bar -->
+        <div id="overviewThemeCard" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3 min-w-0">
+            <div id="ovThemeSwatches" class="flex items-center -space-x-1.5 shrink-0"></div>
+            <div class="min-w-0 text-xs">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-sm text-slate-900" id="ovThemeName">Default — Phone Lab Blue</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold uppercase tracking-wide">
+                  <span class="w-1.5 h-1.5 rounded-full bg-green-600 animate-pulse"></span> Live on Site
+                </span>
+              </div>
+              <div id="ovThemeMeta" class="text-[11px] text-slate-500 mt-0.5 truncate">Animation: Subtle · Size: Large · Cards: Elevated</div>
+            </div>
+          </div>
+          <button type="button" id="ovChangeThemeBtn" class="inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shrink-0 whitespace-nowrap">
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i> Change Theme &amp; Animation
+          </button>
+        </div>
+
         <div class="grid lg:grid-cols-3 gap-5">
           <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
             <h2 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-brand-700"></i> Breakdown by Action Type</h2>
@@ -515,15 +534,47 @@
             </div>
           </div>
 
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div id="themeStudioCard" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-700"></i> Event Theme &amp; Animation Studio</h2>
-                <p class="text-xs text-slate-500">Pick a festive preset or customize full colors &amp; animations using JSON (updates every section live!).</p>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-700"></i> Event Theme &amp; Animation Studio</h2>
+                  <span id="themeDirtyBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold uppercase tracking-wide">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-600"></span> Live
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Pick a theme or change any option below — preview &amp; JSON update instantly, then click <strong>Publish Theme Live</strong>.</p>
               </div>
-              <div class="flex gap-2">
-                <button type="button" id="loadPresetJsonBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Load Preset JSON</button>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="loadPresetJsonBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Reset to Preset</button>
                 <button type="button" id="copyThemeJsonBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Copy JSON</button>
+                <button type="button" id="publishThemeBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition shadow-sm">
+                  <i data-lucide="zap" class="w-3.5 h-3.5"></i> Publish Theme Live
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Theme Preview (updates instantly on every change) -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-inner">
+              <div id="pvTopBar" class="px-4 py-1.5 text-white text-[11px] font-semibold flex items-center justify-between gap-2 transition-colors">
+                <span class="truncate">Phone Lab · Live Preview</span>
+                <span id="pvAnimTag" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase shrink-0">subtle</span>
+              </div>
+              <div id="pvBanner" class="px-4 py-1.5 text-center text-[11px] font-bold transition-colors"></div>
+              <div id="pvHero" class="p-4 flex flex-wrap items-center justify-between gap-3 transition-all">
+                <div class="space-y-1 min-w-0">
+                  <div class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
+                    <span id="pvThemeLabel">Default — Phone Lab Blue</span>
+                    <span id="pvGlyphs" class="text-base leading-none"></span>
+                  </div>
+                  <div id="pvMeta" class="text-[11px] text-slate-600">Font: large · Card: elevated · Radius: rounded · Spacing: spacious</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <div id="pvSampleCard" class="px-3 py-1.5 bg-white border border-slate-200 text-[11px] font-bold text-slate-800 transition-all">
+                    Sample Card
+                  </div>
+                  <span id="pvCta" class="px-3 py-1.5 text-white text-[11px] font-bold shadow-sm transition-all">Book Repair</span>
+                </div>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -591,7 +642,10 @@
               </div>
             </div>
             <div class="text-xs">
-              <label for="setCustomThemeJson" class="block font-bold text-slate-700 mb-1">Custom Theme JSON (paste preset JSON to style all sections &amp; particles)</label>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="setCustomThemeJson" class="block font-bold text-slate-700">Custom Theme JSON (auto-updates live when you change options above)</label>
+                <span id="themeJsonStatus" class="text-[10px] font-bold text-green-700"></span>
+              </div>
               <textarea id="setCustomThemeJson" rows="4" spellcheck="false" placeholder='{"topBarBg":"#78350f","accent":"#b45309","heroA":"#fffbeb","heroB":"#fef3c7","ctaBg":"#b45309","bannerBg":"#d97706","sectionAltBg":"#fffbeb","particleGlyphs":["🌼","🌺","✨"],"particleCount":12,"particleSpeed":7}'
                 class="w-full px-3 py-2 font-mono text-[11px] border border-slate-300 rounded-xl bg-slate-50"></textarea>
             </div>
@@ -1692,6 +1746,8 @@
         if (staffBr) {
           staffBr.innerHTML = '<option value="">All Branches (Owner/Staff)</option>' + (st.branches || []).map(b => `<option value="${esc(b.id)}">${esc(b.titleEn)}</option>`).join('');
         }
+        renderOverviewThemeCard();
+        updateThemePreview();
       }
 
       function openBranchEditor(editId) {
@@ -1941,6 +1997,167 @@
         } catch (err) { showToast(err.message, true); }
       });
 
+      function getSavedActiveTokens() {
+        const st = cache.settings || S.DEFAULT_SETTINGS;
+        const themeId = st.activeTheme || 'default';
+        const base = S.THEME_PRESETS[themeId] || S.THEME_PRESETS.default || {};
+        const custom = (st.customThemeJson && typeof st.customThemeJson === 'object') ? st.customThemeJson : {};
+        return Object.assign({}, base, custom, {
+          animationMode: st.animationMode || custom.animationMode || base.animationMode || 'subtle'
+        });
+      }
+
+      function renderOverviewThemeCard() {
+        const card = document.getElementById('overviewThemeCard');
+        if (!card) return;
+        const st = cache.settings || S.DEFAULT_SETTINGS;
+        const themeId = st.activeTheme || 'default';
+        const themeDef = (S.EVENT_THEMES || []).find(t => t.id === themeId);
+        const tokens = getSavedActiveTokens();
+        const glyphs = Array.isArray(tokens.particleGlyphs) ? tokens.particleGlyphs.join(' ') : '';
+        document.getElementById('ovThemeName').textContent = (themeDef ? themeDef.label : themeId) + (glyphs ? ' ' + glyphs : '');
+        const bannerBit = st.eventBannerEn ? ` · Banner: "${st.eventBannerEn}"` : '';
+        document.getElementById('ovThemeMeta').textContent =
+          `Animation: ${tokens.animationMode} · Size: ${tokens.fontScale || 'large'} · Cards: ${tokens.cardStyle || 'elevated'} · Corners: ${tokens.radiusMode || 'rounded'} · Spacing: ${tokens.spacingMode || 'spacious'}${bannerBit}`;
+        const sw = [tokens.topBarBg, tokens.accent, tokens.ctaBg, tokens.bannerBg, tokens.heroA].filter(Boolean);
+        document.getElementById('ovThemeSwatches').innerHTML = sw.map(c =>
+          `<span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:${esc(c)}"></span>`
+        ).join('');
+      }
+
+      function getEditorThemeTokens() {
+        const themeId = document.getElementById('setTheme').value || 'default';
+        const base = S.THEME_PRESETS[themeId] || S.THEME_PRESETS.default || {};
+        let custom = {};
+        let valid = true;
+        let errMsg = '';
+        const raw = document.getElementById('setCustomThemeJson').value.trim();
+        if (raw) {
+          try {
+            const p = JSON.parse(raw);
+            if (!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('Must be a JSON object.');
+            custom = p;
+          } catch (err) {
+            valid = false;
+            errMsg = err.message;
+          }
+        }
+        const merged = Object.assign({}, base, custom, {
+          animationMode: document.getElementById('setAnimMode').value || custom.animationMode || base.animationMode || 'subtle',
+          fontScale: document.getElementById('advFontScale').value || custom.fontScale || base.fontScale || 'large',
+          cardStyle: document.getElementById('advCardStyle').value || custom.cardStyle || base.cardStyle || 'elevated',
+          radiusMode: document.getElementById('advRadiusMode').value || custom.radiusMode || base.radiusMode || 'rounded',
+          spacingMode: document.getElementById('advSpacingMode').value || custom.spacingMode || base.spacingMode || 'spacious',
+          particleSize: Number(document.getElementById('advParticleSize').value) || custom.particleSize || base.particleSize || 24
+        });
+        return { themeId, merged, custom, valid, errMsg };
+      }
+
+      function updateThemeDirtyBadge() {
+        const badge = document.getElementById('themeDirtyBadge');
+        if (!badge) return;
+        const st = cache.settings || S.DEFAULT_SETTINGS;
+        const curTheme = document.getElementById('setTheme').value || 'default';
+        const curAnim = document.getElementById('setAnimMode').value || 'subtle';
+        const curBen = document.getElementById('setEventBannerEn').value.trim();
+        const curBml = document.getElementById('setEventBannerMl').value.trim();
+        const { merged, valid } = getEditorThemeTokens();
+        const saved = getSavedActiveTokens();
+        const norm = obj => {
+          const out = {};
+          Object.keys(obj || {}).sort().forEach(k => { out[k] = obj[k]; });
+          return JSON.stringify(out);
+        };
+        const same = valid &&
+          curTheme === (st.activeTheme || 'default') &&
+          curAnim === (st.animationMode || 'subtle') &&
+          curBen === (st.eventBannerEn || '') &&
+          curBml === (st.eventBannerMl || '') &&
+          norm(merged) === norm(saved);
+        if (same) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold uppercase tracking-wide';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-600"></span> Live';
+        } else {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wide';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Unsaved changes';
+        }
+      }
+
+      function updateThemePreview() {
+        const { themeId, merged, valid, errMsg } = getEditorThemeTokens();
+        const statusEl = document.getElementById('themeJsonStatus');
+        if (statusEl) {
+          if (!document.getElementById('setCustomThemeJson').value.trim()) {
+            statusEl.textContent = 'Using preset defaults';
+            statusEl.className = 'text-[10px] font-semibold text-slate-500';
+          } else if (valid) {
+            statusEl.textContent = 'Valid JSON';
+            statusEl.className = 'text-[10px] font-bold text-green-700';
+          } else {
+            statusEl.textContent = 'Invalid JSON: ' + errMsg;
+            statusEl.className = 'text-[10px] font-bold text-rose-600';
+          }
+        }
+        const topBar = document.getElementById('pvTopBar');
+        const banner = document.getElementById('pvBanner');
+        const hero = document.getElementById('pvHero');
+        const card = document.getElementById('pvSampleCard');
+        const cta = document.getElementById('pvCta');
+        if (!topBar || !hero) return;
+
+        topBar.style.backgroundColor = merged.topBarBg || '#1e3a8a';
+        document.getElementById('pvAnimTag').textContent = merged.animationMode || 'subtle';
+
+        const bannerTxt = document.getElementById('setEventBannerEn').value.trim() || document.getElementById('setEventBannerMl').value.trim();
+        if (bannerTxt) {
+          banner.textContent = bannerTxt;
+          banner.style.backgroundColor = merged.bannerBg || '#1d4ed8';
+          banner.style.color = merged.bannerText || '#ffffff';
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        hero.style.background = `linear-gradient(135deg, ${merged.heroA || '#eff6ff'}, #ffffff, ${merged.heroB || '#f0f9ff'})`;
+        const themeDef = (S.EVENT_THEMES || []).find(t => t.id === themeId);
+        document.getElementById('pvThemeLabel').textContent = themeDef ? themeDef.label : themeId;
+        document.getElementById('pvGlyphs').textContent = Array.isArray(merged.particleGlyphs) ? merged.particleGlyphs.join(' ') : '';
+        document.getElementById('pvMeta').textContent =
+          `Font: ${merged.fontScale} · Card: ${merged.cardStyle} · Radius: ${merged.radiusMode} · Spacing: ${merged.spacingMode} · Particles: ${merged.particleCount || 0} (${merged.particleSize}px)`;
+
+        const rad = merged.radiusMode === 'pill' ? '9999px' : (merged.radiusMode === 'sharp' ? '4px' : '12px');
+        cta.style.backgroundColor = merged.ctaBg || '#1d4ed8';
+        cta.style.borderRadius = rad;
+        card.style.borderRadius = rad;
+        card.style.borderColor = merged.cardStyle === 'bold-border' ? (merged.accent || '#1d4ed8') : '#e2e8f0';
+        card.style.borderWidth = merged.cardStyle === 'bold-border' ? '2px' : '1px';
+        card.style.backgroundColor = merged.cardStyle === 'glass' ? 'rgba(255,255,255,0.75)' : (merged.cardTint || '#ffffff');
+        card.style.boxShadow = merged.cardStyle === 'clean' ? 'none' : '0 6px 18px -10px rgba(15,23,42,0.28)';
+
+        updateThemeDirtyBadge();
+      }
+
+      function patchThemeJsonKey(key, value) {
+        const ta = document.getElementById('setCustomThemeJson');
+        const themeId = document.getElementById('setTheme').value || 'default';
+        const base = S.THEME_PRESETS[themeId] || S.THEME_PRESETS.default || {};
+        let obj = null;
+        const raw = ta.value.trim();
+        if (raw) {
+          try {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object' && !Array.isArray(p)) obj = p;
+          } catch (e) { /* keep raw textarea if user is mid-edit */ }
+        } else {
+          obj = Object.assign({}, base);
+        }
+        if (obj) {
+          obj[key] = value;
+          ta.value = JSON.stringify(obj, null, 2);
+        }
+        updateThemePreview();
+      }
+
       function syncThemeControlsFromObj(obj) {
         if (!obj || typeof obj !== 'object') return;
         if (obj.animationMode) document.getElementById('setAnimMode').value = obj.animationMode;
@@ -1950,6 +2167,76 @@
         if (obj.spacingMode) document.getElementById('advSpacingMode').value = obj.spacingMode;
         if (obj.particleSize) document.getElementById('advParticleSize').value = Number(obj.particleSize) || 24;
       }
+
+      document.getElementById('ovChangeThemeBtn').addEventListener('click', () => {
+        switchTab('settings');
+        setTimeout(() => {
+          const card = document.getElementById('themeStudioCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      });
+
+      document.getElementById('setTheme').addEventListener('change', (e) => {
+        const th = e.target.value;
+        if (th !== 'custom' && S.THEME_PRESETS[th]) {
+          const preset = S.THEME_PRESETS[th];
+          document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
+          syncThemeControlsFromObj(preset);
+        }
+        updateThemePreview();
+      });
+      document.getElementById('setAnimMode').addEventListener('change', e => patchThemeJsonKey('animationMode', e.target.value));
+      document.getElementById('advFontScale').addEventListener('change', e => patchThemeJsonKey('fontScale', e.target.value));
+      document.getElementById('advCardStyle').addEventListener('change', e => patchThemeJsonKey('cardStyle', e.target.value));
+      document.getElementById('advRadiusMode').addEventListener('change', e => patchThemeJsonKey('radiusMode', e.target.value));
+      document.getElementById('advSpacingMode').addEventListener('change', e => patchThemeJsonKey('spacingMode', e.target.value));
+      document.getElementById('advParticleSize').addEventListener('input', e => {
+        const n = Math.min(44, Math.max(14, Number(e.target.value) || 24));
+        patchThemeJsonKey('particleSize', n);
+      });
+      document.getElementById('setEventBannerEn').addEventListener('input', updateThemePreview);
+      document.getElementById('setEventBannerMl').addEventListener('input', updateThemePreview);
+      document.getElementById('setCustomThemeJson').addEventListener('input', () => {
+        const raw = document.getElementById('setCustomThemeJson').value.trim();
+        if (raw) {
+          try {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object' && !Array.isArray(p)) syncThemeControlsFromObj(p);
+          } catch (e) {}
+        }
+        updateThemePreview();
+      });
+
+      document.getElementById('publishThemeBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('publishThemeBtn');
+        const { themeId, valid, errMsg, custom } = getEditorThemeTokens();
+        if (!valid) return showToast('Fix invalid Theme JSON first: ' + errMsg, true);
+        const parsedThemeJson = Object.assign({}, custom, {
+          animationMode: document.getElementById('setAnimMode').value || 'subtle',
+          fontScale: document.getElementById('advFontScale').value || 'large',
+          cardStyle: document.getElementById('advCardStyle').value || 'elevated',
+          radiusMode: document.getElementById('advRadiusMode').value || 'rounded',
+          spacingMode: document.getElementById('advSpacingMode').value || 'spacious',
+          particleSize: Number(document.getElementById('advParticleSize').value) || 24
+        });
+        const next = Object.assign({}, cache.settings, {
+          activeTheme: themeId,
+          animationMode: document.getElementById('setAnimMode').value || 'subtle',
+          eventBannerEn: document.getElementById('setEventBannerEn').value.trim(),
+          eventBannerMl: document.getElementById('setEventBannerMl').value.trim(),
+          customThemeJson: parsedThemeJson
+        });
+        btn.disabled = true;
+        try {
+          await S.saveSettingsCloud(next);
+          await syncFromCloud();
+          showToast('Theme & animation published live!');
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
 
       function buildThemeGuidePayload() {
         return {
@@ -2014,7 +2301,8 @@
         const preset = S.THEME_PRESETS[th] || S.THEME_PRESETS.default;
         document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
         syncThemeControlsFromObj(preset);
-        showToast('Preset loaded — click Save to apply live');
+        updateThemePreview();
+        showToast('Preset loaded — click Publish Theme Live to apply');
       });
       document.getElementById('copyThemeJsonBtn').addEventListener('click', () => {
         const txt = document.getElementById('setCustomThemeJson').value;
@@ -2064,7 +2352,8 @@
           document.getElementById('setCustomThemeJson').value = JSON.stringify(themeObj, null, 2);
           document.getElementById('setTheme').value = 'custom';
           syncThemeControlsFromObj(themeObj);
-          showToast(`Imported ${file.name} — click Save to publish live`);
+          updateThemePreview();
+          showToast(`Imported ${file.name} — click Publish Theme Live to apply`);
         } catch (err) {
           showToast('Import failed: ' + err.message, true);
         }
@@ -2250,6 +2539,7 @@
         if (rawTheme) {
           try { parsedThemeJson = JSON.parse(rawTheme); } catch (jsonErr) { return showToast('Invalid Theme JSON: ' + jsonErr.message, true); }
         }
+        parsedThemeJson.animationMode = document.getElementById('setAnimMode').value || 'subtle';
         parsedThemeJson.fontScale = document.getElementById('advFontScale').value || 'large';
         parsedThemeJson.cardStyle = document.getElementById('advCardStyle').value || 'elevated';
         parsedThemeJson.radiusMode = document.getElementById('advRadiusMode').value || 'rounded';
