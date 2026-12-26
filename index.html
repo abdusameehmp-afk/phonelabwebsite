@@ -24,8 +24,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=5"></script>
-  <script src="assets/store.js?v=5"></script>
+  <script src="assets/supabase-config.js?v=6"></script>
+  <script src="assets/store.js?v=6"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -63,25 +63,25 @@
     .faq-item.open .faq-chevron { transform: rotate(180deg); }
     .faq-chevron { transition: transform 0.2s ease; }
 
-    /* Event / Festival Themes (live-controlled from Admin -> Site & Branches) */
-    :root { --theme-bar: #1e3a8a; --theme-accent: #1d4ed8; --theme-hero-a: #eff6ff; --theme-hero-b: #f0f9ff; }
-    body[data-theme="onam"]      { --theme-bar: #78350f; --theme-accent: #b45309; --theme-hero-a: #fffbeb; --theme-hero-b: #fef3c7; }
-    body[data-theme="christmas"] { --theme-bar: #14532d; --theme-accent: #b91c1c; --theme-hero-a: #f0fdf4; --theme-hero-b: #fef2f2; }
-    body[data-theme="diwali"]    { --theme-bar: #4c1d95; --theme-accent: #d97706; --theme-hero-a: #fff7ed; --theme-hero-b: #f5f3ff; }
-    body[data-theme="eid"]       { --theme-bar: #064e3b; --theme-accent: #047857; --theme-hero-a: #ecfdf5; --theme-hero-b: #f0fdfa; }
-    body[data-theme="newyear"]   { --theme-bar: #0f172a; --theme-accent: #4338ca; --theme-hero-a: #eef2ff; --theme-hero-b: #fefce8; }
-    body[data-theme="summer"]    { --theme-bar: #0c4a6e; --theme-accent: #0284c7; --theme-hero-a: #ecfeff; --theme-hero-b: #fff7ed; }
+    /* Event / Festival Themes (live-controlled from Admin -> Event Theme & Animation Studio) */
+    :root { --theme-bar: #1e3a8a; --theme-accent: #1d4ed8; --theme-hero-a: #eff6ff; --theme-hero-b: #f0f9ff; --theme-cta: #1d4ed8; --theme-banner-bg: #1d4ed8; --theme-banner-text: #ffffff; --theme-section-alt: #f8fafc; --theme-card: #ffffff; }
     .theme-topbar { background-color: var(--theme-bar); transition: background-color 0.35s ease; }
-    .theme-hero-bg { background: linear-gradient(135deg, var(--theme-hero-a), #ffffff, var(--theme-hero-b)); }
-    .theme-banner { background-color: var(--theme-accent); color: #ffffff; }
+    .theme-hero-bg { background: linear-gradient(135deg, var(--theme-hero-a), #ffffff, var(--theme-hero-b)); transition: background 0.35s ease; }
+    .theme-banner { background-color: var(--theme-banner-bg); color: var(--theme-banner-text); }
+    .theme-cta-bg { background-color: var(--theme-cta) !important; transition: background-color 0.35s ease; }
+    .theme-alt-bg { background-color: var(--theme-section-alt); }
 
     /* Lightweight pure-CSS event animations */
     @keyframes plFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes plFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 0; } 15% { opacity: 0.85; } 100% { transform: translateY(110px) rotate(180deg); opacity: 0; } }
+    @keyframes plFall { 0% { transform: translateY(-12px) rotate(0deg); opacity: 0; } 12% { opacity: 0.9; } 100% { transform: translateY(150px) rotate(220deg); opacity: 0; } }
+    @keyframes plTwinkle { 0%, 100% { opacity: 0.15; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.25); } }
+    @keyframes plGlowPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.2); } 50% { box-shadow: 0 0 24px 2px var(--theme-accent); } }
     body[data-anim="subtle"] .hero-float-accent { animation: plFloat 4s ease-in-out infinite; }
+    body[data-anim="glow"] .theme-topbar, body[data-anim="glow"] .theme-banner { animation: plGlowPulse 2.8s ease-in-out infinite; }
     .event-particle { position: absolute; top: 0; font-size: 16px; pointer-events: none; animation: plFall linear infinite; }
+    .event-particle.sparkle { animation-name: plTwinkle; animation-timing-function: ease-in-out; }
     @media (prefers-reduced-motion: reduce) {
-      body[data-anim="subtle"] .hero-float-accent, .event-particle { animation: none !important; display: none; }
+      body[data-anim] .hero-float-accent, body[data-anim] .theme-topbar, body[data-anim] .theme-banner, .event-particle { animation: none !important; display: none; }
     }
   </style>
 </head>
@@ -605,94 +605,7 @@
           <p class="text-sm text-slate-600 mt-1.5" data-i18n="brSub">Walk in for live spare replacement or call us for free doorstep pickup &amp; delivery.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-          <div data-branch-card="pallana" class="border-2 border-brand-600 rounded-2xl p-6 bg-gradient-to-br from-brand-50/70 to-white shadow-md flex flex-col gap-5">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-700 px-3 py-1 rounded-full mb-3">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span data-i18n="br1Badge">Main Branch</span>
-              </div>
-              <h3 class="text-xl font-extrabold text-slate-900" data-br-field="titleEn" data-i18n="br1Title">Phone Lab — Kumarakodi, Pallana</h3>
-              <p class="text-sm text-slate-600 mt-1" data-br-field="addrEn" data-i18n="br1Addr">Kumarakodi Junction, Pallana, Alappuzha District, Kerala</p>
-              <ul class="mt-4 space-y-2 text-xs text-slate-700">
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br1Pt1">Live display &amp; battery replacement</span></li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br1Pt2">Mobile &amp; laptop repairs, accessories &amp; All SIMs (Vi, Airtel, BSNL, Jio)</span></li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br1Pt3">Free doorstep pickup &amp; delivery service</span></li>
-                <li class="flex items-center gap-2 text-slate-600 pt-1"><i data-lucide="clock" class="w-4 h-4 text-brand-700 shrink-0"></i> <span data-br-field="hours" data-i18n="brHours">Timings: Call or WhatsApp to confirm</span></li>
-              </ul>
-            </div>
-            <div class="mt-auto grid grid-cols-2 gap-2">
-              <a href="tel:+919744110848" data-track-type="call_click" data-branch-id="pallana" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-                <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span data-i18n="brCall">Call 9744110848</span>
-              </a>
-              <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%20(Kumarakodi%20Pallana%20-%20Main%20Branch)%2C%20I%20need%20help%20with%20a%20repair." target="_blank" rel="noopener noreferrer" data-track-type="branch_whatsapp" data-branch-id="pallana"
-                 class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span data-i18n="brWa">WhatsApp</span>
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Kumarakodi+Junction+Pallana+Alappuzha+Kerala" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="pallana" data-br-map="pallana"
-                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
-                <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span data-i18n="brMap">Google Maps</span>
-              </a>
-            </div>
-          </div>
-
-          <div data-branch-card="panoor" class="border border-slate-200 rounded-2xl p-6 bg-gradient-to-br from-white to-brand-50/50 shadow-sm flex flex-col gap-5">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-100 px-3 py-1 rounded-full mb-3">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span data-i18n="br2Badge">Branch 2</span>
-              </div>
-              <h3 class="text-xl font-extrabold text-slate-900" data-br-field="titleEn" data-i18n="br2Title">Phone Lab — Panoor Pallimukku</h3>
-              <p class="text-sm text-slate-600 mt-1" data-br-field="addrEn" data-i18n="br2Addr">Karthikappally Taluk, Alappuzha District, Kerala</p>
-              <ul class="mt-4 space-y-2 text-xs text-slate-700">
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br2Pt1">Live display &amp; battery replacement</span></li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br2Pt2">Mobile &amp; laptop repairs, accessories &amp; All SIMs (Vi, Airtel, BSNL, Jio)</span></li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br2Pt3">Free doorstep pickup &amp; delivery nearby</span></li>
-                <li class="flex items-center gap-2 text-slate-600 pt-1"><i data-lucide="clock" class="w-4 h-4 text-brand-700 shrink-0"></i> <span data-br-field="hours" data-i18n="brHours">Timings: Call or WhatsApp to confirm</span></li>
-              </ul>
-            </div>
-            <div class="mt-auto grid grid-cols-2 gap-2">
-              <a href="tel:+919744110848" data-track-type="call_click" data-branch-id="panoor" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-                <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span data-i18n="brCall">Call 9744110848</span>
-              </a>
-              <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%20(Panoor%20Pallimukku)%2C%20I%20need%20help%20with%20a%20repair." target="_blank" rel="noopener noreferrer" data-track-type="branch_whatsapp" data-branch-id="panoor"
-                 class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span data-i18n="brWa">WhatsApp</span>
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Panoor+Pallimukku+Karthikappally+Alappuzha+Kerala" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="panoor" data-br-map="panoor"
-                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
-                <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span data-i18n="brMap">Google Maps</span>
-              </a>
-            </div>
-          </div>
-
-          <div data-branch-card="kvjetty" class="border border-slate-200 rounded-2xl p-6 bg-gradient-to-br from-white to-brand-50/50 shadow-sm flex flex-col gap-5">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-100 px-3 py-1 rounded-full mb-3">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span data-i18n="br3Badge">Branch 3</span>
-              </div>
-              <h3 class="text-xl font-extrabold text-slate-900" data-br-field="titleEn" data-i18n="br3Title">Phone Lab — KV Jetty, Pallana</h3>
-              <p class="text-sm text-slate-600 mt-1" data-br-field="addrEn" data-i18n="br3Addr">KV Jetty, Pallana, Alappuzha District, Kerala</p>
-              <ul class="mt-4 space-y-2 text-xs text-slate-700">
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br3Pt1">Live screen &amp; battery replacement</span></li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br3Pt2">Mobile accessories, laptop service &amp; All SIMs (Vi, Airtel, BSNL, Jio)</span></li>
-                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br3Pt3">Free doorstep pickup &amp; delivery nearby</span></li>
-                <li class="flex items-center gap-2 text-slate-600 pt-1"><i data-lucide="clock" class="w-4 h-4 text-brand-700 shrink-0"></i> <span data-br-field="hours" data-i18n="brHours">Timings: Call or WhatsApp to confirm</span></li>
-              </ul>
-            </div>
-            <div class="mt-auto grid grid-cols-2 gap-2">
-              <a href="tel:+919744110848" data-track-type="call_click" data-branch-id="kvjetty" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-                <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span data-i18n="brCall">Call 9744110848</span>
-              </a>
-              <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%20(KV%20Jetty%2C%20Pallana)%2C%20I%20need%20help%20with%20a%20repair." target="_blank" rel="noopener noreferrer" data-track-type="branch_whatsapp" data-branch-id="kvjetty"
-                 class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span data-i18n="brWa">WhatsApp</span>
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=KV+Jetty+Pallana+Alappuzha+Kerala" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="kvjetty" data-br-map="kvjetty"
-                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
-                <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span data-i18n="brMap">Google Maps</span>
-              </a>
-            </div>
-          </div>
-        </div>
+        <div id="branchesGrid" class="grid md:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -709,7 +622,7 @@
     </section>
 
     <!-- Final CTA Banner -->
-    <section class="py-12 bg-brand-700 text-white">
+    <section class="py-12 theme-cta-bg bg-brand-700 text-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
         <div>
           <h2 class="text-2xl font-extrabold" data-i18n="ctaTitle">Broken Screen or Battery Problem?</h2>
@@ -1418,36 +1331,136 @@
         }
       });
 
-      // Live Event Theme, Animation Mode & Seasonal Banner
-      document.body.setAttribute('data-theme', s.activeTheme || 'default');
-      document.body.setAttribute('data-anim', s.animationMode || 'subtle');
+      // Live Event Theme JSON (all sections) + Animation Mode & Seasonal Banner
+      const themeName = s.activeTheme || 'default';
+      const basePreset = (STORE.THEME_PRESETS && STORE.THEME_PRESETS[themeName]) || (STORE.THEME_PRESETS && STORE.THEME_PRESETS.default) || {};
+      const customObj = (s.customThemeJson && typeof s.customThemeJson === 'object') ? s.customThemeJson : {};
+      const activeTokens = Object.assign({}, basePreset, customObj);
+      const animMode = s.animationMode || activeTokens.animationMode || 'subtle';
+
+      const rootStyle = document.documentElement.style;
+      if (activeTokens.topBarBg) rootStyle.setProperty('--theme-bar', activeTokens.topBarBg);
+      if (activeTokens.accent) rootStyle.setProperty('--theme-accent', activeTokens.accent);
+      if (activeTokens.heroA) rootStyle.setProperty('--theme-hero-a', activeTokens.heroA);
+      if (activeTokens.heroB) rootStyle.setProperty('--theme-hero-b', activeTokens.heroB);
+      if (activeTokens.ctaBg) rootStyle.setProperty('--theme-cta', activeTokens.ctaBg);
+      if (activeTokens.bannerBg) rootStyle.setProperty('--theme-banner-bg', activeTokens.bannerBg);
+      if (activeTokens.bannerText) rootStyle.setProperty('--theme-banner-text', activeTokens.bannerText);
+      if (activeTokens.sectionAltBg) rootStyle.setProperty('--theme-section-alt', activeTokens.sectionAltBg);
+      if (activeTokens.cardTint) rootStyle.setProperty('--theme-card', activeTokens.cardTint);
+
+      document.body.setAttribute('data-theme', themeName);
+      document.body.setAttribute('data-anim', animMode);
       const bannerEl = document.getElementById('eventBanner');
       const bannerMsg = state.lang === 'ml' ? (s.eventBannerMl || s.eventBannerEn) : (s.eventBannerEn || s.eventBannerMl);
       if (bannerEl) {
-        if (bannerMsg) {
-          bannerEl.textContent = bannerMsg;
-          bannerEl.classList.remove('hidden');
-        } else {
-          bannerEl.classList.add('hidden');
-        }
+        if (bannerMsg) { bannerEl.textContent = bannerMsg; bannerEl.classList.remove('hidden'); }
+        else { bannerEl.classList.add('hidden'); }
       }
       const pWrap = document.getElementById('eventParticles');
       if (pWrap) {
-        const glyphs = { onam: ['🌼', '🌺', '✨'], christmas: ['❄️', '✨', '🎄'], diwali: ['✨', '🪔', '⭐'], eid: ['🌙', '✨', '⭐'], newyear: ['🎉', '✨', '🎊'], summer: ['☀️', '✨'] };
-        const activeGlyphs = glyphs[s.activeTheme];
-        if ((s.animationMode === 'festive') && activeGlyphs) {
+        const glyphs = Array.isArray(activeTokens.particleGlyphs) && activeTokens.particleGlyphs.length ? activeTokens.particleGlyphs : ['✨'];
+        const count = Math.min(24, Math.max(4, Number(activeTokens.particleCount) || 10));
+        const baseDur = Math.max(3, Number(activeTokens.particleSpeed) || 7);
+        if (animMode === 'festive' || animMode === 'confetti' || animMode === 'sparkles') {
           pWrap.classList.remove('hidden');
-          pWrap.innerHTML = Array.from({ length: 10 }, (_, idx) => {
-            const g = activeGlyphs[idx % activeGlyphs.length];
-            const left = (idx * 10 + 4) % 96;
-            const dur = 6 + (idx % 4) * 1.5;
-            const delay = (idx % 5) * 0.9;
-            return `<span class="event-particle" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s">${g}</span>`;
+          const cls = animMode === 'sparkles' ? 'event-particle sparkle' : 'event-particle';
+          pWrap.innerHTML = Array.from({ length: count }, (_, idx) => {
+            const g = glyphs[idx % glyphs.length];
+            const left = Math.round(((idx + 0.5) / count) * 96);
+            const top = animMode === 'sparkles' ? (idx * 17) % 85 : 0;
+            const dur = (baseDur + (idx % 4) * 1.1).toFixed(1);
+            const delay = ((idx % 5) * 0.7).toFixed(1);
+            return `<span class="${cls}" style="left:${left}%;top:${top}px;animation-duration:${dur}s;animation-delay:${delay}s">${escapeHtml(g)}</span>`;
           }).join('');
         } else {
           pWrap.classList.add('hidden');
           pWrap.innerHTML = '';
         }
+      }
+
+      // Dynamic Branches Grid + Dynamic Booking Service Modes
+      const activeBranches = (s.branches || []).filter(b => b.isActive !== false);
+      const brGrid = document.getElementById('branchesGrid');
+      if (brGrid && activeBranches.length) {
+        brGrid.innerHTML = activeBranches.map((b, idx) => {
+          const isMain = idx === 0;
+          const bCall = STORE.sanitizeDigits(b.callNumber) || callNum;
+          const bWa = STORE.sanitizeDigits(b.whatsappNumber) || waNum;
+          const bBadge = state.lang === 'ml' ? (b.badgeMl || b.badgeEn) : (b.badgeEn || b.badgeMl);
+          const bTitle = state.lang === 'ml' ? (b.titleMl || b.titleEn) : (b.titleEn || b.titleMl);
+          const bAddr = state.lang === 'ml' ? (b.addrMl || b.addrEn) : (b.addrEn || b.addrMl);
+          const bHours = state.lang === 'ml' ? (b.hoursMl || b.hoursEn) : (b.hoursEn || b.hoursMl);
+          const waHref = `https://wa.me/${bWa}?text=${encodeURIComponent(`Hi ${bTitle}, I need help with a repair.`)}`;
+          return `
+            <div class="${isMain ? 'border-2 border-brand-600 shadow-md bg-gradient-to-br from-brand-50/70 to-white' : 'border border-slate-200 shadow-sm bg-gradient-to-br from-white to-brand-50/50'} rounded-2xl p-6 flex flex-col gap-5">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold ${isMain ? 'text-white bg-brand-700' : 'text-brand-700 bg-brand-100'} px-3 py-1 rounded-full mb-3">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span>${escapeHtml(bBadge)}</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">${escapeHtml(bTitle)}</h3>
+                <p class="text-sm text-slate-600 mt-1">${escapeHtml(bAddr)}</p>
+                <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span>${t('br1Pt1')}</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span>${t('br1Pt2')}</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span>${t('br1Pt3')}</span></li>
+                  <li class="flex items-center gap-2 text-slate-600 pt-1"><i data-lucide="clock" class="w-4 h-4 text-brand-700 shrink-0"></i> <span>${escapeHtml(bHours)}</span></li>
+                </ul>
+              </div>
+              <div class="mt-auto grid grid-cols-2 gap-2">
+                <a href="tel:+91${escapeHtml(bCall)}" data-track-type="call_click" data-branch-id="${escapeHtml(b.id)}" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                  <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span>${state.lang === 'ml' ? 'വിളിക്കൂ: ' : 'Call '}${escapeHtml(bCall)}</span>
+                </a>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-track-type="branch_whatsapp" data-branch-id="${escapeHtml(b.id)}"
+                   class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span>${t('brWa')}</span>
+                </a>
+                <a href="${escapeHtml(b.mapUrl || 'https://maps.google.com')}" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="${escapeHtml(b.id)}"
+                   class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                  <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span>${t('brMap')}</span>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+        brGrid.querySelectorAll('[data-track-type]').forEach(el => {
+          el.addEventListener('click', () => {
+            const type = el.getAttribute('data-track-type');
+            STORE.recordEnquiry({ type, lang: state.lang, branchId: el.getAttribute('data-branch-id') || '', targetNumber: type === 'call_click' ? callNum : waNum });
+          });
+        });
+      }
+
+      // Sync SERVICE_MODES and #serviceModes cards with dynamic branches
+      activeBranches.forEach(b => {
+        SERVICE_MODES[b.id] = {
+          en: `Live Repair — ${b.titleEn}`,
+          ml: `ലൈവ് റിപ്പയർ — ${b.titleMl || b.titleEn}`
+        };
+      });
+      const smWrap = document.getElementById('serviceModes');
+      if (smWrap && activeBranches.length) {
+        const cards = [{ id: 'pickup', icon: 'truck', title: t('modePickupTitle'), sub: t('modePickupSub') }]
+          .concat(activeBranches.map(b => ({
+            id: b.id, icon: 'store',
+            title: (state.lang === 'ml' ? (b.titleMl || b.titleEn) : b.titleEn).replace(/^Phone Lab\s*—\s*/i, ''),
+            sub: state.lang === 'ml' ? (b.badgeMl || b.badgeEn) : (b.badgeEn || b.badgeMl)
+          })));
+        smWrap.innerHTML = cards.map(c => `
+          <button type="button" data-mode-id="${escapeHtml(c.id)}" class="mode-card ${state.modeId === c.id ? 'active' : ''} text-left p-3 rounded-xl border border-slate-200 transition">
+            <i data-lucide="${c.icon}" class="w-4 h-4 text-brand-700 mb-1"></i>
+            <div class="text-xs font-bold text-slate-900 leading-tight">${escapeHtml(c.title)}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(c.sub)}</div>
+          </button>
+        `).join('');
+        smWrap.querySelectorAll('.mode-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            smWrap.querySelectorAll('.mode-card').forEach(x => x.classList.remove('active'));
+            btn.classList.add('active');
+            state.modeId = btn.getAttribute('data-mode-id');
+            updateSummary();
+          });
+        });
       }
 
       // Populate model autocomplete datalist from repair_rates

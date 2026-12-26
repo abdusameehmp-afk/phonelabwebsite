@@ -16,9 +16,9 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=5"></script>
-  <script src="assets/store.js?v=5"></script>
-  <script src="assets/auth.js?v=5"></script>
+  <script src="assets/supabase-config.js?v=6"></script>
+  <script src="assets/store.js?v=6"></script>
+  <script src="assets/auth.js?v=6"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -516,9 +516,15 @@
           </div>
 
           <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-            <div>
-              <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-700"></i> Event Theme &amp; Animations</h2>
-              <p class="text-xs text-slate-500">Switch seasonal website colors, greeting banner, and subtle animations live for every visitor.</p>
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-700"></i> Event Theme &amp; Animation Studio</h2>
+                <p class="text-xs text-slate-500">Pick a festive preset or customize full colors &amp; animations using JSON (updates every section live!).</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="loadPresetJsonBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Load Preset JSON</button>
+                <button type="button" id="copyThemeJsonBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Copy JSON</button>
+              </div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div>
@@ -529,22 +535,53 @@
                 <label for="setAnimMode" class="block font-bold text-slate-700 mb-1">Animation Style</label>
                 <select id="setAnimMode" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                   <option value="subtle">Subtle (Float &amp; Glow)</option>
-                  <option value="festive">Festive Particles</option>
+                  <option value="festive">Festive Falling Particles</option>
+                  <option value="confetti">Confetti Celebration</option>
+                  <option value="sparkles">Twinkling Sparkles</option>
+                  <option value="glow">Festive Glow Pulse</option>
                   <option value="none">None (Static)</option>
                 </select>
               </div>
               <div>
-                <label for="setEventBannerEn" class="block font-bold text-slate-700 mb-1">Event Banner (English, optional)</label>
+                <label for="setEventBannerEn" class="block font-bold text-slate-700 mb-1">Event Banner (English)</label>
                 <input id="setEventBannerEn" type="text" placeholder="e.g. Onam Special: 10% OFF screens!" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               </div>
               <div>
-                <label for="setEventBannerMl" class="block font-bold text-slate-700 mb-1">Event Banner (Malayalam, optional)</label>
+                <label for="setEventBannerMl" class="block font-bold text-slate-700 mb-1">Event Banner (Malayalam)</label>
                 <input id="setEventBannerMl" type="text" placeholder="e.g. ഓണം സ്പെഷ്യൽ ഓഫർ!" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               </div>
             </div>
+            <div class="text-xs">
+              <label for="setCustomThemeJson" class="block font-bold text-slate-700 mb-1">Custom Theme JSON (paste preset JSON to style all sections &amp; particles)</label>
+              <textarea id="setCustomThemeJson" rows="4" spellcheck="false" placeholder='{"topBarBg":"#78350f","accent":"#b45309","heroA":"#fffbeb","heroB":"#fef3c7","ctaBg":"#b45309","bannerBg":"#d97706","sectionAltBg":"#fffbeb","particleGlyphs":["🌼","🌺","✨"],"particleCount":12,"particleSpeed":7}'
+                class="w-full px-3 py-2 font-mono text-[11px] border border-slate-300 rounded-xl bg-slate-50"></textarea>
+            </div>
           </div>
 
-          <div id="branchEditors" class="grid lg:grid-cols-3 gap-4"></div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 text-xs">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-green-600"></i> WhatsApp Message Templates</h2>
+              <p class="text-slate-500">Customize instant WhatsApp replies sent when clicking Reply on any enquiry. Placeholders: <code>{name}</code> <code>{ref}</code> <code>{brand}</code> <code>{model}</code> <code>{issues}</code> <code>{status}</code> <code>{estimate}</code> <code>{note}</code></p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <div><label class="block font-bold text-slate-700 mb-1">Quick Reply (English)</label><textarea id="tplReplyEn" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea></div>
+              <div><label class="block font-bold text-slate-700 mb-1">Quick Reply (Malayalam)</label><textarea id="tplReplyMl" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea></div>
+              <div class="md:col-span-2"><label class="block font-bold text-slate-700 mb-1">Ready for Pickup / Delivery Message</label><textarea id="tplReadyEn" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-700"></i> Branches Manager</h2>
+                <p class="text-xs text-slate-500">Add new branches, set per-branch Call/WhatsApp numbers, hours, and Google Maps links.</p>
+              </div>
+              <button type="button" id="openAddBranchBtn" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add New Branch
+              </button>
+            </div>
+            <div id="branchEditors" class="grid lg:grid-cols-3 gap-4"></div>
+          </div>
 
           <div class="flex justify-end">
             <button type="submit" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-5 py-3 rounded-xl shadow-sm transition">
@@ -628,6 +665,23 @@
               <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Update Password</button>
             </form>
           </div>
+        </div>
+
+        <!-- Branch Staff Logins (Owner Management) -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-brand-700"></i> Branch Staff Logins</h2>
+              <p class="text-xs text-slate-500">Create a user in Supabase → Authentication → Users, then paste their UUID here to let that branch add/manage products &amp; enquiries.</p>
+            </div>
+          </div>
+          <form id="staffForm" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+            <input id="staffUuid" type="text" required placeholder="Supabase Auth User UUID" class="lg:col-span-2 px-3 py-2 border border-slate-300 rounded-xl font-mono text-[11px]" />
+            <input id="staffEmail" type="email" required placeholder="staff@email.com" class="px-3 py-2 border border-slate-300 rounded-xl" />
+            <select id="staffBranch" class="px-3 py-2 border border-slate-300 rounded-xl bg-white"></select>
+            <button type="submit" class="bg-brand-700 hover:bg-brand-800 text-white font-bold px-4 py-2 rounded-xl transition">Grant Access</button>
+          </form>
+          <div id="staffList" class="divide-y divide-slate-100 text-xs"></div>
         </div>
       </section>
     </main>
@@ -889,6 +943,49 @@
     </div>
   </div>
 
+  <!-- Modal: Add / Edit Branch -->
+  <div id="branchModal" role="dialog" aria-modal="true" aria-labelledby="branchModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0">
+        <h3 id="branchModalTitle" class="font-extrabold text-base text-slate-900">Add New Branch</h3>
+        <button type="button" data-close-modal="branchModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="branchForm" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="brIsEdit" value="0" />
+        <input type="hidden" id="brEditId" value="" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Badge (EN)</label><input id="brBadgeEn" type="text" placeholder="Branch 4" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Badge (ML)</label><input id="brBadgeMl" type="text" placeholder="ബ്രാഞ്ച് 4" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Branch Title (EN) *</label><input id="brTitleEn" type="text" required placeholder="Phone Lab — Haripad" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Branch Title (ML)</label><input id="brTitleMl" type="text" placeholder="Phone Lab — ഹരിപ്പാട്" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Address (EN)</label><input id="brAddrEn" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Address (ML)</label><input id="brAddrMl" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Timings (EN)</label><input id="brHoursEn" type="text" value="Timings: 9:30 AM – 8:00 PM" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Timings (ML)</label><input id="brHoursMl" type="text" value="സമയം: 9:30 AM – 8:00 PM" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Call Number (optional override)</label><input id="brCallNum" type="text" placeholder="Uses main number if blank" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">WhatsApp Number (with 91, optional)</label><input id="brWaNum" type="text" placeholder="e.g. 919645650560" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div><label class="block font-bold text-slate-700 mb-1">Google Maps URL</label><input id="brMapUrl" type="url" placeholder="https://maps.google.com/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Order</label><input id="brOrder" type="number" value="4" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Status</label><select id="brActive" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"><option value="1">Active</option><option value="0">Hidden</option></select></div>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="branchModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Branch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Enroll Google Authenticator via Supabase MFA -->
   <div id="twoFaModal" role="dialog" aria-modal="true" aria-labelledby="twoFaModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md max-h-[90vh] overflow-y-auto">
@@ -933,7 +1030,7 @@
       const A = window.PhoneLabAuth;
       const esc = S.escapeHtml;
 
-      let cache = { settings: S.DEFAULT_SETTINGS, categories: [], subcategories: [], accessories: [], brands: [], repairRates: [], enquiries: [], logs: [], needsCatalogMigration: false, needsQuotesMigration: false };
+      let cache = { settings: S.DEFAULT_SETTINGS, categories: [], subcategories: [], accessories: [], brands: [], repairRates: [], enquiries: [], logs: [], staff: [], needsCatalogMigration: false, needsQuotesMigration: false };
       let sessionState = null;
       let enrollFactor = null;
 
@@ -1150,6 +1247,7 @@
                 <select data-enq-status="${esc(e.id)}" data-enq-label="${esc(e.customerPhone || e.customerName || e.type)}" class="px-2 py-1 rounded-lg border text-[11px] font-bold ${STATUS_STYLES[e.status] || 'bg-white border-slate-300'}">${statusSel}</select>
               </td>
               <td class="px-4 py-3 text-right whitespace-nowrap">
+                ${e.customerPhone ? `<a href="https://wa.me/${esc((S.sanitizeDigits(e.customerPhone).length === 10 ? '91' : '') + S.sanitizeDigits(e.customerPhone))}?text=${encodeURIComponent(S.renderTemplate((e.lang === 'ml' ? (cache.settings.waTemplates || {}).replyMl : (cache.settings.waTemplates || {}).replyEn) || S.DEFAULT_WA_TEMPLATES.replyEn, { name: e.customerName || 'Customer', ref: e.refCode || '—', brand: e.brand || '', model: e.model || '', issues: (e.issues || []).join(', ') || 'repair enquiry', status: e.status, estimate: e.estimatedAmount ? '₹' + e.estimatedAmount : 'TBD', note: e.statusNote || '' }))}" target="_blank" rel="noopener noreferrer" class="inline-flex p-1.5 rounded-lg text-green-600 hover:bg-green-50" title="Send WhatsApp Reply" aria-label="Reply on WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>` : ''}
                 <button type="button" data-enq-note="${esc(e.id)}" data-enq-cur="${esc(e.statusNote || '')}" data-enq-label="${esc(e.refCode || e.customerPhone || e.type)}" class="p-1.5 rounded-lg text-brand-700 hover:bg-brand-50" title="Update live customer tracking note" aria-label="Update live tracking note">
                   <i data-lucide="message-square-plus" class="w-4 h-4"></i>
                 </button>
@@ -1446,19 +1544,88 @@
         document.getElementById('setAnimMode').value = st.animationMode || 'subtle';
         document.getElementById('setEventBannerEn').value = st.eventBannerEn || '';
         document.getElementById('setEventBannerMl').value = st.eventBannerMl || '';
+        document.getElementById('setCustomThemeJson').value = (st.customThemeJson && Object.keys(st.customThemeJson).length)
+          ? JSON.stringify(st.customThemeJson, null, 2)
+          : '';
+        const tpls = st.waTemplates || S.DEFAULT_WA_TEMPLATES;
+        document.getElementById('tplReplyEn').value = tpls.replyEn || S.DEFAULT_WA_TEMPLATES.replyEn;
+        document.getElementById('tplReplyMl').value = tpls.replyMl || S.DEFAULT_WA_TEMPLATES.replyMl;
+        document.getElementById('tplReadyEn').value = tpls.readyEn || S.DEFAULT_WA_TEMPLATES.readyEn;
 
         document.getElementById('branchEditors').innerHTML = (st.branches || []).map((b, idx) => `
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5 text-xs" data-branch-id="${esc(b.id)}">
-            <div class="font-extrabold text-sm text-brand-700">Branch ${idx + 1}: ${esc(b.badgeEn)}</div>
-            <div><label class="block font-semibold text-slate-600 mb-0.5">Title (EN)</label><input data-bf="titleEn" type="text" value="${esc(b.titleEn)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-semibold text-slate-600 mb-0.5">Title (ML)</label><input data-bf="titleMl" type="text" value="${esc(b.titleMl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-semibold text-slate-600 mb-0.5">Address (EN)</label><input data-bf="addrEn" type="text" value="${esc(b.addrEn)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-semibold text-slate-600 mb-0.5">Address (ML)</label><input data-bf="addrMl" type="text" value="${esc(b.addrMl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-semibold text-slate-600 mb-0.5">Timings (EN)</label><input data-bf="hoursEn" type="text" value="${esc(b.hoursEn)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-semibold text-slate-600 mb-0.5">Timings (ML)</label><input data-bf="hoursMl" type="text" value="${esc(b.hoursMl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block font-semibold text-slate-600 mb-0.5">Google Maps URL</label><input data-bf="mapUrl" type="url" value="${esc(b.mapUrl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 flex flex-col justify-between gap-3 text-xs ${b.isActive === false ? 'opacity-60' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">${esc(b.badgeEn || 'Branch ' + (idx + 1))}</span>
+                <span class="text-[10px] font-bold ${b.isActive === false ? 'text-slate-400' : 'text-green-700'}">${b.isActive === false ? 'Hidden' : 'Active'}</span>
+              </div>
+              <div class="font-bold text-sm text-slate-900">${esc(b.titleEn)}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${esc(b.addrEn)}</div>
+              <div class="text-[11px] text-slate-500 mt-1">${esc(b.hoursEn)}</div>
+              ${b.callNumber || b.whatsappNumber ? `<div class="text-[10px] text-brand-700 font-semibold mt-1">${b.callNumber ? 'Call: ' + esc(b.callNumber) : ''} ${b.whatsappNumber ? '· WA: ' + esc(b.whatsappNumber) : ''}</div>` : ''}
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-slate-200">
+              <button type="button" data-br-edit="${esc(b.id)}" class="flex-1 py-1.5 rounded-lg bg-brand-50 text-brand-700 font-bold hover:bg-brand-100">Edit</button>
+              <button type="button" data-br-del="${esc(b.id)}" data-br-title="${esc(b.titleEn)}" class="flex-1 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold hover:bg-rose-100">Delete</button>
+            </div>
           </div>
         `).join('');
+
+        document.querySelectorAll('[data-br-edit]').forEach(btn => btn.addEventListener('click', () => openBranchEditor(btn.dataset.brEdit)));
+        document.querySelectorAll('[data-br-del]').forEach(btn => btn.addEventListener('click', async () => {
+          if (!window.confirm(`Delete branch "${btn.dataset.brTitle}"?`)) return;
+          try { await S.deleteBranchCloud(btn.dataset.brDel, btn.dataset.brTitle); await syncFromCloud(); showToast('Branch deleted'); } catch (err) { showToast(err.message, true); }
+        }));
+
+        // Populate branch dropdown inside Staff form
+        const staffBr = document.getElementById('staffBranch');
+        if (staffBr) {
+          staffBr.innerHTML = '<option value="">All Branches (Owner/Staff)</option>' + (st.branches || []).map(b => `<option value="${esc(b.id)}">${esc(b.titleEn)}</option>`).join('');
+        }
+      }
+
+      function openBranchEditor(editId) {
+        const b = editId ? (cache.settings.branches || []).find(x => x.id === editId) : null;
+        document.getElementById('brIsEdit').value = b ? '1' : '0';
+        document.getElementById('brEditId').value = b ? b.id : '';
+        document.getElementById('branchModalTitle').textContent = b ? 'Edit Branch' : 'Add New Branch';
+        document.getElementById('brBadgeEn').value = b ? (b.badgeEn || '') : `Branch ${(cache.settings.branches || []).length + 1}`;
+        document.getElementById('brBadgeMl').value = b ? (b.badgeMl || '') : `ബ്രാഞ്ച് ${(cache.settings.branches || []).length + 1}`;
+        document.getElementById('brTitleEn').value = b ? (b.titleEn || '') : '';
+        document.getElementById('brTitleMl').value = b ? (b.titleMl || '') : '';
+        document.getElementById('brAddrEn').value = b ? (b.addrEn || '') : '';
+        document.getElementById('brAddrMl').value = b ? (b.addrMl || '') : '';
+        document.getElementById('brHoursEn').value = b ? (b.hoursEn || '') : 'Timings: Call or WhatsApp to confirm';
+        document.getElementById('brHoursMl').value = b ? (b.hoursMl || '') : 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ';
+        document.getElementById('brCallNum').value = b ? (b.callNumber || '') : '';
+        document.getElementById('brWaNum').value = b ? (b.whatsappNumber || '') : '';
+        document.getElementById('brMapUrl').value = b ? (b.mapUrl || '') : '';
+        document.getElementById('brOrder').value = b ? (b.sortOrder || 1) : ((cache.settings.branches || []).length + 1);
+        document.getElementById('brActive').value = (!b || b.isActive !== false) ? '1' : '0';
+        openModal('branchModal');
+        document.getElementById('brTitleEn').focus();
+      }
+
+      function renderStaffList() {
+        const box = document.getElementById('staffList');
+        if (!box) return;
+        const list = cache.staff || [];
+        box.innerHTML = list.length ? list.map(u => {
+          const br = u.branch_id ? (cache.settings.branches || []).find(b => b.id === u.branch_id) : null;
+          return `
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 truncate">${esc(u.email)} <span class="text-[10px] px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 uppercase">${esc(u.role)}</span></div>
+                <div class="text-[11px] text-slate-500">Branch: ${esc(br ? br.titleEn : 'All Branches')} · UUID: <code>${esc(u.user_id.slice(0, 8))}…</code></div>
+              </div>
+              ${u.role !== 'owner' ? `<button type="button" data-staff-del="${esc(u.user_id)}" data-staff-email="${esc(u.email)}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold hover:bg-rose-100">Remove</button>` : '<span class="text-[10px] font-bold text-green-700">Owner</span>'}
+            </div>
+          `;
+        }).join('') : '<p class="text-slate-400 py-4 text-center">No staff accounts added yet.</p>';
+        box.querySelectorAll('[data-staff-del]').forEach(btn => btn.addEventListener('click', async () => {
+          if (!window.confirm(`Remove admin access for "${btn.dataset.staffEmail}"?`)) return;
+          try { await S.deleteStaffCloud(btn.dataset.staffDel, btn.dataset.staffEmail); await syncFromCloud(); showToast('Staff access removed'); } catch (err) { showToast(err.message, true); }
+        }));
       }
 
       function renderLogs() {
@@ -1566,6 +1733,7 @@
         renderAccessories();
         renderBrandsAdmin();
         renderRepairRates();
+        renderStaffList();
         renderLogs();
         renderSecurityStatus();
         document.getElementById('lastUpdatedBadge').textContent = 'Synced ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -1629,11 +1797,64 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.gotoTab)));
       document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
-      ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal'].forEach(id => {
+      ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal', 'branchModal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal'].forEach(closeModal); }
+        if (e.key === 'Escape') { ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal', 'branchModal'].forEach(closeModal); }
+      });
+
+      document.getElementById('openAddBranchBtn').addEventListener('click', () => openBranchEditor(''));
+      document.getElementById('branchForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          const isEdit = document.getElementById('brIsEdit').value === '1';
+          await S.saveBranchCloud(isEdit, {
+            id: document.getElementById('brEditId').value,
+            badgeEn: document.getElementById('brBadgeEn').value.trim(),
+            badgeMl: document.getElementById('brBadgeMl').value.trim(),
+            titleEn: document.getElementById('brTitleEn').value.trim(),
+            titleMl: document.getElementById('brTitleMl').value.trim(),
+            addrEn: document.getElementById('brAddrEn').value.trim(),
+            addrMl: document.getElementById('brAddrMl').value.trim(),
+            hoursEn: document.getElementById('brHoursEn').value.trim(),
+            hoursMl: document.getElementById('brHoursMl').value.trim(),
+            callNumber: document.getElementById('brCallNum').value.trim(),
+            whatsappNumber: document.getElementById('brWaNum').value.trim(),
+            mapUrl: document.getElementById('brMapUrl').value.trim(),
+            sortOrder: document.getElementById('brOrder').value,
+            isActive: document.getElementById('brActive').value === '1'
+          });
+          closeModal('branchModal');
+          await syncFromCloud();
+          showToast(isEdit ? 'Branch updated' : 'New branch added');
+        } catch (err) { showToast(err.message, true); }
+      });
+
+      document.getElementById('loadPresetJsonBtn').addEventListener('click', () => {
+        const th = document.getElementById('setTheme').value;
+        const preset = S.THEME_PRESETS[th] || S.THEME_PRESETS.default;
+        document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
+        showToast('Preset JSON loaded — click Save to apply live');
+      });
+      document.getElementById('copyThemeJsonBtn').addEventListener('click', () => {
+        const txt = document.getElementById('setCustomThemeJson').value;
+        if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('Theme JSON copied')).catch(() => {});
+      });
+
+      document.getElementById('staffForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          await S.saveStaffCloud({
+            userId: document.getElementById('staffUuid').value.trim(),
+            email: document.getElementById('staffEmail').value.trim(),
+            branchId: document.getElementById('staffBranch').value || null,
+            role: 'staff'
+          });
+          document.getElementById('staffForm').reset();
+          await syncFromCloud();
+          showToast('Branch staff access granted');
+        } catch (err) { showToast(err.message, true); }
       });
 
       document.getElementById('openAddRateBtn').addEventListener('click', () => openRateEditor(''));
@@ -1795,6 +2016,11 @@
 
       document.getElementById('settingsForm').addEventListener('submit', async e => {
         e.preventDefault();
+        let parsedThemeJson = {};
+        const rawTheme = document.getElementById('setCustomThemeJson').value.trim();
+        if (rawTheme) {
+          try { parsedThemeJson = JSON.parse(rawTheme); } catch (jsonErr) { return showToast('Invalid Theme JSON: ' + jsonErr.message, true); }
+        }
         const cur = cache.settings;
         const next = Object.assign({}, cur, {
           callNumber: S.sanitizeDigits(document.getElementById('setCallNumber').value) || cur.callNumber,
@@ -1810,7 +2036,13 @@
           activeTheme: document.getElementById('setTheme').value || 'default',
           animationMode: document.getElementById('setAnimMode').value || 'subtle',
           eventBannerEn: document.getElementById('setEventBannerEn').value.trim(),
-          eventBannerMl: document.getElementById('setEventBannerMl').value.trim()
+          eventBannerMl: document.getElementById('setEventBannerMl').value.trim(),
+          waTemplates: {
+            replyEn: document.getElementById('tplReplyEn').value.trim(),
+            replyMl: document.getElementById('tplReplyMl').value.trim(),
+            readyEn: document.getElementById('tplReadyEn').value.trim()
+          },
+          customThemeJson: parsedThemeJson
         });
         next.branches = cur.branches.map(b => {
           const card = document.querySelector(`[data-branch-id="${b.id}"]`);

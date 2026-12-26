@@ -18,12 +18,72 @@
   const EVENT_THEMES = [
     { id: 'default', label: 'Default — Phone Lab Blue' },
     { id: 'onam', label: 'Onam — Festival Gold & Kasavu' },
-    { id: 'christmas', label: 'Christmas — Pine & Snow' },
+    { id: 'christmas', label: 'Christmas — Pine & Crimson' },
     { id: 'diwali', label: 'Diwali — Festive Amber Lights' },
     { id: 'eid', label: 'Eid Mubarak — Royal Emerald' },
     { id: 'newyear', label: 'New Year — Midnight Sparkle' },
-    { id: 'summer', label: 'Summer Sale — Ocean Breeze' }
+    { id: 'summer', label: 'Summer Sale — Ocean Breeze' },
+    { id: 'custom', label: 'Custom JSON Theme' }
   ];
+
+  const THEME_PRESETS = {
+    default: {
+      topBarBg: '#1e3a8a', accent: '#1d4ed8', heroA: '#eff6ff', heroB: '#f0f9ff',
+      ctaBg: '#1d4ed8', bannerBg: '#1d4ed8', bannerText: '#ffffff',
+      sectionAltBg: '#f8fafc', cardTint: '#ffffff',
+      animationMode: 'subtle', particleGlyphs: ['✨'], particleCount: 8, particleSpeed: 7
+    },
+    onam: {
+      topBarBg: '#78350f', accent: '#b45309', heroA: '#fffbeb', heroB: '#fef3c7',
+      ctaBg: '#b45309', bannerBg: '#d97706', bannerText: '#ffffff',
+      sectionAltBg: '#fffbeb', cardTint: '#fffdf5',
+      animationMode: 'festive', particleGlyphs: ['🌼', '🌺', '✨'], particleCount: 12, particleSpeed: 7
+    },
+    christmas: {
+      topBarBg: '#14532d', accent: '#b91c1c', heroA: '#f0fdf4', heroB: '#fef2f2',
+      ctaBg: '#15803d', bannerBg: '#b91c1c', bannerText: '#ffffff',
+      sectionAltBg: '#f8fafc', cardTint: '#ffffff',
+      animationMode: 'festive', particleGlyphs: ['❄️', '✨', '🎄'], particleCount: 14, particleSpeed: 8
+    },
+    diwali: {
+      topBarBg: '#4c1d95', accent: '#d97706', heroA: '#fff7ed', heroB: '#f5f3ff',
+      ctaBg: '#6d28d9', bannerBg: '#d97706', bannerText: '#ffffff',
+      sectionAltBg: '#fdf4ff', cardTint: '#ffffff',
+      animationMode: 'sparkles', particleGlyphs: ['🪔', '✨', '⭐'], particleCount: 12, particleSpeed: 6
+    },
+    eid: {
+      topBarBg: '#064e3b', accent: '#047857', heroA: '#ecfdf5', heroB: '#f0fdfa',
+      ctaBg: '#047857', bannerBg: '#065f46', bannerText: '#ffffff',
+      sectionAltBg: '#f0fdf4', cardTint: '#ffffff',
+      animationMode: 'sparkles', particleGlyphs: ['🌙', '✨', '⭐'], particleCount: 10, particleSpeed: 7
+    },
+    newyear: {
+      topBarBg: '#0f172a', accent: '#4338ca', heroA: '#eef2ff', heroB: '#fefce8',
+      ctaBg: '#3730a3', bannerBg: '#4338ca', bannerText: '#ffffff',
+      sectionAltBg: '#f8fafc', cardTint: '#ffffff',
+      animationMode: 'confetti', particleGlyphs: ['🎉', '✨', '🎊', '⭐'], particleCount: 16, particleSpeed: 5
+    },
+    summer: {
+      topBarBg: '#0c4a6e', accent: '#0284c7', heroA: '#ecfeff', heroB: '#fff7ed',
+      ctaBg: '#0369a1', bannerBg: '#0284c7', bannerText: '#ffffff',
+      sectionAltBg: '#f0f9ff', cardTint: '#ffffff',
+      animationMode: 'glow', particleGlyphs: ['☀️', '✨'], particleCount: 8, particleSpeed: 8
+    }
+  };
+
+  const DEFAULT_WA_TEMPLATES = {
+    bookingEn: 'Hi Phone Lab, I would like to book a repair / get a quote:\n{details}',
+    bookingMl: 'നമസ്കാരം Phone Lab, എനിക്കൊരു റിപ്പയർ ക്വോട്ട് / ബുക്കിംഗ് വേണം:\n{details}',
+    replyEn: 'Hi {name}, thank you for contacting Phone Lab regarding your {brand} {model} ({issues}). Ref #: {ref}. Current status: {status}. {note}',
+    replyMl: 'നമസ്കാരം {name}, Phone Lab-ലേക്ക് ബന്ധപ്പെട്ടതിന് നന്ദി ({brand} {model} — {issues}). Ref #: {ref}. നിലവിലെ സ്റ്റാറ്റസ്: {status}. {note}',
+    readyEn: 'Hi {name}! Your {brand} {model} (Ref #: {ref}) is READY for pickup/delivery at Phone Lab. Amount: {estimate}. Call us anytime!'
+  };
+
+  function renderTemplate(tpl, vars) {
+    return String(tpl || '').replace(/\{([a-zA-Z0-9_]+)\}/g, function (_, k) {
+      return vars && vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : '';
+    }).replace(/\s{2,}/g, ' ').replace(/\n\s+/g, '\n').trim();
+  }
 
   const REPAIR_ISSUE_OPTIONS = [
     { id: 'display', label: 'Screen / Display' },
@@ -54,6 +114,8 @@
     animationMode: 'subtle',
     eventBannerEn: '',
     eventBannerMl: '',
+    waTemplates: Object.assign({}, DEFAULT_WA_TEMPLATES),
+    customThemeJson: {},
     branches: [
       {
         id: 'pallana', badgeEn: 'Main Branch', badgeMl: 'പ്രധാന ബ്രാഞ്ച്',
@@ -144,8 +206,6 @@
     { label: 'Zinc Charcoal', value: 'from-zinc-700 to-zinc-900' }
   ];
 
-  const VALID_BRANCH_IDS = new Set(['pallana', 'panoor', 'kvjetty']);
-
   function sb() { return global.PhoneLabSupabase && global.PhoneLabSupabase.getClient(); }
   function sbConfig() { return global.PhoneLabSupabase && global.PhoneLabSupabase.CONFIG; }
   function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
@@ -195,16 +255,19 @@
       base.animationMode = row.animation_mode || 'subtle';
       base.eventBannerEn = row.event_banner_en || '';
       base.eventBannerMl = row.event_banner_ml || '';
+      base.waTemplates = Object.assign({}, DEFAULT_WA_TEMPLATES, (row.wa_templates && typeof row.wa_templates === 'object') ? row.wa_templates : {});
+      base.customThemeJson = (row.custom_theme_json && typeof row.custom_theme_json === 'object') ? row.custom_theme_json : {};
     }
     if (Array.isArray(branches) && branches.length) {
       base.branches = branches.map(function (b) {
         return {
-          id: b.id, sortOrder: b.sort_order || 0,
+          id: b.id, sortOrder: b.sort_order || 0, isActive: b.is_active !== false,
           badgeEn: b.badge_en || '', badgeMl: b.badge_ml || '',
           titleEn: b.title_en || '', titleMl: b.title_ml || '',
           addrEn: b.addr_en || '', addrMl: b.addr_ml || '',
           hoursEn: b.hours_en || '', hoursMl: b.hours_ml || '',
-          mapUrl: b.map_url || '', waLabel: b.wa_label || b.title_en || b.id
+          mapUrl: b.map_url || '', waLabel: b.wa_label || b.title_en || b.id,
+          callNumber: b.call_number || '', whatsappNumber: b.whatsapp_number || ''
         };
       });
     }
@@ -391,7 +454,7 @@
   async function submitWebsiteBookingCloud(entry) {
     const client = sb();
     if (!client) throw new Error('Supabase client is not ready.');
-    const branchId = VALID_BRANCH_IDS.has(entry.branchId) ? entry.branchId : null;
+    const branchId = entry.branchId && entry.branchId !== 'pickup' ? entry.branchId : null;
     const estNum = entry.estimatedAmount !== '' && entry.estimatedAmount !== null && entry.estimatedAmount !== undefined
       ? Number(entry.estimatedAmount) : null;
     const { data, error } = await client.rpc('submit_website_booking', {
@@ -425,7 +488,7 @@
   }
 
   function recordEnquiry(entry) {
-    const branchId = VALID_BRANCH_IDS.has(entry.branchId) ? entry.branchId : null;
+    const branchId = entry.branchId && entry.branchId !== 'pickup' ? entry.branchId : null;
     const accIdNum = entry.accessoryId && /^\d+$/.test(String(entry.accessoryId)) ? Number(entry.accessoryId) : null;
     const payload = {
       source: 'website',
@@ -460,7 +523,7 @@
   // ---- Admin Cloud Bundle & CRUD ----
   async function fetchAdminBundle() {
     const client = sb();
-    const [setRes, brRes, catRes, subRes, accRes, brandRes, rateRes, enqRes, logRes] = await Promise.all([
+    const [setRes, brRes, catRes, subRes, accRes, brandRes, rateRes, enqRes, logRes, staffRes] = await Promise.all([
       client.from('site_settings').select('*').eq('singleton_key', 'default').maybeSingle(),
       client.from('branches').select('*').order('sort_order', { ascending: true }),
       client.from('categories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
@@ -469,7 +532,8 @@
       client.from('brands').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       client.from('repair_rates').select('*').order('brand', { ascending: true }).order('model', { ascending: true }),
       client.from('enquiries').select('*').order('created_at', { ascending: false }).limit(500),
-      client.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(300)
+      client.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(300),
+      client.from('admin_users').select('user_id, email, role, branch_id, display_name, created_at').order('created_at', { ascending: true })
     ]);
 
     if (setRes.error) throw new Error('Settings load failed: ' + setRes.error.message);
@@ -488,6 +552,7 @@
     const repairRates = (!rateRes.error && Array.isArray(rateRes.data)) ? rateRes.data.map(mapRepairRateFromDb) : [];
     const enquiries = (enqRes.data || []).map(mapEnquiryFromDb);
     const logs = (logRes.data || []).map(mapLogFromDb);
+    const staff = (!staffRes.error && Array.isArray(staffRes.data)) ? staffRes.data : [];
 
     safeWrite(KEYS.settings, settings);
     if (categories.length) safeWrite(KEYS.categories, categories);
@@ -498,7 +563,7 @@
     safeWrite(KEYS.enquiries, enquiries);
     safeWrite(KEYS.adminLog, logs);
 
-    return { settings, categories, subcategories, accessories, brands, repairRates, enquiries, logs, needsCatalogMigration, needsQuotesMigration };
+    return { settings, categories, subcategories, accessories, brands, repairRates, enquiries, logs, staff, needsCatalogMigration, needsQuotesMigration };
   }
 
   async function logAdminActionCloud(action, details, section, metadata) {
@@ -718,6 +783,67 @@
     await logAdminActionCloud('accessory_delete', `Deleted product "${name}"`, 'Accessories');
   }
 
+  // Dynamic Branches CRUD
+  async function saveBranchCloud(isEdit, b) {
+    const client = sb();
+    const id = isEdit ? b.id : slugify(b.id || b.titleEn);
+    const row = {
+      id,
+      sort_order: Number(b.sortOrder) || 0,
+      is_active: b.isActive !== false,
+      badge_en: b.badgeEn || 'Branch',
+      badge_ml: b.badgeMl || 'ബ്രാഞ്ച്',
+      title_en: b.titleEn,
+      title_ml: b.titleMl || b.titleEn,
+      addr_en: b.addrEn || '',
+      addr_ml: b.addrMl || b.addrEn || '',
+      hours_en: b.hoursEn || 'Timings: Call or WhatsApp to confirm',
+      hours_ml: b.hoursMl || 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
+      map_url: b.mapUrl || 'https://maps.google.com',
+      wa_label: b.waLabel || b.titleEn,
+      call_number: sanitizeDigits(b.callNumber) || null,
+      whatsapp_number: sanitizeDigits(b.whatsappNumber) || null
+    };
+    if (isEdit) {
+      const { error } = await client.from('branches').update(row).eq('id', id);
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('branch_edit', `Updated branch "${b.titleEn}"`, 'Branches');
+    } else {
+      const { error } = await client.from('branches').insert(row);
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('branch_add', `Created new branch "${b.titleEn}" (${id})`, 'Branches');
+    }
+  }
+
+  async function deleteBranchCloud(id, title) {
+    const client = sb();
+    const { error } = await client.from('branches').delete().eq('id', id);
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('branch_delete', `Deleted branch "${title}"`, 'Branches');
+  }
+
+  // Multi-Branch Staff Accounts (Owner only)
+  async function saveStaffCloud(data) {
+    const client = sb();
+    const row = {
+      user_id: String(data.userId || '').trim(),
+      email: String(data.email || '').trim().toLowerCase(),
+      role: data.role === 'owner' ? 'owner' : 'staff',
+      branch_id: data.branchId || null,
+      display_name: String(data.displayName || '').trim()
+    };
+    const { error } = await client.from('admin_users').upsert(row, { onConflict: 'user_id' });
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('staff_save', `Saved staff access for ${row.email} (${row.role})`, 'Security');
+  }
+
+  async function deleteStaffCloud(userId, email) {
+    const client = sb();
+    const { error } = await client.from('admin_users').delete().eq('user_id', userId);
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('staff_delete', `Removed staff access for ${email}`, 'Security');
+  }
+
   // Settings & Branches
   async function saveSettingsCloud(next) {
     const client = sb();
@@ -735,20 +861,14 @@
       active_theme: next.activeTheme || 'default',
       animation_mode: next.animationMode || 'subtle',
       event_banner_en: next.eventBannerEn || '',
-      event_banner_ml: next.eventBannerMl || ''
+      event_banner_ml: next.eventBannerMl || '',
+      wa_templates: next.waTemplates || DEFAULT_WA_TEMPLATES,
+      custom_theme_json: next.customThemeJson || {}
     }).eq('singleton_key', 'default');
     if (setErr) throw new Error(setErr.message);
 
-    for (const b of (next.branches || [])) {
-      const { error: brErr } = await client.from('branches').update({
-        title_en: b.titleEn, title_ml: b.titleMl, addr_en: b.addrEn, addr_ml: b.addrMl,
-        hours_en: b.hoursEn, hours_ml: b.hoursMl, map_url: b.mapUrl
-      }).eq('id', b.id);
-      if (brErr) throw new Error(`Branch ${b.id}: ` + brErr.message);
-    }
-
     safeWrite(KEYS.settings, next);
-    await logAdminActionCloud('settings_update', 'Updated live site settings & branch details', 'Settings');
+    await logAdminActionCloud('settings_update', 'Updated live site settings, WhatsApp templates & theme', 'Settings');
   }
 
   function exportAllData(bundle) {
@@ -822,14 +942,16 @@
   }
 
   global.PhoneLabStore = {
-    KEYS, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, ACC_CATEGORIES, DEFAULT_ACCESSORIES, DEFAULT_BRANDS, BRAND_COLORS, EVENT_THEMES, REPAIR_ISSUE_OPTIONS,
-    sanitizeDigits, slugify, makeId, escapeHtml, safeImgUrl, fmtMoney,
+    KEYS, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, ACC_CATEGORIES, DEFAULT_ACCESSORIES, DEFAULT_BRANDS, BRAND_COLORS, EVENT_THEMES, THEME_PRESETS, DEFAULT_WA_TEMPLATES, REPAIR_ISSUE_OPTIONS,
+    sanitizeDigits, slugify, makeId, escapeHtml, safeImgUrl, fmtMoney, renderTemplate,
     getSettings, saveSettings, getCategories, getSubcategories, getBrands, getAccessories, saveAccessories, getEnquiries, getAdminLog, getRepairRates,
     syncPublicData, recordEnquiry, submitWebsiteBookingCloud, trackRepairByRefCloud, fetchAdminBundle, logAdminActionCloud,
     saveCategoryCloud, deleteCategoryCloud,
     saveSubcategoryCloud, deleteSubcategoryCloud,
     saveBrandCloud, deleteBrandCloud,
     saveRepairRateCloud, deleteRepairRateCloud,
+    saveBranchCloud, deleteBranchCloud,
+    saveStaffCloud, deleteStaffCloud,
     createEnquiryCloud, updateEnquiryStatusCloud, updateEnquiryNoteCloud, deleteEnquiryCloud,
     saveAccessoryCloud, toggleAccessoryStockCloud, deleteAccessoryCloud,
     saveSettingsCloud, exportAllData, buildEnquiriesCsv,
