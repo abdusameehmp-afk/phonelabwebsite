@@ -595,6 +595,70 @@
               <textarea id="setCustomThemeJson" rows="4" spellcheck="false" placeholder='{"topBarBg":"#78350f","accent":"#b45309","heroA":"#fffbeb","heroB":"#fef3c7","ctaBg":"#b45309","bannerBg":"#d97706","sectionAltBg":"#fffbeb","particleGlyphs":["🌼","🌺","✨"],"particleCount":12,"particleSpeed":7}'
                 class="w-full px-3 py-2 font-mono text-[11px] border border-slate-300 rounded-xl bg-slate-50"></textarea>
             </div>
+
+            <!-- Sample Theme JSON Downloads & Import -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 text-xs">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-4 h-4 text-brand-700"></i> Sample Theme Downloads &amp; Import
+                  </h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Download ready-to-edit sample JSON templates, a full key/section guide, or import a <code>.json</code> file directly into the editor above.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="importThemeJsonBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-[11px] transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import .json
+                  </button>
+                  <input id="importThemeJsonInput" type="file" accept=".json,application/json" class="hidden" />
+                  <button type="button" id="dlCurrentThemeBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px] transition">
+                    <i data-lucide="file-json" class="w-3.5 h-3.5"></i> Download Current
+                  </button>
+                  <button type="button" id="dlAllThemesBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px] transition">
+                    <i data-lucide="package" class="w-3.5 h-3.5"></i> All Presets Pack
+                  </button>
+                  <button type="button" id="dlThemeGuideBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Key Guide JSON
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t border-slate-200">
+                <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wide">Download Individual Sample Templates</div>
+                <div id="sampleThemeDownloadGrid" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <details class="pt-2 border-t border-slate-200">
+                <summary class="cursor-pointer font-bold text-brand-700 hover:underline select-none">Quick Reference: What each JSON key changes on the website</summary>
+                <div class="mt-2.5 overflow-x-auto bg-white border border-slate-200 rounded-xl">
+                  <table class="w-full text-left text-[11px]">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wide text-[10px]">
+                      <tr>
+                        <th class="px-3 py-2 font-bold">JSON Key</th>
+                        <th class="px-3 py-2 font-bold">Website Section / Item</th>
+                        <th class="px-3 py-2 font-bold">Example / Options</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">topBarBg</td><td class="px-3 py-1.5">Top announcement bar background</td><td class="px-3 py-1.5 font-mono">#78350f</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">accent</td><td class="px-3 py-1.5">Bold card borders &amp; glow pulse color</td><td class="px-3 py-1.5 font-mono">#b45309</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">heroA / heroB</td><td class="px-3 py-1.5">Hero section gradient edges</td><td class="px-3 py-1.5 font-mono">#fffbeb / #fef3c7</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">ctaBg</td><td class="px-3 py-1.5">Primary CTA &amp; bottom banner background</td><td class="px-3 py-1.5 font-mono">#b45309</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">bannerBg / bannerText</td><td class="px-3 py-1.5">Event offer banner strip &amp; text color</td><td class="px-3 py-1.5 font-mono">#d97706 / #ffffff</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">sectionAltBg / cardTint</td><td class="px-3 py-1.5">Alternating section / card CSS color tokens</td><td class="px-3 py-1.5 font-mono">#fffbeb / #fffdf5</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">fontScale</td><td class="px-3 py-1.5">Whole-site text &amp; UI scale</td><td class="px-3 py-1.5 font-mono">normal | large | xl</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">cardStyle</td><td class="px-3 py-1.5">Brand &amp; product card appearance</td><td class="px-3 py-1.5 font-mono">elevated | glass | bold-border | clean</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">radiusMode</td><td class="px-3 py-1.5">Button &amp; card corner roundness</td><td class="px-3 py-1.5 font-mono">rounded | pill | sharp</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">spacingMode</td><td class="px-3 py-1.5">Vertical section padding</td><td class="px-3 py-1.5 font-mono">compact | spacious | grand</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">animationMode</td><td class="px-3 py-1.5">Particle &amp; glow animation style</td><td class="px-3 py-1.5 font-mono">subtle | festive | confetti | sparkles | glow | none</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">particleGlyphs</td><td class="px-3 py-1.5">Emojis/symbols shown in event particles</td><td class="px-3 py-1.5 font-mono">["🌼","🌺","✨"]</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">particleCount</td><td class="px-3 py-1.5">Number of particles rendered</td><td class="px-3 py-1.5 font-mono">6–28</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">particleSpeed</td><td class="px-3 py-1.5">Animation duration in seconds (lower = faster)</td><td class="px-3 py-1.5 font-mono">3–12</td></tr>
+                      <tr><td class="px-3 py-1.5 font-mono font-bold text-slate-900">particleSize</td><td class="px-3 py-1.5">Particle font size in pixels</td><td class="px-3 py-1.5 font-mono">14–44</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
           </div>
 
           <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 text-xs">
@@ -1877,22 +1941,135 @@
         } catch (err) { showToast(err.message, true); }
       });
 
+      function syncThemeControlsFromObj(obj) {
+        if (!obj || typeof obj !== 'object') return;
+        if (obj.animationMode) document.getElementById('setAnimMode').value = obj.animationMode;
+        if (obj.fontScale) document.getElementById('advFontScale').value = obj.fontScale;
+        if (obj.cardStyle) document.getElementById('advCardStyle').value = obj.cardStyle;
+        if (obj.radiusMode) document.getElementById('advRadiusMode').value = obj.radiusMode;
+        if (obj.spacingMode) document.getElementById('advSpacingMode').value = obj.spacingMode;
+        if (obj.particleSize) document.getElementById('advParticleSize').value = Number(obj.particleSize) || 24;
+      }
+
+      function buildThemeGuidePayload() {
+        return {
+          _title: 'Phone Lab — Custom Theme JSON Guide & Annotated Template',
+          _howToUse: [
+            '1. Edit any value inside sampleTheme below (or start from any downloaded preset file).',
+            '2. In Admin -> Site & Branches -> Event Theme & Animation Studio, paste it OR click "Import .json".',
+            '3. Note: clicking "Save All Changes" syncs fontScale, cardStyle, radiusMode, spacingMode, and particleSize from the 5 Advanced Design dropdowns.',
+            '4. All changes publish live via Supabase Realtime to index.html.'
+          ],
+          _fieldGuide: {
+            topBarBg: { type: 'hex color', controls: 'Top announcement bar background (.theme-topbar)' },
+            accent: { type: 'hex color', controls: 'Bold-border card outlines and glow pulse shadow (--theme-accent)' },
+            heroA: { type: 'hex color', controls: 'Hero section top-left gradient color (--theme-hero-a)' },
+            heroB: { type: 'hex color', controls: 'Hero section bottom-right gradient color (--theme-hero-b)' },
+            ctaBg: { type: 'hex color', controls: 'Primary CTA / bottom banner background (.theme-cta-bg)' },
+            bannerBg: { type: 'hex color', controls: 'Seasonal event banner background (.theme-banner)' },
+            bannerText: { type: 'hex color', controls: 'Seasonal event banner text color (--theme-banner-text)' },
+            sectionAltBg: { type: 'hex color', controls: 'Alternating section surface CSS token (--theme-section-alt)' },
+            cardTint: { type: 'hex color', controls: 'Card surface tint CSS token (--theme-card)' },
+            fontScale: { type: 'enum', options: ['normal', 'large', 'xl'], controls: 'Root HTML font size scaling across all sections' },
+            cardStyle: { type: 'enum', options: ['elevated', 'glass', 'bold-border', 'clean'], controls: 'Brand and accessory card visual style' },
+            radiusMode: { type: 'enum', options: ['rounded', 'pill', 'sharp'], controls: 'Button and card border radius' },
+            spacingMode: { type: 'enum', options: ['compact', 'spacious', 'grand'], controls: 'Vertical padding across sections' },
+            animationMode: { type: 'enum', options: ['subtle', 'festive', 'confetti', 'sparkles', 'glow', 'none'], controls: 'Event particle / glow animation mode' },
+            particleGlyphs: { type: 'string[]', controls: 'Emoji/symbol array rendered as particles' },
+            particleCount: { type: 'number', range: '6-28', controls: 'Total animated particles rendered' },
+            particleSpeed: { type: 'number', range: '3-12', controls: 'Duration in seconds (lower = faster)' },
+            particleSize: { type: 'number', range: '14-44', controls: 'Particle font size in pixels (--particle-size)' }
+          },
+          sampleTheme: S.THEME_PRESETS.onam || S.THEME_PRESETS.default,
+          allPresets: S.THEME_PRESETS
+        };
+      }
+
+      function renderSampleThemeDownloads() {
+        const grid = document.getElementById('sampleThemeDownloadGrid');
+        if (!grid) return;
+        const list = (S.EVENT_THEMES || []).filter(t => t.id !== 'custom' && S.THEME_PRESETS[t.id]);
+        grid.innerHTML = list.map(t => {
+          const shortName = t.label.split('—')[0].trim();
+          const swatch = (S.THEME_PRESETS[t.id] || {}).accent || '#1d4ed8';
+          return `<button type="button" data-dl-preset="${esc(t.id)}" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-brand-50 text-slate-800 border border-slate-200 hover:border-brand-300 text-[11px] font-semibold transition">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10" style="background:${esc(swatch)}"></span>
+            <span>${esc(shortName)}</span>
+            <i data-lucide="download" class="w-3 h-3 text-slate-400"></i>
+          </button>`;
+        }).join('');
+        grid.querySelectorAll('[data-dl-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.dlPreset;
+            const preset = S.THEME_PRESETS[id];
+            if (!preset) return;
+            downloadFile(`phonelab-theme-${id}.json`, JSON.stringify(preset, null, 2), 'application/json');
+            showToast(`Downloaded phonelab-theme-${id}.json`);
+          });
+        });
+      }
+
       document.getElementById('loadPresetJsonBtn').addEventListener('click', () => {
         const th = document.getElementById('setTheme').value;
         const preset = S.THEME_PRESETS[th] || S.THEME_PRESETS.default;
         document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
-        document.getElementById('setAnimMode').value = preset.animationMode || 'subtle';
-        document.getElementById('advFontScale').value = preset.fontScale || 'large';
-        document.getElementById('advCardStyle').value = preset.cardStyle || 'elevated';
-        document.getElementById('advRadiusMode').value = preset.radiusMode || 'rounded';
-        document.getElementById('advSpacingMode').value = preset.spacingMode || 'spacious';
-        document.getElementById('advParticleSize').value = preset.particleSize || 24;
+        syncThemeControlsFromObj(preset);
         showToast('Preset loaded — click Save to apply live');
       });
       document.getElementById('copyThemeJsonBtn').addEventListener('click', () => {
         const txt = document.getElementById('setCustomThemeJson').value;
         if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('Theme JSON copied')).catch(() => {});
       });
+      document.getElementById('dlCurrentThemeBtn').addEventListener('click', () => {
+        const raw = document.getElementById('setCustomThemeJson').value.trim();
+        let data = null;
+        if (raw) {
+          try { data = JSON.parse(raw); } catch (err) { return showToast('Fix invalid JSON before downloading: ' + err.message, true); }
+        } else {
+          const th = document.getElementById('setTheme').value || 'default';
+          data = Object.assign({}, S.THEME_PRESETS[th] || S.THEME_PRESETS.default);
+        }
+        data.animationMode = document.getElementById('setAnimMode').value || data.animationMode || 'subtle';
+        data.fontScale = document.getElementById('advFontScale').value || data.fontScale || 'large';
+        data.cardStyle = document.getElementById('advCardStyle').value || data.cardStyle || 'elevated';
+        data.radiusMode = document.getElementById('advRadiusMode').value || data.radiusMode || 'rounded';
+        data.spacingMode = document.getElementById('advSpacingMode').value || data.spacingMode || 'spacious';
+        data.particleSize = Number(document.getElementById('advParticleSize').value) || data.particleSize || 24;
+        const fileTag = (document.getElementById('setTheme').value || 'custom').replace(/[^a-z0-9_-]/gi, '');
+        downloadFile(`phonelab-theme-${fileTag}-current.json`, JSON.stringify(data, null, 2), 'application/json');
+        showToast('Current theme JSON downloaded');
+      });
+      document.getElementById('dlAllThemesBtn').addEventListener('click', () => {
+        downloadFile('phonelab-all-themes.json', JSON.stringify(S.THEME_PRESETS, null, 2), 'application/json');
+        showToast('Downloaded all presets pack');
+      });
+      document.getElementById('dlThemeGuideBtn').addEventListener('click', () => {
+        downloadFile('phonelab-theme-guide.json', JSON.stringify(buildThemeGuidePayload(), null, 2), 'application/json');
+        showToast('Downloaded theme key guide JSON');
+      });
+      document.getElementById('importThemeJsonBtn').addEventListener('click', () => {
+        document.getElementById('importThemeJsonInput').click();
+      });
+      document.getElementById('importThemeJsonInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('JSON file must be an object.');
+          }
+          const themeObj = (parsed.sampleTheme && typeof parsed.sampleTheme === 'object') ? parsed.sampleTheme : parsed;
+          document.getElementById('setCustomThemeJson').value = JSON.stringify(themeObj, null, 2);
+          document.getElementById('setTheme').value = 'custom';
+          syncThemeControlsFromObj(themeObj);
+          showToast(`Imported ${file.name} — click Save to publish live`);
+        } catch (err) {
+          showToast('Import failed: ' + err.message, true);
+        }
+      });
+      renderSampleThemeDownloads();
 
       document.getElementById('staffForm').addEventListener('submit', async e => {
         e.preventDefault();
