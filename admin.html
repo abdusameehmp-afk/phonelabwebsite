@@ -643,6 +643,77 @@
               <span class="font-semibold text-slate-800">Auto-open <strong>Free Doorstep Pickup &amp; Delivery</strong> popup when visitors open the website</span>
               <span class="text-[11px] text-slate-500 hidden sm:inline">(floating button stays visible either way)</span>
             </label>
+
+            <!-- Event / New Year Countdown Card Setup (No SQL migration needed — saved in customThemeJson.countdown) -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input id="cdEnabled" type="checkbox" class="rounded border-slate-300 text-brand-700 focus:ring-brand-600 w-4 h-4" />
+                  <span class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="timer" class="w-4 h-4 text-brand-700"></i> Event / New Year Countdown Card
+                  </span>
+                </label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" id="cdPresetNewYearBtn" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-[11px]">New Year 2027</button>
+                  <button type="button" id="cdPreset24hBtn" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[11px]">Flash +24 Hours</button>
+                  <button type="button" id="cdTurnOffBtn" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px]">Turn Off</button>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label for="cdTitleEn" class="block font-bold text-slate-700 mb-1">Event Title (EN)</label>
+                  <input id="cdTitleEn" type="text" placeholder="e.g. New Year 2027 Countdown!" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div>
+                  <label for="cdTitleMl" class="block font-bold text-slate-700 mb-1">Event Title (ML)</label>
+                  <input id="cdTitleMl" type="text" placeholder="e.g. പുതുവത്സര കൗണ്ട്‌ഡൗൺ!" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div>
+                  <label for="cdTarget" class="block font-bold text-slate-700 mb-1">Event Date &amp; Time</label>
+                  <input id="cdTarget" type="datetime-local" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div>
+                  <label for="cdStyle" class="block font-bold text-slate-700 mb-1">Display Style</label>
+                  <select id="cdStyle" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                    <option value="card">Full Festive Card</option>
+                    <option value="strip">Compact Slim Strip</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cdSubEn" class="block font-bold text-slate-700 mb-1">Subtitle / Offer (EN)</label>
+                  <input id="cdSubEn" type="text" placeholder="e.g. Special festive offers across all 3 Phone Lab branches!" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cdSubMl" class="block font-bold text-slate-700 mb-1">Subtitle / Offer (ML)</label>
+                  <input id="cdSubMl" type="text" placeholder="e.g. മൂന്ന് ബ്രാഞ്ചിലും സ്പെഷ്യൽ ഓഫറുകൾ!" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cdLiveMsgEn" class="block font-bold text-slate-700 mb-1">Message When Event Starts (EN)</label>
+                  <input id="cdLiveMsgEn" type="text" placeholder="e.g. Happy New Year 2027! Offers are LIVE now!" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cdLiveMsgMl" class="block font-bold text-slate-700 mb-1">Message When Event Starts (ML)</label>
+                  <input id="cdLiveMsgMl" type="text" placeholder="e.g. പുതുവത്സരാശംസകൾ! ഓഫറുകൾ ആരംഭിച്ചു!" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div>
+                  <label for="cdCtaLabelEn" class="block font-bold text-slate-700 mb-1">Button Text (EN, optional)</label>
+                  <input id="cdCtaLabelEn" type="text" placeholder="e.g. Book Offer Now" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div>
+                  <label for="cdCtaLabelMl" class="block font-bold text-slate-700 mb-1">Button Text (ML, optional)</label>
+                  <input id="cdCtaLabelMl" type="text" placeholder="e.g. ഇപ്പോൾ ബുക്ക് ചെയ്യൂ" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <div>
+                  <label for="cdCtaUrl" class="block font-bold text-slate-700 mb-1">Button Link</label>
+                  <input id="cdCtaUrl" type="text" value="#book" placeholder="#book or #accessories" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white" />
+                </div>
+                <label class="flex items-center gap-2 pt-4 sm:pt-5 cursor-pointer select-none">
+                  <input id="cdAutoHide" type="checkbox" class="rounded border-slate-300 text-brand-700 focus:ring-brand-600" />
+                  <span class="font-semibold text-slate-700">Auto-hide when time arrives</span>
+                </label>
+              </div>
+              <p id="cdStatusHint" class="text-[11px] text-slate-500">Status: OFF — click <strong>New Year 2027</strong> or turn on the checkbox, then click <strong>Publish Theme Live</strong>.</p>
+            </div>
             <div class="text-xs">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <label for="setCustomThemeJson" class="block font-bold text-slate-700">Custom Theme JSON (auto-updates live when you change options above)</label>
@@ -1714,6 +1785,7 @@
         document.getElementById('advSpacingMode').value = savedJson.spacingMode || presetFallback.spacingMode || 'spacious';
         document.getElementById('advParticleSize').value = savedJson.particleSize || presetFallback.particleSize || 24;
         document.getElementById('advPickupPopup').checked = savedJson.pickupPopupEnabled !== false;
+        fillCountdownControls(savedJson.countdown);
         const tpls = st.waTemplates || S.DEFAULT_WA_TEMPLATES;
         document.getElementById('tplReplyEn').value = tpls.replyEn || S.DEFAULT_WA_TEMPLATES.replyEn;
         document.getElementById('tplReplyMl').value = tpls.replyMl || S.DEFAULT_WA_TEMPLATES.replyMl;
@@ -2052,7 +2124,8 @@
           radiusMode: document.getElementById('advRadiusMode').value || custom.radiusMode || base.radiusMode || 'rounded',
           spacingMode: document.getElementById('advSpacingMode').value || custom.spacingMode || base.spacingMode || 'spacious',
           particleSize: Number(document.getElementById('advParticleSize').value) || custom.particleSize || base.particleSize || 24,
-          pickupPopupEnabled: document.getElementById('advPickupPopup').checked
+          pickupPopupEnabled: document.getElementById('advPickupPopup').checked,
+          countdown: readCountdownFromControls()
         });
         return { themeId, merged, custom, valid, errMsg };
       }
@@ -2171,7 +2244,129 @@
         if (obj.spacingMode) document.getElementById('advSpacingMode').value = obj.spacingMode;
         if (obj.particleSize) document.getElementById('advParticleSize').value = Number(obj.particleSize) || 24;
         if (typeof obj.pickupPopupEnabled === 'boolean') document.getElementById('advPickupPopup').checked = obj.pickupPopupEnabled;
+        if (obj.countdown && typeof obj.countdown === 'object') fillCountdownControls(obj.countdown);
       }
+
+      function toLocalInputVal(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (!Number.isFinite(d.getTime())) return '';
+        const p = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+      }
+
+      function readCountdownFromControls() {
+        const rawTarget = document.getElementById('cdTarget').value;
+        let targetIso = '';
+        if (rawTarget) {
+          const d = new Date(rawTarget);
+          if (Number.isFinite(d.getTime())) targetIso = d.toISOString();
+        }
+        return {
+          enabled: document.getElementById('cdEnabled').checked,
+          titleEn: document.getElementById('cdTitleEn').value.trim(),
+          titleMl: document.getElementById('cdTitleMl').value.trim(),
+          subtitleEn: document.getElementById('cdSubEn').value.trim(),
+          subtitleMl: document.getElementById('cdSubMl').value.trim(),
+          targetIso,
+          liveMessageEn: document.getElementById('cdLiveMsgEn').value.trim(),
+          liveMessageMl: document.getElementById('cdLiveMsgMl').value.trim(),
+          ctaLabelEn: document.getElementById('cdCtaLabelEn').value.trim(),
+          ctaLabelMl: document.getElementById('cdCtaLabelMl').value.trim(),
+          ctaUrl: document.getElementById('cdCtaUrl').value.trim() || '#book',
+          style: document.getElementById('cdStyle').value || 'card',
+          autoHideOnEnd: document.getElementById('cdAutoHide').checked
+        };
+      }
+
+      function updateCountdownStatusHint() {
+        const hint = document.getElementById('cdStatusHint');
+        if (!hint) return;
+        const cd = readCountdownFromControls();
+        if (!cd.enabled) {
+          hint.innerHTML = 'Status: <strong class="text-slate-700">OFF</strong> — hidden on website. Click <strong>New Year 2027</strong> or turn on the checkbox, then click <strong>Publish Theme Live</strong>.';
+        } else if (!cd.targetIso) {
+          hint.innerHTML = 'Status: <strong class="text-amber-700">Needs Date &amp; Time</strong> — pick an event date &amp; time above.';
+        } else {
+          const when = new Date(cd.targetIso).toLocaleString('en-IN');
+          hint.innerHTML = `Status: <strong class="text-green-700">ON</strong> — counts down to <strong>${esc(when)}</strong> (${cd.autoHideOnEnd ? 'auto-hides when ended' : 'shows celebration message when ended'}).`;
+        }
+      }
+
+      function fillCountdownControls(cd) {
+        const c = (cd && typeof cd === 'object') ? cd : {};
+        document.getElementById('cdEnabled').checked = Boolean(c.enabled);
+        document.getElementById('cdTitleEn').value = c.titleEn || '';
+        document.getElementById('cdTitleMl').value = c.titleMl || '';
+        document.getElementById('cdSubEn').value = c.subtitleEn || '';
+        document.getElementById('cdSubMl').value = c.subtitleMl || '';
+        document.getElementById('cdTarget').value = toLocalInputVal(c.targetIso);
+        document.getElementById('cdLiveMsgEn').value = c.liveMessageEn || '';
+        document.getElementById('cdLiveMsgMl').value = c.liveMessageMl || '';
+        document.getElementById('cdCtaLabelEn').value = c.ctaLabelEn || '';
+        document.getElementById('cdCtaLabelMl').value = c.ctaLabelMl || '';
+        document.getElementById('cdCtaUrl').value = c.ctaUrl || '#book';
+        document.getElementById('cdStyle').value = c.style === 'strip' ? 'strip' : 'card';
+        document.getElementById('cdAutoHide').checked = Boolean(c.autoHideOnEnd);
+        updateCountdownStatusHint();
+      }
+
+      function syncCountdownIntoJson() {
+        patchThemeJsonKey('countdown', readCountdownFromControls());
+        updateCountdownStatusHint();
+      }
+
+      ['cdEnabled','cdTitleEn','cdTitleMl','cdSubEn','cdSubMl','cdTarget','cdLiveMsgEn','cdLiveMsgMl','cdCtaLabelEn','cdCtaLabelMl','cdCtaUrl','cdStyle','cdAutoHide'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', syncCountdownIntoJson);
+      });
+
+      document.getElementById('cdPresetNewYearBtn').addEventListener('click', () => {
+        fillCountdownControls({
+          enabled: true,
+          titleEn: 'New Year 2027 Countdown!',
+          titleMl: 'പുതുവത്സര 2027 കൗണ്ട്‌ഡൗൺ!',
+          subtitleEn: 'Special New Year offers starting soon at all Phone Lab branches!',
+          subtitleMl: 'എല്ലാ Phone Lab ബ്രാഞ്ചുകളിലും പുതുവത്സര ഓഫറുകൾ ഉടൻ!',
+          targetIso: '2027-01-01T00:00:00+05:30',
+          liveMessageEn: 'Happy New Year 2027! Festive repair & accessory offers are LIVE now!',
+          liveMessageMl: 'പുതുവത്സരാശംസകൾ 2027! സ്പെഷ്യൽ ഓഫറുകൾ ആരംഭിച്ചു!',
+          ctaLabelEn: 'Book Offer Now',
+          ctaLabelMl: 'ഓഫർ ബുക്ക് ചെയ്യൂ',
+          ctaUrl: '#book',
+          style: 'card',
+          autoHideOnEnd: false
+        });
+        syncCountdownIntoJson();
+        showToast('New Year 2027 preset loaded — click Publish Theme Live');
+      });
+
+      document.getElementById('cdPreset24hBtn').addEventListener('click', () => {
+        const t = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+        fillCountdownControls({
+          enabled: true,
+          titleEn: '24-Hour Special Offer Ends In',
+          titleMl: '24-മണിക്കൂർ സ്പെഷ്യൽ ഓഫർ അവസാനിക്കാൻ',
+          subtitleEn: 'Book your screen or battery service before the offer closes!',
+          subtitleMl: 'ഓഫർ തീരുന്നതിന് മുൻപ് റിപ്പയർ ബുക്ക് ചെയ്യൂ!',
+          targetIso: t,
+          liveMessageEn: '',
+          liveMessageMl: '',
+          ctaLabelEn: 'Claim Offer',
+          ctaLabelMl: 'ഓഫർ നേടൂ',
+          ctaUrl: '#book',
+          style: 'strip',
+          autoHideOnEnd: true
+        });
+        syncCountdownIntoJson();
+        showToast('24-hour flash countdown loaded — click Publish Theme Live');
+      });
+
+      document.getElementById('cdTurnOffBtn').addEventListener('click', () => {
+        document.getElementById('cdEnabled').checked = false;
+        syncCountdownIntoJson();
+        showToast('Countdown turned OFF — click Publish Theme Live to hide it on the site');
+      });
 
       document.getElementById('ovChangeThemeBtn').addEventListener('click', () => {
         switchTab('settings');
@@ -2184,7 +2379,10 @@
       document.getElementById('setTheme').addEventListener('change', (e) => {
         const th = e.target.value;
         if (th !== 'custom' && S.THEME_PRESETS[th]) {
-          const preset = S.THEME_PRESETS[th];
+          const preset = Object.assign({}, S.THEME_PRESETS[th], {
+            pickupPopupEnabled: document.getElementById('advPickupPopup').checked,
+            countdown: readCountdownFromControls()
+          });
           document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
           syncThemeControlsFromObj(preset);
         }
@@ -2224,7 +2422,8 @@
           radiusMode: document.getElementById('advRadiusMode').value || 'rounded',
           spacingMode: document.getElementById('advSpacingMode').value || 'spacious',
           particleSize: Number(document.getElementById('advParticleSize').value) || 24,
-          pickupPopupEnabled: document.getElementById('advPickupPopup').checked
+          pickupPopupEnabled: document.getElementById('advPickupPopup').checked,
+          countdown: readCountdownFromControls()
         });
         const next = Object.assign({}, cache.settings, {
           activeTheme: themeId,
@@ -2305,7 +2504,10 @@
 
       document.getElementById('loadPresetJsonBtn').addEventListener('click', () => {
         const th = document.getElementById('setTheme').value;
-        const preset = S.THEME_PRESETS[th] || S.THEME_PRESETS.default;
+        const preset = Object.assign({}, S.THEME_PRESETS[th] || S.THEME_PRESETS.default, {
+          pickupPopupEnabled: document.getElementById('advPickupPopup').checked,
+          countdown: readCountdownFromControls()
+        });
         document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
         syncThemeControlsFromObj(preset);
         updateThemePreview();
@@ -2553,6 +2755,7 @@
         parsedThemeJson.spacingMode = document.getElementById('advSpacingMode').value || 'spacious';
         parsedThemeJson.particleSize = Number(document.getElementById('advParticleSize').value) || 24;
         parsedThemeJson.pickupPopupEnabled = document.getElementById('advPickupPopup').checked;
+        parsedThemeJson.countdown = readCountdownFromControls();
         const cur = cache.settings;
         const next = Object.assign({}, cur, {
           callNumber: S.sanitizeDigits(document.getElementById('setCallNumber').value) || cur.callNumber,

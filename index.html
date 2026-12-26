@@ -116,6 +116,8 @@
     body[data-theme] .theme-summary-card { background: linear-gradient(155deg, color-mix(in srgb, var(--theme-bar) 68%, #0f172a), #0f172a); transition: background 0.35s ease; }
     body[data-theme] #book .bg-gradient-to-r.from-brand-50.to-sky-50 { background-image: linear-gradient(90deg, var(--theme-hero-a), var(--theme-hero-b)); }
     body[data-theme] .qp-header { background: linear-gradient(135deg, var(--theme-bar), var(--theme-accent)); }
+    body[data-theme] .theme-countdown-card { background: linear-gradient(135deg, var(--theme-bar), color-mix(in srgb, var(--theme-accent) 78%, var(--theme-bar))); color: #ffffff; }
+    body[data-theme] .theme-countdown-tile { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(8px); }
 
     /* Advanced Design Feel Controls (controlled live from Admin) */
     html[data-font-scale="large"] { font-size: 106%; }
@@ -265,6 +267,13 @@
   <main id="top">
     <!-- Optional Live Event / Festival Banner -->
     <div id="eventBanner" class="hidden theme-banner text-center text-xs sm:text-sm font-bold py-2 px-4 shadow-sm"></div>
+
+    <!-- Optional Event / New Year Countdown Section (Controlled from Admin -> Event Theme & Animation Studio) -->
+    <section id="eventCountdownSection" class="hidden px-4 sm:px-6 pt-4 pb-2 theme-hero-bg">
+      <div class="max-w-5xl mx-auto">
+        <div id="eventCountdownBox" class="theme-countdown-card rounded-3xl p-5 sm:p-6 shadow-xl border border-white/20"></div>
+      </div>
+    </section>
 
     <!-- Hero Section -->
     <section class="relative theme-hero-bg border-b border-slate-200 overflow-hidden">
@@ -1479,6 +1488,7 @@
       if (fabCall) fabCall.href = `tel:+91${callNum}`;
       window.__plPickupPopupEnabled = activeTokens.pickupPopupEnabled !== false;
       if (typeof updatePickupPopupLang === 'function') updatePickupPopupLang();
+      if (typeof renderEventCountdown === 'function') renderEventCountdown(activeTokens.countdown);
       const bannerEl = document.getElementById('eventBanner');
       const bannerMsg = state.lang === 'ml' ? (s.eventBannerMl || s.eventBannerEn) : (s.eventBannerEn || s.eventBannerMl);
       if (bannerEl) {
@@ -2589,6 +2599,106 @@
       // Quick Free Doorstep Pickup & Delivery Popup + Floating Button
       initPickupPopup();
     });
+
+    // Live Event / New Year Countdown Card (controlled from Admin)
+    let __plCountdownTimer = null;
+    function renderEventCountdown(cfg) {
+      const sec = document.getElementById('eventCountdownSection');
+      const box = document.getElementById('eventCountdownBox');
+      if (__plCountdownTimer) { clearInterval(__plCountdownTimer); __plCountdownTimer = null; }
+      if (!sec || !box) return;
+      if (!cfg || typeof cfg !== 'object' || !cfg.enabled || !cfg.targetIso) {
+        sec.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const targetMs = new Date(cfg.targetIso).getTime();
+      if (!Number.isFinite(targetMs)) {
+        sec.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const draw = () => {
+        const ml = state.lang === 'ml';
+        const diff = targetMs - Date.now();
+        const title = ml ? (cfg.titleMl || cfg.titleEn || 'Event Countdown') : (cfg.titleEn || cfg.titleMl || 'Event Countdown');
+        const sub = ml ? (cfg.subtitleMl || cfg.subtitleEn || '') : (cfg.subtitleEn || cfg.subtitleMl || '');
+        const liveMsg = ml ? (cfg.liveMessageMl || cfg.liveMessageEn || title) : (cfg.liveMessageEn || cfg.liveMessageMl || title);
+        const ctaLabel = ml ? (cfg.ctaLabelMl || cfg.ctaLabelEn || '') : (cfg.ctaLabelEn || cfg.ctaLabelMl || '');
+        const ctaUrl = cfg.ctaUrl && (/^(#|https?:\/\/|tel:|mailto:)/i.test(String(cfg.ctaUrl).trim())) ? String(cfg.ctaUrl).trim() : '';
+        const isStrip = cfg.style === 'strip';
+
+        if (diff <= 0) {
+          if (cfg.autoHideOnEnd) {
+            sec.classList.add('hidden');
+            box.innerHTML = '';
+            if (__plCountdownTimer) { clearInterval(__plCountdownTimer); __plCountdownTimer = null; }
+            return;
+          }
+          sec.classList.remove('hidden');
+          box.className = `theme-countdown-card ${isStrip ? 'rounded-2xl px-4 py-3' : 'rounded-3xl p-5 sm:p-6'} shadow-xl border border-white/20`;
+          box.innerHTML = `
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+              <div class="space-y-0.5">
+                <div class="text-sm sm:text-lg font-extrabold leading-snug">${escapeHtml(liveMsg)}</div>
+                ${sub ? `<p class="text-xs text-white/85">${escapeHtml(sub)}</p>` : ''}
+              </div>
+              ${ctaLabel && ctaUrl ? `<a href="${escapeHtml(ctaUrl)}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold shadow-sm transition shrink-0">${escapeHtml(ctaLabel)}</a>` : ''}
+            </div>`;
+          if (__plCountdownTimer) { clearInterval(__plCountdownTimer); __plCountdownTimer = null; }
+          return;
+        }
+
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hrs = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const pad = n => String(n).padStart(2, '0');
+        const units = ml
+          ? [{ v: days, l: 'ദിവസം' }, { v: pad(hrs), l: 'മണിക്കൂർ' }, { v: pad(mins), l: 'മിനിറ്റ്' }, { v: pad(secs), l: 'സെക്കൻഡ്' }]
+          : [{ v: days, l: 'Days' }, { v: pad(hrs), l: 'Hours' }, { v: pad(mins), l: 'Mins' }, { v: pad(secs), l: 'Secs' }];
+
+        sec.classList.remove('hidden');
+        if (isStrip) {
+          box.className = 'theme-countdown-card rounded-2xl px-4 py-3 shadow-lg border border-white/20';
+          box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3">
+              <div class="font-extrabold text-xs sm:text-sm">${escapeHtml(title)}</div>
+              <div class="flex items-center gap-1.5 font-mono text-xs sm:text-sm font-extrabold">
+                ${units.map(u => `<span class="theme-countdown-tile px-2 py-1 rounded-lg">${u.v}<span class="font-sans text-[10px] font-semibold opacity-85 ml-0.5">${u.l}</span></span>`).join('')}
+              </div>
+              ${ctaLabel && ctaUrl ? `<a href="${escapeHtml(ctaUrl)}" class="px-3.5 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-[11px] font-extrabold shadow-sm transition shrink-0">${escapeHtml(ctaLabel)}</a>` : ''}
+            </div>`;
+        } else {
+          box.className = 'theme-countdown-card rounded-3xl p-5 sm:p-6 shadow-xl border border-white/20';
+          box.innerHTML = `
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-5 text-center lg:text-left">
+              <div class="space-y-1.5 max-w-xl">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> ${ml ? 'ലൈവ് കൗണ്ട്‌ഡൗൺ' : 'Live Event Countdown'}
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold leading-tight">${escapeHtml(title)}</h2>
+                ${sub ? `<p class="text-xs sm:text-sm text-white/85">${escapeHtml(sub)}</p>` : ''}
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+                <div class="grid grid-cols-4 gap-2 sm:gap-2.5">
+                  ${units.map(u => `
+                    <div class="theme-countdown-tile rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 min-w-[64px] sm:min-w-[74px] text-center">
+                      <div class="font-mono text-xl sm:text-2xl font-extrabold leading-none">${u.v}</div>
+                      <div class="text-[10px] font-semibold uppercase tracking-wide text-white/85 mt-1">${u.l}</div>
+                    </div>`).join('')}
+                </div>
+                ${ctaLabel && ctaUrl ? `<a href="${escapeHtml(ctaUrl)}" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold shadow-md transition whitespace-nowrap">${escapeHtml(ctaLabel)}</a>` : ''}
+              </div>
+            </div>`;
+        }
+      };
+
+      draw();
+      __plCountdownTimer = setInterval(draw, 1000);
+    }
 
     const QP_SESSION_KEY = 'pl_pickup_popup_closed_session';
     const QP_DAY_KEY = 'pl_pickup_popup_hide_day';
