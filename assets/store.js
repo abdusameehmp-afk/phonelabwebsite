@@ -1,13 +1,15 @@
 /* Phone Lab — Shared Supabase Cloud + Local Cache Data Store
- * Uses Supabase Postgres (RLS protected) as the primary source of truth,
- * with localStorage cache for instant zero-flicker homepage rendering.
+ * Tables: site_settings, branches, categories, subcategories, accessories, brands, enquiries, admin_audit_logs
  */
 (function (global) {
   'use strict';
 
   const KEYS = {
     settings: 'phoneLabSettings_v1',
+    categories: 'phoneLabCategories_v1',
+    subcategories: 'phoneLabSubcategories_v1',
     accessories: 'phoneLabAccessories_v1',
+    brands: 'phoneLabBrands_v1',
     enquiries: 'phoneLabEnquiries_v1',
     adminLog: 'phoneLabAdminLog_v1'
   };
@@ -26,98 +28,39 @@
     heroBadgeMl: 'ആലപ്പുഴയിൽ തത്സമയ റിപ്പയർ & ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ്',
     branches: [
       {
-        id: 'pallana',
-        badgeEn: 'Main Branch',
-        badgeMl: 'പ്രധാന ബ്രാഞ്ച്',
-        titleEn: 'Phone Lab — Kumarakodi, Pallana',
-        titleMl: 'Phone Lab — കുമരകോടി, പല്ലന',
-        addrEn: 'Kumarakodi Junction, Pallana, Alappuzha District, Kerala',
-        addrMl: 'കുമരകോടി ജംഗ്ഷൻ, പല്ലന, ആലപ്പുഴ ജില്ല, കേരളം',
-        hoursEn: 'Timings: Call or WhatsApp to confirm',
-        hoursMl: 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
+        id: 'pallana', badgeEn: 'Main Branch', badgeMl: 'പ്രധാന ബ്രാഞ്ച്',
+        titleEn: 'Phone Lab — Kumarakodi, Pallana', titleMl: 'Phone Lab — കുമരകോടി, പല്ലന',
+        addrEn: 'Kumarakodi Junction, Pallana, Alappuzha District, Kerala', addrMl: 'കുമരകോടി ജംഗ്ഷൻ, പല്ലന, ആലപ്പുഴ ജില്ല, കേരളം',
+        hoursEn: 'Timings: Call or WhatsApp to confirm', hoursMl: 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kumarakodi+Junction+Pallana+Alappuzha+Kerala',
         waLabel: 'Kumarakodi Pallana - Main Branch'
       },
       {
-        id: 'panoor',
-        badgeEn: 'Branch 2',
-        badgeMl: 'ബ്രാഞ്ച് 2',
-        titleEn: 'Phone Lab — Panoor Pallimukku',
-        titleMl: 'Phone Lab — പനൂർ പള്ളിമുക്ക്',
-        addrEn: 'Karthikappally Taluk, Alappuzha District, Kerala',
-        addrMl: 'കാർത്തികപ്പള്ളി താലൂക്ക്, ആലപ്പുഴ ജില്ല, കേരളം',
-        hoursEn: 'Timings: Call or WhatsApp to confirm',
-        hoursMl: 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
+        id: 'panoor', badgeEn: 'Branch 2', badgeMl: 'ബ്രാഞ്ച് 2',
+        titleEn: 'Phone Lab — Panoor Pallimukku', titleMl: 'Phone Lab — പനൂർ പള്ളിമുക്ക്',
+        addrEn: 'Karthikappally Taluk, Alappuzha District, Kerala', addrMl: 'കാർത്തികപ്പള്ളി താലൂക്ക്, ആലപ്പുഴ ജില്ല, കേരളം',
+        hoursEn: 'Timings: Call or WhatsApp to confirm', hoursMl: 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=Panoor+Pallimukku+Karthikappally+Alappuzha+Kerala',
         waLabel: 'Panoor Pallimukku'
       },
       {
-        id: 'kvjetty',
-        badgeEn: 'Branch 3',
-        badgeMl: 'ബ്രാഞ്ച് 3',
-        titleEn: 'Phone Lab — KV Jetty, Pallana',
-        titleMl: 'Phone Lab — KV ജെട്ടി, പല്ലന',
-        addrEn: 'KV Jetty, Pallana, Alappuzha District, Kerala',
-        addrMl: 'KV ജെട്ടി, പല്ലന, ആലപ്പുഴ ജില്ല, കേരളം',
-        hoursEn: 'Timings: Call or WhatsApp to confirm',
-        hoursMl: 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
+        id: 'kvjetty', badgeEn: 'Branch 3', badgeMl: 'ബ്രാഞ്ച് 3',
+        titleEn: 'Phone Lab — KV Jetty, Pallana', titleMl: 'Phone Lab — KV ജെട്ടി, പല്ലന',
+        addrEn: 'KV Jetty, Pallana, Alappuzha District, Kerala', addrMl: 'KV ജെട്ടി, പല്ലന, ആലപ്പുഴ ജില്ല, കേരളം',
+        hoursEn: 'Timings: Call or WhatsApp to confirm', hoursMl: 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=KV+Jetty+Pallana+Alappuzha+Kerala',
         waLabel: 'KV Jetty, Pallana'
       }
     ]
   };
 
-  const DEFAULT_ACCESSORIES = [
-    {
-      id: 'def-charger',
-      name: 'Mobile Charger',
-      nameMl: 'മൊബൈൽ ചാർജർ',
-      category: 'charger',
-      price: '',
-      description: 'Fast & standard chargers for Android & iPhone. Available across all 3 branches.',
-      descriptionMl: 'Android & iPhone ഫോണുകൾക്കുള്ള ഫാസ്റ്റ് & സാധാരണ ചാർജറുകൾ. മൂന്ന് ബ്രാഞ്ചിലും ലഭ്യം.',
-      inStock: true
-    },
-    {
-      id: 'def-headphone',
-      name: 'Headphone / Wired Earphone',
-      nameMl: 'ഹെഡ്‍ഫോൺ / വയേർഡ് ഇയർഫോൺ',
-      category: 'headphone',
-      price: '',
-      description: '3.5mm & Type-C wired headphones with clear sound and mic.',
-      descriptionMl: 'വ്യക്തമായ ശബ്ദവും മൈക്കുമുള്ള 3.5mm & Type-C വയേർഡ് ഹെഡ്‍ഫോണുകൾ.',
-      inStock: true
-    },
-    {
-      id: 'def-cable',
-      name: 'Charging & Data Cable',
-      nameMl: 'ചാർജിംഗ് & ഡാറ്റ കേബിൾ',
-      category: 'cable',
-      price: '',
-      description: 'USB-C, Lightning & Micro-USB durable fast-charging cables.',
-      descriptionMl: 'ഈടുനിൽക്കുന്ന USB-C, Lightning, Micro-USB ഫാസ്റ്റ് ചാർജിംഗ് കേബിളുകൾ.',
-      inStock: true
-    },
-    {
-      id: 'def-bt-speaker',
-      name: 'Bluetooth Speaker',
-      nameMl: 'ബ്ലൂടൂത്ത് സ്പീക്കർ',
-      category: 'bt-speaker',
-      price: '',
-      description: 'Portable wireless Bluetooth speakers with rich bass and long battery life.',
-      descriptionMl: 'മികച്ച ബാസും ദീർഘമായ ബാറ്ററി ബാക്കപ്പുമുള്ള പോർട്ടബിൾ ബ്ലൂടൂത്ത് സ്പീക്കറുകൾ.',
-      inStock: true
-    },
-    {
-      id: 'def-bt-headset',
-      name: 'Bluetooth Headset / Neckband',
-      nameMl: 'ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റ് / നെക്ക്ബാൻഡ്',
-      category: 'bt-headset',
-      price: '',
-      description: 'Wireless Bluetooth headsets, neckbands & earbuds for calls and music.',
-      descriptionMl: 'കോളുകൾക്കും പാട്ടിനുമായി വയർലെസ് ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റ്, നെക്ക്ബാൻഡ് & ഇയർബഡ്സ്.',
-      inStock: true
-    }
+  const DEFAULT_CATEGORIES = [
+    { id: 'charger', slug: 'charger', nameEn: 'Chargers', nameMl: 'ചാർജറുകൾ', icon: 'plug-zap', sortOrder: 1, isActive: true },
+    { id: 'headphone', slug: 'headphone', nameEn: 'Headphones', nameMl: 'ഹെഡ്‍ഫോണുകൾ', icon: 'headphones', sortOrder: 2, isActive: true },
+    { id: 'cable', slug: 'cable', nameEn: 'Cables', nameMl: 'കേബിളുകൾ', icon: 'cable', sortOrder: 3, isActive: true },
+    { id: 'bt-speaker', slug: 'bt-speaker', nameEn: 'Bluetooth Speakers', nameMl: 'ബ്ലൂടൂത്ത് സ്പീക്കറുകൾ', icon: 'speaker', sortOrder: 4, isActive: true },
+    { id: 'bt-headset', slug: 'bt-headset', nameEn: 'Bluetooth Headsets', nameMl: 'ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റുകൾ', icon: 'bluetooth', sortOrder: 5, isActive: true },
+    { id: 'other', slug: 'other', nameEn: 'Other', nameMl: 'മറ്റുള്ളവ', icon: 'package', sortOrder: 6, isActive: true }
   ];
 
   const ACC_CATEGORIES = [
@@ -130,53 +73,82 @@
     { id: 'other', en: 'Other', ml: 'മറ്റുള്ളവ', icon: 'package' }
   ];
 
+  const DEFAULT_ACCESSORIES = [
+    { id: 'def-charger', name: 'Mobile Charger', nameMl: 'മൊബൈൽ ചാർജർ', category: 'charger', subcategoryId: null, imageUrl: '', stockQty: null, mrpPrice: '', offerPrice: '', price: '', description: 'Fast & standard chargers for Android & iPhone. Available across all 3 branches.', descriptionMl: 'Android & iPhone ഫോണുകൾക്കുള്ള ഫാസ്റ്റ് & സാധാരണ ചാർജറുകൾ. മൂന്ന് ബ്രാഞ്ചിലും ലഭ്യം.', inStock: true },
+    { id: 'def-headphone', name: 'Headphone / Wired Earphone', nameMl: 'ഹെഡ്‍ഫോൺ / വയേർഡ് ഇയർഫോൺ', category: 'headphone', subcategoryId: null, imageUrl: '', stockQty: null, mrpPrice: '', offerPrice: '', price: '', description: '3.5mm & Type-C wired headphones with clear sound and mic.', descriptionMl: 'വ്യക്തമായ ശബ്ദവും മൈക്കുമുള്ള 3.5mm & Type-C വയേർഡ് ഹെഡ്‍ഫോണുകൾ.', inStock: true },
+    { id: 'def-cable', name: 'Charging & Data Cable', nameMl: 'ചാർജിംഗ് & ഡാറ്റ കേബിൾ', category: 'cable', subcategoryId: null, imageUrl: '', stockQty: null, mrpPrice: '', offerPrice: '', price: '', description: 'USB-C, Lightning & Micro-USB durable fast-charging cables.', descriptionMl: 'ഈടുനിൽക്കുന്ന USB-C, Lightning, Micro-USB ഫാസ്റ്റ് ചാർജിംഗ് കേബിളുകൾ.', inStock: true },
+    { id: 'def-bt-speaker', name: 'Bluetooth Speaker', nameMl: 'ബ്ലൂടൂത്ത് സ്പീക്കർ', category: 'bt-speaker', subcategoryId: null, imageUrl: '', stockQty: null, mrpPrice: '', offerPrice: '', price: '', description: 'Portable wireless Bluetooth speakers with rich bass and long battery life.', descriptionMl: 'മികച്ച ബാസും ദീർഘമായ ബാറ്ററി ബാക്കപ്പുമുള്ള പോർട്ടബിൾ ബ്ലൂടൂത്ത് സ്പീക്കറുകൾ.', inStock: true },
+    { id: 'def-bt-headset', name: 'Bluetooth Headset / Neckband', nameMl: 'ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റ് / നെക്ക്ബാൻഡ്', category: 'bt-headset', subcategoryId: null, imageUrl: '', stockQty: null, mrpPrice: '', offerPrice: '', price: '', description: 'Wireless Bluetooth headsets, neckbands & earbuds for calls and music.', descriptionMl: 'കോളുകൾക്കും പാട്ടിനുമായി വയർലെസ് ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റ്, നെക്ക്ബാൻഡ് & ഇയർബഡ്സ്.', inStock: true }
+  ];
+
+  const DEFAULT_BRANDS = [
+    { id: 'apple', slug: 'apple', name: 'Apple', tag: 'iPhone', color: 'from-slate-800 to-slate-950', logoUrl: '', sortOrder: 1, isActive: true },
+    { id: 'samsung', slug: 'samsung', name: 'Samsung', tag: 'Galaxy', color: 'from-blue-600 to-blue-800', logoUrl: '', sortOrder: 2, isActive: true },
+    { id: 'xiaomi-redmi', slug: 'xiaomi-redmi', name: 'Xiaomi / Redmi', tag: 'Mi & Note', color: 'from-orange-500 to-orange-600', logoUrl: '', sortOrder: 3, isActive: true },
+    { id: 'oneplus', slug: 'oneplus', name: 'OnePlus', tag: 'Nord & R', color: 'from-red-600 to-red-700', logoUrl: '', sortOrder: 4, isActive: true },
+    { id: 'vivo', slug: 'vivo', name: 'Vivo', tag: 'V, Y & X', color: 'from-sky-500 to-blue-700', logoUrl: '', sortOrder: 5, isActive: true },
+    { id: 'oppo', slug: 'oppo', name: 'Oppo', tag: 'Reno & A', color: 'from-emerald-600 to-teal-700', logoUrl: '', sortOrder: 6, isActive: true },
+    { id: 'realme', slug: 'realme', name: 'Realme', tag: 'Narzo & GT', color: 'from-amber-500 to-yellow-600', logoUrl: '', sortOrder: 7, isActive: true },
+    { id: 'google-pixel', slug: 'google-pixel', name: 'Google Pixel', tag: 'Pixel', color: 'from-indigo-500 to-blue-600', logoUrl: '', sortOrder: 8, isActive: true },
+    { id: 'motorola', slug: 'motorola', name: 'Motorola', tag: 'Edge & G', color: 'from-slate-700 to-blue-900', logoUrl: '', sortOrder: 9, isActive: true },
+    { id: 'poco', slug: 'poco', name: 'Poco', tag: 'X, F & M', color: 'from-yellow-500 to-amber-600', logoUrl: '', sortOrder: 10, isActive: true },
+    { id: 'iqoo', slug: 'iqoo', name: 'iQOO', tag: 'Neo & Z', color: 'from-amber-600 to-slate-900', logoUrl: '', sortOrder: 11, isActive: true },
+    { id: 'nothing', slug: 'nothing', name: 'Nothing', tag: 'Phone', color: 'from-zinc-700 to-zinc-900', logoUrl: '', sortOrder: 12, isActive: true },
+    { id: 'tecno', slug: 'tecno', name: 'Tecno', tag: 'Spark & Camon', color: 'from-blue-500 to-indigo-700', logoUrl: '', sortOrder: 13, isActive: true },
+    { id: 'nokia', slug: 'nokia', name: 'Nokia', tag: 'Classic & G', color: 'from-blue-700 to-sky-800', logoUrl: '', sortOrder: 14, isActive: true },
+    { id: 'honor', slug: 'honor', name: 'Honor', tag: 'Magic & X', color: 'from-cyan-600 to-blue-700', logoUrl: '', sortOrder: 15, isActive: true },
+    { id: 'asus', slug: 'asus', name: 'Asus', tag: 'ROG & Zen', color: 'from-slate-800 to-indigo-900', logoUrl: '', sortOrder: 16, isActive: true },
+    { id: 'huawei', slug: 'huawei', name: 'Huawei', tag: 'P & Nova', color: 'from-rose-600 to-red-800', logoUrl: '', sortOrder: 17, isActive: true },
+    { id: 'laptop', slug: 'laptop', name: 'Laptop', tag: 'All Brands', color: 'from-brand-700 to-brand-900', logoUrl: '', sortOrder: 18, isActive: true }
+  ];
+
+  const BRAND_COLORS = [
+    { label: 'Phone Lab Blue', value: 'from-brand-600 to-brand-800' },
+    { label: 'Deep Blue', value: 'from-blue-600 to-blue-800' },
+    { label: 'Midnight Slate', value: 'from-slate-800 to-slate-950' },
+    { label: 'Emerald Green', value: 'from-emerald-600 to-teal-700' },
+    { label: 'Orange Glow', value: 'from-orange-500 to-orange-600' },
+    { label: 'Ruby Red', value: 'from-red-600 to-red-700' },
+    { label: 'Amber Gold', value: 'from-amber-500 to-yellow-600' },
+    { label: 'Indigo Sky', value: 'from-indigo-500 to-blue-600' },
+    { label: 'Rose Crimson', value: 'from-rose-600 to-red-800' },
+    { label: 'Cyan Blue', value: 'from-cyan-600 to-blue-700' },
+    { label: 'Zinc Charcoal', value: 'from-zinc-700 to-zinc-900' }
+  ];
+
   const VALID_BRANCH_IDS = new Set(['pallana', 'panoor', 'kvjetty']);
 
-  function sb() {
-    return global.PhoneLabSupabase && global.PhoneLabSupabase.getClient();
-  }
-
-  function sbConfig() {
-    return global.PhoneLabSupabase && global.PhoneLabSupabase.CONFIG;
-  }
-
-  function deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-
+  function sb() { return global.PhoneLabSupabase && global.PhoneLabSupabase.getClient(); }
+  function sbConfig() { return global.PhoneLabSupabase && global.PhoneLabSupabase.CONFIG; }
+  function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
   function safeRead(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-      return fallback;
-    }
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
   }
-
   function safeWrite(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-      return true;
-    } catch (e) {
-      return false;
-    }
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
   }
-
-  function makeId(prefix) {
-    return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+  function makeId(prefix) { return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6); }
+  function sanitizeDigits(val) { return String(val || '').replace(/\D+/g, ''); }
+  function slugify(str) {
+    return String(str || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('item-' + Date.now());
   }
-
-  function sanitizeDigits(val) {
-    return String(val || '').replace(/\D+/g, '');
+  function fmtMoney(v) {
+    if (v === null || v === undefined || v === '') return '';
+    return String(v).replace(/\.00$/, '');
   }
-
+  function safeImgUrl(url) {
+    const clean = String(url || '').trim();
+    if (!clean) return '';
+    if (/^https?:\/\//i.test(clean) || clean.startsWith('assets/')) return clean;
+    return '';
+  }
   function escapeHtml(str) {
     return String(str === null || str === undefined ? '' : str).replace(/[&<>"']/g, function (m) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
     });
   }
 
-  // ---- Mapping helpers (DB snake_case <-> UI camelCase) ----
+  // ---- Mappers ----
   function mapSettingsFromDb(row, branches) {
     const base = deepClone(DEFAULT_SETTINGS);
     if (row) {
@@ -195,78 +167,85 @@
     if (Array.isArray(branches) && branches.length) {
       base.branches = branches.map(function (b) {
         return {
-          id: b.id,
-          sortOrder: b.sort_order || 0,
-          badgeEn: b.badge_en || '',
-          badgeMl: b.badge_ml || '',
-          titleEn: b.title_en || '',
-          titleMl: b.title_ml || '',
-          addrEn: b.addr_en || '',
-          addrMl: b.addr_ml || '',
-          hoursEn: b.hours_en || '',
-          hoursMl: b.hours_ml || '',
-          mapUrl: b.map_url || '',
-          waLabel: b.wa_label || b.title_en || b.id
+          id: b.id, sortOrder: b.sort_order || 0,
+          badgeEn: b.badge_en || '', badgeMl: b.badge_ml || '',
+          titleEn: b.title_en || '', titleMl: b.title_ml || '',
+          addrEn: b.addr_en || '', addrMl: b.addr_ml || '',
+          hoursEn: b.hours_en || '', hoursMl: b.hours_ml || '',
+          mapUrl: b.map_url || '', waLabel: b.wa_label || b.title_en || b.id
         };
       });
     }
     return base;
   }
 
-  function mapAccessoryFromDb(r) {
+  function mapCategoryFromDb(r) {
     return {
-      id: String(r.id),
-      dbId: r.id,
-      slug: r.slug || null,
-      name: r.name_en || '',
-      nameMl: r.name_ml || '',
+      id: String(r.id), dbId: r.id, slug: r.slug,
+      nameEn: r.name_en || '', nameMl: r.name_ml || '',
+      icon: r.icon || 'package', sortOrder: r.sort_order || 0, isActive: r.is_active !== false
+    };
+  }
+
+  function mapSubcategoryFromDb(r) {
+    return {
+      id: String(r.id), dbId: r.id, categoryId: String(r.category_id), slug: r.slug,
+      nameEn: r.name_en || '', nameMl: r.name_ml || '',
+      sortOrder: r.sort_order || 0, isActive: r.is_active !== false
+    };
+  }
+
+  function mapAccessoryFromDb(r) {
+    const offer = r.offer_price !== null && r.offer_price !== undefined ? fmtMoney(r.offer_price) : fmtMoney(r.price);
+    const mrp = r.mrp_price !== null && r.mrp_price !== undefined ? fmtMoney(r.mrp_price) : '';
+    return {
+      id: String(r.id), dbId: r.id, slug: r.slug || null,
+      name: r.name_en || '', nameMl: r.name_ml || '',
       category: r.category || 'other',
-      price: r.price !== null && r.price !== undefined ? String(r.price).replace(/\.00$/, '') : '',
-      description: r.description_en || '',
-      descriptionMl: r.description_ml || '',
-      inStock: r.in_stock !== false,
+      subcategoryId: r.subcategory_id !== null && r.subcategory_id !== undefined ? String(r.subcategory_id) : null,
+      imageUrl: safeImgUrl(r.image_url),
+      stockQty: r.stock_qty !== null && r.stock_qty !== undefined ? Number(r.stock_qty) : null,
+      mrpPrice: mrp,
+      offerPrice: offer,
+      price: offer || mrp || '',
+      description: r.description_en || '', descriptionMl: r.description_ml || '',
+      inStock: r.in_stock !== false && (r.stock_qty === null || r.stock_qty === undefined || Number(r.stock_qty) > 0),
       sortOrder: r.sort_order || 0
+    };
+  }
+
+  function mapBrandFromDb(r) {
+    return {
+      id: String(r.id), dbId: r.id, slug: r.slug,
+      name: r.name || '', tag: r.tag || '',
+      color: r.color || 'from-brand-600 to-brand-800',
+      logoUrl: safeImgUrl(r.logo_url),
+      sortOrder: r.sort_order || 0, isActive: r.is_active !== false
     };
   }
 
   function mapEnquiryFromDb(r) {
     return {
-      id: String(r.id),
-      dbId: r.id,
-      timestamp: r.created_at,
-      source: r.source || 'website',
-      type: r.type,
-      status: r.status || 'New',
-      lang: r.lang || 'en',
-      customerName: r.customer_name || '',
-      customerPhone: r.customer_phone || '',
-      place: r.place || '',
-      brand: r.brand || '',
-      model: r.model || '',
-      issues: Array.isArray(r.issues) ? r.issues : [],
-      serviceMode: r.service_mode || '',
-      branchId: r.branch_id || '',
-      accessoryId: r.accessory_id || null,
-      accessoryName: r.accessory_name || '',
-      targetNumber: r.target_number || '',
-      instaDiscount: Boolean(r.insta_discount),
-      estimatedAmount: r.estimated_amount !== null && r.estimated_amount !== undefined ? String(r.estimated_amount).replace(/\.00$/, '') : '',
-      notes: r.notes || ''
+      id: String(r.id), dbId: r.id, timestamp: r.created_at,
+      source: r.source || 'website', type: r.type, status: r.status || 'New', lang: r.lang || 'en',
+      customerName: r.customer_name || '', customerPhone: r.customer_phone || '', place: r.place || '',
+      brand: r.brand || '', model: r.model || '', issues: Array.isArray(r.issues) ? r.issues : [],
+      serviceMode: r.service_mode || '', branchId: r.branch_id || '',
+      accessoryId: r.accessory_id || null, accessoryName: r.accessory_name || '',
+      targetNumber: r.target_number || '', instaDiscount: Boolean(r.insta_discount),
+      estimatedAmount: fmtMoney(r.estimated_amount), notes: r.notes || ''
     };
   }
 
   function mapLogFromDb(r) {
     return {
-      id: String(r.id),
-      timestamp: r.created_at,
-      section: r.section || 'Admin',
-      action: r.action || 'update',
-      details: r.details || '',
-      metadata: r.metadata || {}
+      id: String(r.id), timestamp: r.created_at,
+      section: r.section || 'Admin', action: r.action || 'update',
+      details: r.details || '', metadata: r.metadata || {}
     };
   }
 
-  // ---- Local cache reads (instant paint) ----
+  // ---- Local cache reads ----
   function getSettings() {
     const saved = safeRead(KEYS.settings, null);
     const merged = deepClone(DEFAULT_SETTINGS);
@@ -284,11 +263,10 @@
     }
     return merged;
   }
-
-  function saveSettings(next) {
-    return safeWrite(KEYS.settings, next);
-  }
-
+  function saveSettings(next) { return safeWrite(KEYS.settings, next); }
+  function getCategories() { const s = safeRead(KEYS.categories, null); return Array.isArray(s) && s.length ? s : deepClone(DEFAULT_CATEGORIES); }
+  function getSubcategories() { const s = safeRead(KEYS.subcategories, []); return Array.isArray(s) ? s : []; }
+  function getBrands() { const s = safeRead(KEYS.brands, null); return Array.isArray(s) && s.length ? s : deepClone(DEFAULT_BRANDS); }
   function getAccessories() {
     const saved = safeRead(KEYS.accessories, null);
     if (Array.isArray(saved)) {
@@ -297,51 +275,57 @@
       return saved.map(function (item) {
         const def = item && defMap[item.id];
         if (!def) return item;
-        return Object.assign({}, item, {
-          nameMl: item.nameMl || def.nameMl,
-          descriptionMl: item.descriptionMl || def.descriptionMl
-        });
+        return Object.assign({}, item, { nameMl: item.nameMl || def.nameMl, descriptionMl: item.descriptionMl || def.descriptionMl });
       });
     }
     return deepClone(DEFAULT_ACCESSORIES);
   }
+  function saveAccessories(list) { return safeWrite(KEYS.accessories, list); }
+  function getEnquiries() { const s = safeRead(KEYS.enquiries, []); return Array.isArray(s) ? s : []; }
+  function getAdminLog() { const s = safeRead(KEYS.adminLog, []); return Array.isArray(s) ? s : []; }
 
-  function saveAccessories(list) {
-    return safeWrite(KEYS.accessories, list);
-  }
-
-  function getEnquiries() {
-    const saved = safeRead(KEYS.enquiries, []);
-    return Array.isArray(saved) ? saved : [];
-  }
-
-  function getAdminLog() {
-    const saved = safeRead(KEYS.adminLog, []);
-    return Array.isArray(saved) ? saved : [];
-  }
-
-  // ---- Public website cloud sync & fire-and-forget tracking ----
+  // ---- Public sync & tracking ----
   async function syncPublicData() {
     const client = sb();
     if (!client) return null;
     try {
-      const [setRes, brRes, accRes] = await Promise.all([
+      const [setRes, brRes, catRes, subRes, accRes, brandRes] = await Promise.all([
         client.from('site_settings').select('*').eq('singleton_key', 'default').maybeSingle(),
         client.from('branches').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
-        client.from('accessories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true })
+        client.from('categories').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('id', { ascending: true }),
+        client.from('subcategories').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('id', { ascending: true }),
+        client.from('accessories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+        client.from('brands').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('id', { ascending: true })
       ]);
 
-      const settings = (!setRes.error || !brRes.error)
-        ? mapSettingsFromDb(setRes.data, brRes.error ? null : brRes.data)
-        : getSettings();
+      const settings = (!setRes.error || !brRes.error) ? mapSettingsFromDb(setRes.data, brRes.error ? null : brRes.data) : getSettings();
       if (!setRes.error) safeWrite(KEYS.settings, settings);
+
+      let categories = getCategories();
+      if (!catRes.error && Array.isArray(catRes.data) && catRes.data.length) {
+        categories = catRes.data.map(mapCategoryFromDb);
+        safeWrite(KEYS.categories, categories);
+      }
+
+      let subcategories = getSubcategories();
+      if (!subRes.error && Array.isArray(subRes.data)) {
+        subcategories = subRes.data.map(mapSubcategoryFromDb);
+        safeWrite(KEYS.subcategories, subcategories);
+      }
 
       let accessories = getAccessories();
       if (!accRes.error && Array.isArray(accRes.data)) {
         accessories = accRes.data.map(mapAccessoryFromDb);
         safeWrite(KEYS.accessories, accessories);
       }
-      return { settings, accessories };
+
+      let brands = getBrands();
+      if (!brandRes.error && Array.isArray(brandRes.data) && brandRes.data.length) {
+        brands = brandRes.data.map(mapBrandFromDb);
+        safeWrite(KEYS.brands, brands);
+      }
+
+      return { settings, categories, subcategories, accessories, brands };
     } catch (e) {
       return null;
     }
@@ -368,44 +352,28 @@
       target_number: entry.targetNumber || null,
       insta_discount: Boolean(entry.instaDiscount)
     };
-
-    // Keep local copy for instant fallback
-    const localList = getEnquiries();
-    const localRecord = Object.assign({
-      id: makeId('enq'),
-      timestamp: new Date().toISOString(),
-      source: 'website',
-      status: 'New',
-      estimatedAmount: '',
-      notes: ''
-    }, entry);
-    localList.unshift(localRecord);
-    safeWrite(KEYS.enquiries, localList.slice(0, 200));
-
-    // Send reliably with keepalive so WhatsApp/tel: clicks still deliver
     const cfg = sbConfig();
     if (cfg && cfg.url && cfg.publishableKey && typeof fetch === 'function') {
       fetch(cfg.url + '/rest/v1/enquiries', {
         method: 'POST',
         keepalive: true,
-        headers: {
-          'apikey': cfg.publishableKey,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal'
-        },
+        headers: { 'apikey': cfg.publishableKey, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
         body: JSON.stringify(payload)
       }).catch(function () {});
     }
-    return localRecord;
+    return payload;
   }
 
-  // ---- Authenticated Admin Cloud CRUD ----
+  // ---- Admin Cloud Bundle & CRUD ----
   async function fetchAdminBundle() {
     const client = sb();
-    const [setRes, brRes, accRes, enqRes, logRes] = await Promise.all([
+    const [setRes, brRes, catRes, subRes, accRes, brandRes, enqRes, logRes] = await Promise.all([
       client.from('site_settings').select('*').eq('singleton_key', 'default').maybeSingle(),
       client.from('branches').select('*').order('sort_order', { ascending: true }),
+      client.from('categories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      client.from('subcategories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       client.from('accessories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      client.from('brands').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       client.from('enquiries').select('*').order('created_at', { ascending: false }).limit(500),
       client.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(300)
     ]);
@@ -416,17 +384,24 @@
     if (enqRes.error) throw new Error('Enquiries load failed: ' + enqRes.error.message);
     if (logRes.error) throw new Error('Audit log load failed: ' + logRes.error.message);
 
+    const needsCatalogMigration = Boolean(catRes.error || subRes.error || brandRes.error);
     const settings = mapSettingsFromDb(setRes.data, brRes.data);
+    const categories = (!catRes.error && Array.isArray(catRes.data)) ? catRes.data.map(mapCategoryFromDb) : [];
+    const subcategories = (!subRes.error && Array.isArray(subRes.data)) ? subRes.data.map(mapSubcategoryFromDb) : [];
     const accessories = (accRes.data || []).map(mapAccessoryFromDb);
+    const brands = (!brandRes.error && Array.isArray(brandRes.data)) ? brandRes.data.map(mapBrandFromDb) : [];
     const enquiries = (enqRes.data || []).map(mapEnquiryFromDb);
     const logs = (logRes.data || []).map(mapLogFromDb);
 
     safeWrite(KEYS.settings, settings);
+    if (categories.length) safeWrite(KEYS.categories, categories);
+    safeWrite(KEYS.subcategories, subcategories);
     safeWrite(KEYS.accessories, accessories);
+    if (brands.length) safeWrite(KEYS.brands, brands);
     safeWrite(KEYS.enquiries, enquiries);
     safeWrite(KEYS.adminLog, logs);
 
-    return { settings, accessories, enquiries, logs };
+    return { settings, categories, subcategories, accessories, brands, enquiries, logs, needsCatalogMigration };
   }
 
   async function logAdminActionCloud(action, details, section, metadata) {
@@ -440,19 +415,101 @@
     });
   }
 
+  // Catalogs (Categories)
+  async function saveCategoryCloud(editId, data) {
+    const client = sb();
+    const row = {
+      name_en: data.nameEn,
+      name_ml: data.nameMl || null,
+      icon: data.icon || 'package',
+      sort_order: Number(data.sortOrder) || 0,
+      is_active: data.isActive !== false
+    };
+    if (editId && /^\d+$/.test(String(editId))) {
+      const { error } = await client.from('categories').update(row).eq('id', Number(editId));
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('catalog_edit', `Updated catalog "${data.nameEn}"`, 'Catalogs');
+    } else {
+      row.slug = slugify(data.slug || data.nameEn);
+      const { error } = await client.from('categories').insert(row);
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('catalog_add', `Created catalog "${data.nameEn}"`, 'Catalogs');
+    }
+  }
+
+  async function deleteCategoryCloud(id, name) {
+    const client = sb();
+    const { error } = await client.from('categories').delete().eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('catalog_delete', `Deleted catalog "${name}"`, 'Catalogs');
+  }
+
+  // Sub-Catalogs (Subcategories)
+  async function saveSubcategoryCloud(editId, data) {
+    const client = sb();
+    const row = {
+      category_id: Number(data.categoryId),
+      name_en: data.nameEn,
+      name_ml: data.nameMl || null,
+      sort_order: Number(data.sortOrder) || 0,
+      is_active: data.isActive !== false
+    };
+    if (editId && /^\d+$/.test(String(editId))) {
+      const { error } = await client.from('subcategories').update(row).eq('id', Number(editId));
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('subcatalog_edit', `Updated sub-catalog "${data.nameEn}"`, 'Catalogs');
+    } else {
+      row.slug = slugify(data.slug || data.nameEn);
+      const { error } = await client.from('subcategories').insert(row);
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('subcatalog_add', `Created sub-catalog "${data.nameEn}"`, 'Catalogs');
+    }
+  }
+
+  async function deleteSubcategoryCloud(id, name) {
+    const client = sb();
+    const { error } = await client.from('subcategories').delete().eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('subcatalog_delete', `Deleted sub-catalog "${name}"`, 'Catalogs');
+  }
+
+  // Brands
+  async function saveBrandCloud(editId, data) {
+    const client = sb();
+    const row = {
+      name: data.name,
+      tag: data.tag || '',
+      color: data.color || 'from-brand-600 to-brand-800',
+      logo_url: safeImgUrl(data.logoUrl) || null,
+      sort_order: Number(data.sortOrder) || 0,
+      is_active: data.isActive !== false
+    };
+    if (editId && /^\d+$/.test(String(editId))) {
+      const { error } = await client.from('brands').update(row).eq('id', Number(editId));
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('brand_edit', `Updated brand "${data.name}"`, 'Brands');
+    } else {
+      row.slug = slugify(data.slug || data.name);
+      const { error } = await client.from('brands').insert(row);
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('brand_add', `Added brand "${data.name}"`, 'Brands');
+    }
+  }
+
+  async function deleteBrandCloud(id, name) {
+    const client = sb();
+    const { error } = await client.from('brands').delete().eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('brand_delete', `Deleted brand "${name}"`, 'Brands');
+  }
+
+  // Enquiries
   async function createEnquiryCloud(entry) {
     const client = sb();
     const { data, error } = await client.from('enquiries').insert({
-      source: 'manual',
-      type: entry.type || 'walkin',
-      status: entry.status || 'New',
-      lang: entry.lang || 'en',
-      customer_name: entry.customerName || null,
-      customer_phone: entry.customerPhone || null,
-      place: entry.place || null,
-      brand: entry.brand || null,
-      model: entry.model || null,
-      issues: Array.isArray(entry.issues) ? entry.issues : [],
+      source: 'manual', type: entry.type || 'walkin', status: entry.status || 'New', lang: entry.lang || 'en',
+      customer_name: entry.customerName || null, customer_phone: entry.customerPhone || null, place: entry.place || null,
+      brand: entry.brand || null, model: entry.model || null, issues: Array.isArray(entry.issues) ? entry.issues : [],
       estimated_amount: entry.estimatedAmount !== '' && entry.estimatedAmount !== null ? Number(entry.estimatedAmount) : null,
       notes: entry.notes || null
     }).select().single();
@@ -475,25 +532,36 @@
     await logAdminActionCloud('enquiry_delete', `Deleted enquiry ${label}`, 'Enquiries');
   }
 
+  // Accessories / Products (with image URL, stock qty, real price MRP, offer price & sub-catalog)
   async function saveAccessoryCloud(editId, itemData) {
     const client = sb();
+    const mrp = itemData.mrpPrice !== '' && itemData.mrpPrice !== null && itemData.mrpPrice !== undefined ? Number(itemData.mrpPrice) : null;
+    const offer = itemData.offerPrice !== '' && itemData.offerPrice !== null && itemData.offerPrice !== undefined ? Number(itemData.offerPrice) : null;
+    const stockQty = itemData.stockQty !== '' && itemData.stockQty !== null && itemData.stockQty !== undefined ? Number(itemData.stockQty) : null;
+    const effectiveInStock = stockQty !== null ? (stockQty > 0 && itemData.inStock !== false) : (itemData.inStock !== false);
+
     const row = {
       name_en: itemData.name,
       name_ml: itemData.nameMl || null,
       category: itemData.category || 'other',
-      price: itemData.price !== '' && itemData.price !== null && itemData.price !== undefined ? Number(itemData.price) : null,
-      in_stock: itemData.inStock !== false,
+      subcategory_id: itemData.subcategoryId && /^\d+$/.test(String(itemData.subcategoryId)) ? Number(itemData.subcategoryId) : null,
+      image_url: safeImgUrl(itemData.imageUrl) || null,
+      stock_qty: stockQty,
+      mrp_price: mrp,
+      offer_price: offer,
+      price: offer !== null ? offer : mrp,
+      in_stock: effectiveInStock,
       description_en: itemData.description || null,
       description_ml: itemData.descriptionMl || null
     };
     if (editId && /^\d+$/.test(String(editId))) {
       const { error } = await client.from('accessories').update(row).eq('id', Number(editId));
       if (error) throw new Error(error.message);
-      await logAdminActionCloud('accessory_edit', `Edited accessory "${itemData.name}"`, 'Accessories');
+      await logAdminActionCloud('accessory_edit', `Edited product "${itemData.name}"`, 'Accessories');
     } else {
       const { error } = await client.from('accessories').insert(row);
       if (error) throw new Error(error.message);
-      await logAdminActionCloud('accessory_add', `Added accessory "${itemData.name}"`, 'Accessories');
+      await logAdminActionCloud('accessory_add', `Added product "${itemData.name}"`, 'Accessories');
     }
   }
 
@@ -508,9 +576,10 @@
     const client = sb();
     const { error } = await client.from('accessories').delete().eq('id', Number(id));
     if (error) throw new Error(error.message);
-    await logAdminActionCloud('accessory_delete', `Deleted accessory "${name}"`, 'Accessories');
+    await logAdminActionCloud('accessory_delete', `Deleted product "${name}"`, 'Accessories');
   }
 
+  // Settings & Branches
   async function saveSettingsCloud(next) {
     const client = sb();
     const { error: setErr } = await client.from('site_settings').update({
@@ -529,13 +598,8 @@
 
     for (const b of (next.branches || [])) {
       const { error: brErr } = await client.from('branches').update({
-        title_en: b.titleEn,
-        title_ml: b.titleMl,
-        addr_en: b.addrEn,
-        addr_ml: b.addrMl,
-        hours_en: b.hoursEn,
-        hours_ml: b.hoursMl,
-        map_url: b.mapUrl
+        title_en: b.titleEn, title_ml: b.titleMl, addr_en: b.addrEn, addr_ml: b.addrMl,
+        hours_en: b.hoursEn, hours_ml: b.hoursMl, map_url: b.mapUrl
       }).eq('id', b.id);
       if (brErr) throw new Error(`Branch ${b.id}: ` + brErr.message);
     }
@@ -547,56 +611,44 @@
   function exportAllData(bundle) {
     return {
       app: 'Phone Lab Website Data',
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       settings: (bundle && bundle.settings) || getSettings(),
+      categories: (bundle && bundle.categories) || getCategories(),
+      subcategories: (bundle && bundle.subcategories) || getSubcategories(),
+      brands: (bundle && bundle.brands) || getBrands(),
       accessories: (bundle && bundle.accessories) || getAccessories(),
       enquiries: (bundle && bundle.enquiries) || getEnquiries(),
       adminLog: (bundle && bundle.logs) || getAdminLog()
     };
   }
 
-  function csvCell(v) {
-    const s = String(v === null || v === undefined ? '' : v).replace(/"/g, '""');
-    return '"' + s + '"';
-  }
-
+  function csvCell(v) { return '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"'; }
   function buildEnquiriesCsv(rows) {
-    const header = [
-      'ID', 'Timestamp', 'Source', 'Type', 'Status', 'Language',
-      'Customer Name', 'Customer Phone', 'Place', 'Brand', 'Model',
-      'Issues', 'Service Mode', 'Branch ID', 'Accessory', 'Target Number',
-      'Instagram Discount', 'Estimated Amount', 'Notes'
-    ];
+    const header = ['ID','Timestamp','Source','Type','Status','Language','Customer Name','Customer Phone','Place','Brand','Model','Issues','Service Mode','Branch ID','Accessory','Target Number','Instagram Discount','Estimated Amount','Notes'];
     const lines = [header.map(csvCell).join(',')];
     rows.forEach(function (r) {
-      lines.push([
-        r.id, r.timestamp, r.source, r.type, r.status, r.lang,
-        r.customerName, r.customerPhone, r.place, r.brand, r.model,
-        Array.isArray(r.issues) ? r.issues.join('; ') : r.issues,
-        r.serviceMode, r.branchId, r.accessoryName, r.targetNumber,
-        r.instaDiscount ? 'Yes' : 'No', r.estimatedAmount, r.notes
-      ].map(csvCell).join(','));
+      lines.push([r.id,r.timestamp,r.source,r.type,r.status,r.lang,r.customerName,r.customerPhone,r.place,r.brand,r.model,Array.isArray(r.issues)?r.issues.join('; '):r.issues,r.serviceMode,r.branchId,r.accessoryName,r.targetNumber,r.instaDiscount?'Yes':'No',r.estimatedAmount,r.notes].map(csvCell).join(','));
     });
     return lines.join('\r\n');
   }
 
-  // ---- Supabase Realtime Subscriptions (live cross-device updates) ----
+  // ---- Supabase Realtime Subscriptions ----
   let publicChannel = null;
   let adminChannel = null;
 
   function subscribePublicRealtime(onChange) {
     const client = sb();
     if (!client || typeof client.channel !== 'function') return null;
-    if (publicChannel) {
-      try { client.removeChannel(publicChannel); } catch (e) {}
-      publicChannel = null;
-    }
+    if (publicChannel) { try { client.removeChannel(publicChannel); } catch (e) {} publicChannel = null; }
     publicChannel = client
       .channel('phonelab-public-live')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, onChange)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'branches' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'categories' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'subcategories' }, onChange)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'accessories' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'brands' }, onChange)
       .subscribe();
     return publicChannel;
   }
@@ -604,60 +656,37 @@
   function subscribeAdminRealtime(onChange, onStatus) {
     const client = sb();
     if (!client || typeof client.channel !== 'function') return null;
-    if (adminChannel) {
-      try { client.removeChannel(adminChannel); } catch (e) {}
-      adminChannel = null;
-    }
+    if (adminChannel) { try { client.removeChannel(adminChannel); } catch (e) {} adminChannel = null; }
     adminChannel = client
       .channel('phonelab-admin-live')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'enquiries' }, payload => onChange('enquiries', payload))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'accessories' }, payload => onChange('accessories', payload))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, payload => onChange('site_settings', payload))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'branches' }, payload => onChange('branches', payload))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_audit_logs' }, payload => onChange('admin_audit_logs', payload))
-      .subscribe(status => {
-        if (typeof onStatus === 'function') onStatus(status);
-      });
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'enquiries' }, p => onChange('enquiries', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'categories' }, p => onChange('categories', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'subcategories' }, p => onChange('subcategories', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'accessories' }, p => onChange('accessories', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'brands' }, p => onChange('brands', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, p => onChange('site_settings', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'branches' }, p => onChange('branches', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_audit_logs' }, p => onChange('admin_audit_logs', p))
+      .subscribe(status => { if (typeof onStatus === 'function') onStatus(status); });
     return adminChannel;
   }
 
   function unsubscribeAdminRealtime() {
     const client = sb();
-    if (client && adminChannel) {
-      try { client.removeChannel(adminChannel); } catch (e) {}
-      adminChannel = null;
-    }
+    if (client && adminChannel) { try { client.removeChannel(adminChannel); } catch (e) {} adminChannel = null; }
   }
 
   global.PhoneLabStore = {
-    KEYS,
-    DEFAULT_SETTINGS,
-    DEFAULT_ACCESSORIES,
-    ACC_CATEGORIES,
-    sanitizeDigits,
-    makeId,
-    escapeHtml,
-    getSettings,
-    saveSettings,
-    getAccessories,
-    saveAccessories,
-    getEnquiries,
-    getAdminLog,
-    syncPublicData,
-    recordEnquiry,
-    fetchAdminBundle,
-    logAdminActionCloud,
-    createEnquiryCloud,
-    updateEnquiryStatusCloud,
-    deleteEnquiryCloud,
-    saveAccessoryCloud,
-    toggleAccessoryStockCloud,
-    deleteAccessoryCloud,
-    saveSettingsCloud,
-    exportAllData,
-    buildEnquiriesCsv,
-    subscribePublicRealtime,
-    subscribeAdminRealtime,
-    unsubscribeAdminRealtime
+    KEYS, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, ACC_CATEGORIES, DEFAULT_ACCESSORIES, DEFAULT_BRANDS, BRAND_COLORS,
+    sanitizeDigits, slugify, makeId, escapeHtml, safeImgUrl, fmtMoney,
+    getSettings, saveSettings, getCategories, getSubcategories, getBrands, getAccessories, saveAccessories, getEnquiries, getAdminLog,
+    syncPublicData, recordEnquiry, fetchAdminBundle, logAdminActionCloud,
+    saveCategoryCloud, deleteCategoryCloud,
+    saveSubcategoryCloud, deleteSubcategoryCloud,
+    saveBrandCloud, deleteBrandCloud,
+    createEnquiryCloud, updateEnquiryStatusCloud, deleteEnquiryCloud,
+    saveAccessoryCloud, toggleAccessoryStockCloud, deleteAccessoryCloud,
+    saveSettingsCloud, exportAllData, buildEnquiriesCsv,
+    subscribePublicRealtime, subscribeAdminRealtime, unsubscribeAdminRealtime
   };
 })(window);

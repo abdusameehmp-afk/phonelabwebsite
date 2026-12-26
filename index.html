@@ -24,8 +24,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=3"></script>
-  <script src="assets/store.js?v=3"></script>
+  <script src="assets/supabase-config.js?v=4"></script>
+  <script src="assets/store.js?v=4"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -421,7 +421,9 @@
         </div>
 
         <!-- Category Filter Pills -->
-        <div id="accFilterBar" class="flex flex-wrap gap-2 mb-6"></div>
+        <div id="accFilterBar" class="flex flex-wrap gap-2 mb-3"></div>
+        <!-- Sub-Catalog Filter Pills (shown when selected catalog has sub-catalogs) -->
+        <div id="accSubFilterBar" class="hidden flex flex-wrap gap-2 mb-6"></div>
 
         <!-- Accessories Grid -->
         <div id="accGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -1228,10 +1230,14 @@
       place: '',
       instaDiscount: false,
       accCategory: 'all',
+      accSubCategory: 'all',
       accAdminEnabled: false,
       accManageMode: false,
       lastAccFocus: null,
       settings: STORE.getSettings(),
+      categories: STORE.getCategories ? STORE.getCategories() : [],
+      subcategories: STORE.getSubcategories ? STORE.getSubcategories() : [],
+      brands: STORE.getBrands ? STORE.getBrands() : BRANDS,
       accessories: loadAccessories()
     };
 
@@ -1367,11 +1373,15 @@
       });
     }
 
+    function getActiveBrands() {
+      return (Array.isArray(state.brands) && state.brands.length) ? state.brands : BRANDS;
+    }
+
     function renderBrands(filter = '') {
       const grid = document.getElementById('brandGrid');
       const noMsg = document.getElementById('noBrandMsg');
       const q = filter.trim().toLowerCase();
-      const filtered = BRANDS.filter(b => b.name.toLowerCase().includes(q) || b.tag.toLowerCase().includes(q));
+      const filtered = getActiveBrands().filter(b => b.name.toLowerCase().includes(q) || (b.tag || '').toLowerCase().includes(q));
 
       if (!filtered.length) {
         grid.innerHTML = '';
@@ -1381,14 +1391,15 @@
       noMsg.classList.add('hidden');
       grid.innerHTML = filtered.map(b => {
         const active = state.brand === b.name;
+        const avatar = b.logoUrl
+          ? `<img src="${escapeHtml(b.logoUrl)}" alt="${escapeHtml(b.name)}" loading="lazy" onerror="this.style.display='none'" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-100 p-1 mb-2 shadow-sm" />`
+          : `<div class="w-11 h-11 rounded-xl bg-gradient-to-br ${escapeHtml(b.color || 'from-brand-600 to-brand-800')} text-white font-extrabold text-sm flex items-center justify-center mb-2 shadow-sm">${escapeHtml(b.name.slice(0, 2).toUpperCase())}</div>`;
         return `
-          <button type="button" data-brand="${b.name}"
+          <button type="button" data-brand="${escapeHtml(b.name)}"
             class="brand-card flex flex-col items-center justify-center p-4 rounded-2xl border text-center bg-white ${active ? 'border-brand-700 ring-2 ring-brand-600/25 bg-brand-50/40' : 'border-slate-200 hover:border-brand-300'}">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${b.color} text-white font-extrabold text-sm flex items-center justify-center mb-2 shadow-sm">
-              ${b.name.slice(0, 2).toUpperCase()}
-            </div>
-            <div class="font-bold text-xs sm:text-sm text-slate-900 leading-tight">${b.name}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">${b.tag}</div>
+            ${avatar}
+            <div class="font-bold text-xs sm:text-sm text-slate-900 leading-tight">${escapeHtml(b.name)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(b.tag || '')}</div>
           </button>
         `;
       }).join('');
@@ -1409,7 +1420,7 @@
       const sel = document.getElementById('selectedBrand');
       const current = state.brand;
       sel.innerHTML = `<option value="">${t('selectBrandOpt')}</option>` +
-        BRANDS.map(b => `<option value="${b.name}">${b.name}</option>`).join('') +
+        getActiveBrands().map(b => `<option value="${escapeHtml(b.name)}">${escapeHtml(b.name)}</option>`).join('') +
         `<option value="Other Brand">${t('otherBrandOpt')}</option>`;
       sel.value = current;
     }
@@ -1536,30 +1547,71 @@
     }
 
 
+    function getDynamicCategories() {
+      if (Array.isArray(state.categories) && state.categories.length) {
+        return [{ id: 'all', en: 'All', ml: 'എല്ലാം', icon: 'layout-grid', dbId: null }].concat(
+          state.categories.map(c => ({ id: c.slug, en: c.nameEn, ml: c.nameMl || c.nameEn, icon: c.icon || 'package', dbId: c.id }))
+        );
+      }
+      return ACC_CATEGORIES.map(c => Object.assign({ dbId: null }, c));
+    }
+
     function getAccCategoryMeta(catId) {
-      return ACC_CATEGORIES.find(c => c.id === catId) || ACC_CATEGORIES[ACC_CATEGORIES.length - 1];
+      const list = getDynamicCategories();
+      return list.find(c => c.id === catId) || list[list.length - 1] || { id: catId, en: catId, ml: catId, icon: 'package' };
     }
 
     function renderAccessoryFilters() {
       const bar = document.getElementById('accFilterBar');
-      bar.innerHTML = ACC_CATEGORIES.map(c => {
+      const subBar = document.getElementById('accSubFilterBar');
+      const cats = getDynamicCategories();
+      bar.innerHTML = cats.map(c => {
         const active = state.accCategory === c.id;
         return `
-          <button type="button" data-acc-cat="${c.id}"
+          <button type="button" data-acc-cat="${escapeHtml(c.id)}"
             class="acc-filter ${active ? 'active' : 'bg-white text-slate-700 border-slate-300 hover:border-brand-400'} border text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition">
-            <i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i>
-            <span>${c[state.lang]}</span>
+            <i data-lucide="${escapeHtml(c.icon)}" class="w-3.5 h-3.5"></i>
+            <span>${escapeHtml(c[state.lang])}</span>
           </button>
         `;
       }).join('');
       bar.querySelectorAll('button[data-acc-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.accCategory = btn.getAttribute('data-acc-cat');
+          state.accSubCategory = 'all';
           renderAccessoryFilters();
           renderAccessories();
           if (window.lucide) lucide.createIcons();
         });
       });
+
+      // Sub-catalog pills for selected main catalog
+      if (subBar) {
+        const parent = cats.find(c => c.id === state.accCategory && c.dbId);
+        const subs = parent ? (state.subcategories || []).filter(s => String(s.categoryId) === String(parent.dbId)) : [];
+        if (subs.length) {
+          subBar.classList.remove('hidden');
+          subBar.innerHTML = [{ id: 'all', label: state.lang === 'ml' ? 'എല്ലാം' : 'All Sub-Catalogs' }]
+            .concat(subs.map(s => ({ id: String(s.id), label: (state.lang === 'ml' && s.nameMl) ? s.nameMl : s.nameEn })))
+            .map(s => `
+              <button type="button" data-acc-sub="${escapeHtml(s.id)}"
+                class="text-[11px] font-semibold px-3 py-1.5 rounded-full border transition ${state.accSubCategory === s.id ? 'bg-brand-700 text-white border-brand-700' : 'bg-white text-slate-600 border-slate-300 hover:border-brand-400'}">
+                ${escapeHtml(s.label)}
+              </button>
+            `).join('');
+          subBar.querySelectorAll('button[data-acc-sub]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.accSubCategory = btn.getAttribute('data-acc-sub');
+              renderAccessoryFilters();
+              renderAccessories();
+              if (window.lucide) lucide.createIcons();
+            });
+          });
+        } else {
+          subBar.classList.add('hidden');
+          subBar.innerHTML = '';
+        }
+      }
     }
 
     function renderAccessories() {
@@ -1582,9 +1634,11 @@
         manageBtn.classList.toggle('bg-brand-50', state.accManageMode);
       }
 
-      const filtered = state.accCategory === 'all'
-        ? state.accessories
-        : state.accessories.filter(item => item.category === state.accCategory);
+      const filtered = state.accessories.filter(item => {
+        if (state.accCategory !== 'all' && item.category !== state.accCategory) return false;
+        if (state.accSubCategory !== 'all' && String(item.subcategoryId || '') !== state.accSubCategory) return false;
+        return true;
+      });
 
       if (!filtered.length) {
         grid.innerHTML = '';
@@ -1597,18 +1651,44 @@
 
       grid.innerHTML = filtered.map(item => {
         const cat = getAccCategoryMeta(item.category);
+        const sub = item.subcategoryId ? (state.subcategories || []).find(s => String(s.id) === String(item.subcategoryId)) : null;
+        const subLabel = sub ? ((state.lang === 'ml' && sub.nameMl) ? sub.nameMl : sub.nameEn) : '';
         const itemTitle = (state.lang === 'ml' && item.nameMl) ? item.nameMl : item.name;
         const itemDesc = (state.lang === 'ml' && item.descriptionMl) ? item.descriptionMl : item.description;
-        const priceText = (item.price !== '' && item.price !== null && item.price !== undefined)
-          ? `₹${escapeHtml(item.price)}`
-          : t('accAskPrice');
+
+        const mrpNum = item.mrpPrice !== '' && item.mrpPrice !== undefined && item.mrpPrice !== null ? Number(item.mrpPrice) : null;
+        const offerNum = item.offerPrice !== '' && item.offerPrice !== undefined && item.offerPrice !== null
+          ? Number(item.offerPrice)
+          : (item.price !== '' && item.price !== undefined && item.price !== null ? Number(item.price) : null);
+        const hasDiscount = mrpNum !== null && offerNum !== null && mrpNum > offerNum;
+        const pctOff = hasDiscount ? Math.round(((mrpNum - offerNum) / mrpNum) * 100) : 0;
+
+        const stockLabel = item.inStock !== false
+          ? (item.stockQty !== null && item.stockQty !== undefined ? `${t('accInStock')} (${item.stockQty})` : t('accInStock'))
+          : t('accOutStock');
         const stockBadge = item.inStock !== false
-          ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">${t('accInStock')}</span>`
-          : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">${t('accOutStock')}</span>`;
+          ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200 whitespace-nowrap">${escapeHtml(stockLabel)}</span>`
+          : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">${escapeHtml(stockLabel)}</span>`;
+
+        const priceBlock = offerNum !== null
+          ? `<div class="flex items-baseline gap-2 flex-wrap">
+               <span class="text-lg font-extrabold text-slate-900">₹${offerNum}</span>
+               ${hasDiscount ? `<span class="text-xs text-slate-400 line-through">₹${mrpNum}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700">${pctOff}% OFF</span>` : ''}
+             </div>`
+          : (mrpNum !== null
+            ? `<span class="text-lg font-extrabold text-slate-900">₹${mrpNum}</span>`
+            : `<span class="text-xs font-extrabold text-brand-700">${t('accAskPrice')}</span>`);
+
         const waMsg = state.lang === 'ml'
           ? `നമസ്കാരം Phone Lab, എനിക്ക് "${itemTitle}" (${cat.ml}) എന്ന ആക്സസറിയെ കുറിച്ച് അറിയണം / ഓർഡർ ചെയ്യണം.`
           : `Hi Phone Lab, I would like to check availability / order: ${item.name} (${cat.en}).`;
         const waHref = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(waMsg)}`;
+        const imgBlock = item.imageUrl
+          ? `<div class="relative bg-slate-100 border-b border-slate-100">
+               <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(itemTitle)}" loading="lazy" onerror="this.parentElement.style.display='none'" class="w-full h-44 object-cover" />
+               ${hasDiscount ? `<span class="absolute top-2.5 left-2.5 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-green-600 text-white shadow-sm">${pctOff}% OFF</span>` : ''}
+             </div>`
+          : '';
         const manageControls = (state.accAdminEnabled && state.accManageMode) ? `
           <div class="flex items-center gap-2 pt-2 border-t border-slate-100 mt-3">
             <button type="button" data-acc-edit="${escapeHtml(item.id)}"
@@ -1623,22 +1703,23 @@
         ` : '';
 
         return `
-          <div class="acc-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+          <div class="acc-card bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
-                  <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+              ${imgBlock}
+              <div class="p-5 pb-0">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  ${item.imageUrl
+                    ? `<div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 pt-0.5">${escapeHtml(cat[state.lang])}${subLabel ? ' · ' + escapeHtml(subLabel) : ''}</div>`
+                    : `<div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0"><i data-lucide="${escapeHtml(cat.icon)}" class="w-5 h-5"></i></div>`}
+                  ${stockBadge}
                 </div>
-                ${stockBadge}
+                ${item.imageUrl ? '' : `<div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">${escapeHtml(cat[state.lang])}${subLabel ? ' · ' + escapeHtml(subLabel) : ''}</div>`}
+                <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(itemTitle)}</h3>
+                ${itemDesc ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(itemDesc)}</p>` : ''}
               </div>
-              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">${cat[state.lang]}</div>
-              <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(itemTitle)}</h3>
-              ${itemDesc ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(itemDesc)}</p>` : ''}
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100">
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="text-sm font-extrabold ${item.price ? 'text-slate-900' : 'text-brand-700 text-xs'}">${priceText}</span>
-              </div>
+            <div class="p-5 pt-4 mt-4 border-t border-slate-100">
+              <div class="mb-2.5">${priceBlock}</div>
               <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-acc-order-id="${escapeHtml(item.id)}" data-acc-order-name="${escapeHtml(item.name)}"
                 class="w-full inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${t('accOrderWa')}
@@ -1967,6 +2048,9 @@
       STORE.syncPublicData().then(res => {
         if (!res) return;
         state.settings = res.settings;
+        if (Array.isArray(res.categories) && res.categories.length) state.categories = res.categories;
+        if (Array.isArray(res.subcategories)) state.subcategories = res.subcategories;
+        if (Array.isArray(res.brands) && res.brands.length) state.brands = res.brands;
         state.accessories = res.accessories;
         renderAll();
       }).catch(() => {});

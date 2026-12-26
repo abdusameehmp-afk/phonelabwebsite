@@ -16,9 +16,9 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=3"></script>
-  <script src="assets/store.js?v=3"></script>
-  <script src="assets/auth.js?v=3"></script>
+  <script src="assets/supabase-config.js?v=4"></script>
+  <script src="assets/store.js?v=4"></script>
+  <script src="assets/auth.js?v=4"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -194,25 +194,36 @@
         </div>
       </div>
 
+      <!-- Optional Migration Notice (shown only until new tables exist) -->
+      <div id="migrationBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-950 rounded-2xl px-4 py-3 text-xs leading-relaxed">
+        <strong>One-time SQL update needed:</strong> To enable dynamic <strong>Catalogs, Sub-Catalogs, Image URLs, Live Stock Qty, Offer/Real Prices, and Brands</strong>, run <code>supabase/migrations/20261226195000_catalog_subcatalog_brands.sql</code> in Supabase SQL Editor once (or wait for GitHub auto-deploy).
+      </div>
+
       <!-- Navigation Tabs -->
       <nav aria-label="Admin sections" class="flex flex-wrap gap-2 bg-white border border-slate-200 rounded-2xl p-2 shadow-sm">
         <button type="button" data-tab="overview" class="tab-btn active inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
         </button>
         <button type="button" data-tab="enquiries" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
-          <i data-lucide="phone-incoming" class="w-4 h-4"></i> Enquiries &amp; Numbers <span id="tabEnqCount" class="ml-0.5 bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+          <i data-lucide="phone-incoming" class="w-4 h-4"></i> Enquiries <span id="tabEnqCount" class="ml-0.5 bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button type="button" data-tab="catalogs" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+          <i data-lucide="folder-tree" class="w-4 h-4"></i> Catalogs
         </button>
         <button type="button" data-tab="accessories" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
-          <i data-lucide="package" class="w-4 h-4"></i> Accessories
+          <i data-lucide="package" class="w-4 h-4"></i> Products
+        </button>
+        <button type="button" data-tab="brands" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Brands
         </button>
         <button type="button" data-tab="settings" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
           <i data-lucide="store" class="w-4 h-4"></i> Site &amp; Branches
         </button>
         <button type="button" data-tab="logs" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
-          <i data-lucide="history" class="w-4 h-4"></i> Admin Log <span id="tabLogCount" class="ml-0.5 bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+          <i data-lucide="history" class="w-4 h-4"></i> Log <span id="tabLogCount" class="ml-0.5 bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
         </button>
         <button type="button" data-tab="backup" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
-          <i data-lucide="settings" class="w-4 h-4"></i> Backup &amp; Security
+          <i data-lucide="settings" class="w-4 h-4"></i> Security
         </button>
       </nav>
 
@@ -349,19 +360,65 @@
         </div>
       </section>
 
-      <!-- TAB: ACCESSORIES -->
+      <!-- TAB: CATALOGS & SUB-CATALOGS -->
+      <section id="tab-catalogs" class="tab-panel space-y-5">
+        <div class="grid lg:grid-cols-2 gap-5">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-extrabold text-base text-slate-900">Main Catalogs (Categories)</h2>
+                <p class="text-xs text-slate-500">Create top-level product groups shown on the homepage.</p>
+              </div>
+              <button id="openAddCatBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3 py-2 rounded-xl transition shrink-0">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Catalog
+              </button>
+            </div>
+            <div id="adminCatList" class="divide-y divide-slate-100 text-xs"></div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-extrabold text-base text-slate-900">Sub-Catalogs</h2>
+                <p class="text-xs text-slate-500">Group products inside a catalog (e.g., Fast Chargers, TWS Earbuds).</p>
+              </div>
+              <button id="openAddSubBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3 py-2 rounded-xl transition shrink-0">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Sub-Catalog
+              </button>
+            </div>
+            <div id="adminSubList" class="divide-y divide-slate-100 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ACCESSORIES / PRODUCTS -->
       <section id="tab-accessories" class="tab-panel space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="font-extrabold text-base text-slate-900">Mobile Accessories Catalog</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Bilingual (English + Malayalam) items saved live in Supabase for every visitor.</p>
+            <h2 class="font-extrabold text-base text-slate-900">Products &amp; Accessories</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Manage image URLs, sub-catalogs, live stock quantity, real price (MRP), and offer price.</p>
           </div>
           <button id="openAddAccBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-            <i data-lucide="plus" class="w-4 h-4"></i> Add Accessory
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Product
           </button>
         </div>
 
         <div id="adminAccGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB: BRANDS -->
+      <section id="tab-brands" class="tab-panel space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-base text-slate-900">Brand Setup</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Add, edit, or hide smartphone &amp; laptop brands shown on the homepage &amp; booking form.</p>
+          </div>
+          <button id="openAddBrandBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Brand
+          </button>
+        </div>
+
+        <div id="adminBrandGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
       </section>
 
       <!-- TAB: SITE & BRANCHES -->
@@ -511,11 +568,11 @@
     </main>
   </div>
 
-  <!-- Modal: Add / Edit Accessory -->
+  <!-- Modal: Add / Edit Product (Catalog, Sub-Catalog, Image URL, Stock Qty, MRP & Offer Price) -->
   <div id="accModal" role="dialog" aria-modal="true" aria-labelledby="accModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto">
       <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0">
-        <h3 id="accModalTitle" class="font-extrabold text-base text-slate-900">Add Accessory</h3>
+        <h3 id="accModalTitle" class="font-extrabold text-base text-slate-900">Add Product</h3>
         <button type="button" data-close-modal="accModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -532,14 +589,30 @@
             <input id="accNameMl" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
         </div>
-        <div class="grid sm:grid-cols-3 gap-3">
+        <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="accCat" class="block font-bold text-slate-700 mb-1">Category</label>
+            <label for="accCat" class="block font-bold text-slate-700 mb-1">Catalog (Category)</label>
             <select id="accCat" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"></select>
           </div>
           <div>
-            <label for="accPrice" class="block font-bold text-slate-700 mb-1">Price ₹ (Optional)</label>
-            <input id="accPrice" type="number" min="0" step="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            <label for="accSubCat" class="block font-bold text-slate-700 mb-1">Sub-Catalog (Optional)</label>
+            <select id="accSubCat" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"></select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accMrp" class="block font-bold text-slate-700 mb-1">Real Price / MRP ₹</label>
+            <input id="accMrp" type="number" min="0" step="1" placeholder="e.g. 999" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="accOffer" class="block font-bold text-slate-700 mb-1">Offer Price ₹</label>
+            <input id="accOffer" type="number" min="0" step="1" placeholder="e.g. 699" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accStockQty" class="block font-bold text-slate-700 mb-1">Live Stock Qty (Optional)</label>
+            <input id="accStockQty" type="number" min="0" step="1" placeholder="e.g. 12" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
           <div>
             <label for="accStock" class="block font-bold text-slate-700 mb-1">Availability</label>
@@ -548,6 +621,11 @@
               <option value="out">Out of Stock</option>
             </select>
           </div>
+        </div>
+        <div>
+          <label for="accImgUrl" class="block font-bold text-slate-700 mb-1">Image URL (Optional)</label>
+          <input id="accImgUrl" type="url" placeholder="https://example.com/product.jpg" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          <img id="accImgPreview" alt="Product preview" class="hidden mt-2 h-28 w-full object-cover rounded-xl border border-slate-200 bg-slate-50" />
         </div>
         <div>
           <label for="accDescEn" class="block font-bold text-slate-700 mb-1">Description (English)</label>
@@ -559,7 +637,86 @@
         </div>
         <div class="pt-1 flex justify-end gap-2">
           <button type="button" data-close-modal="accModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
-          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Accessory</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Catalog -->
+  <div id="catModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="catModalTitle" class="font-extrabold text-base text-slate-900">Add Catalog</h3>
+        <button type="button" data-close-modal="catModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="catForm" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="catEditId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Name (EN) *</label><input id="catNameEn" type="text" required placeholder="e.g. Power Banks" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Name (ML)</label><input id="catNameMl" type="text" placeholder="e.g. പവർ ബാങ്ക്" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Icon (Lucide)</label><input id="catIcon" type="text" value="package" placeholder="battery-charging" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Order</label><input id="catOrder" type="number" value="10" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Status</label><select id="catActive" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"><option value="1">Active</option><option value="0">Hidden</option></select></div>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="catModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Catalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Sub-Catalog -->
+  <div id="subModal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="subModalTitle" class="font-extrabold text-base text-slate-900">Add Sub-Catalog</h3>
+        <button type="button" data-close-modal="subModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="subForm" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="subEditId" />
+        <div><label class="block font-bold text-slate-700 mb-1">Parent Catalog *</label><select id="subParentCat" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"></select></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Name (EN) *</label><input id="subNameEn" type="text" required placeholder="e.g. Fast Chargers" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Name (ML)</label><input id="subNameMl" type="text" placeholder="e.g. ഫാസ്റ്റ് ചാർജർ" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Order</label><input id="subOrder" type="number" value="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Status</label><select id="subActive" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"><option value="1">Active</option><option value="0">Hidden</option></select></div>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="subModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Sub-Catalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Brand -->
+  <div id="brandModal" role="dialog" aria-modal="true" aria-labelledby="brandModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="brandModalTitle" class="font-extrabold text-base text-slate-900">Add Brand</h3>
+        <button type="button" data-close-modal="brandModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="brandForm" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="brandEditId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Brand Name *</label><input id="brandName" type="text" required placeholder="e.g. Sony" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Tag / Series</label><input id="brandTag" type="text" placeholder="e.g. Xperia" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div><label class="block font-bold text-slate-700 mb-1">Logo Image URL (Optional)</label><input id="brandLogoUrl" type="url" placeholder="https://example.com/logo.png" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        <div class="grid grid-cols-3 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Badge Color</label><select id="brandColor" class="w-full px-2 py-2 border border-slate-300 rounded-xl bg-white"></select></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Order</label><input id="brandOrder" type="number" value="20" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Status</label><select id="brandActive" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"><option value="1">Active</option><option value="0">Hidden</option></select></div>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="brandModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Brand</button>
         </div>
       </form>
     </div>
@@ -677,7 +834,7 @@
       const A = window.PhoneLabAuth;
       const esc = S.escapeHtml;
 
-      let cache = { settings: S.DEFAULT_SETTINGS, accessories: [], enquiries: [], logs: [] };
+      let cache = { settings: S.DEFAULT_SETTINGS, categories: [], subcategories: [], accessories: [], brands: [], enquiries: [], logs: [], needsCatalogMigration: false };
       let sessionState = null;
       let enrollFactor = null;
 
@@ -918,91 +1075,237 @@
         });
       }
 
+      function getCatLabel(slug) {
+        const found = (cache.categories || []).find(c => c.slug === slug);
+        if (found) return found.nameEn;
+        const def = S.ACC_CATEGORIES.find(c => c.id === slug);
+        return def ? def.en : (slug || 'Other');
+      }
+
+      function renderCatalogs() {
+        const catList = document.getElementById('adminCatList');
+        const subList = document.getElementById('adminSubList');
+        const cats = cache.categories || [];
+        const subs = cache.subcategories || [];
+
+        catList.innerHTML = cats.length ? cats.map(c => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900 flex items-center gap-1.5"><i data-lucide="${esc(c.icon || 'package')}" class="w-3.5 h-3.5 text-brand-700"></i> ${esc(c.nameEn)} ${c.isActive ? '' : '<span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 rounded">Hidden</span>'}</div>
+              <div class="text-[11px] text-slate-500">${esc(c.nameMl || '')} · slug: <code>${esc(c.slug)}</code> · order: ${c.sortOrder}</div>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" data-cat-edit="${esc(c.id)}" class="p-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-100" aria-label="Edit catalog"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-cat-del="${esc(c.id)}" data-cat-name="${esc(c.nameEn)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100" aria-label="Delete catalog"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `).join('') : '<p class="text-slate-400 py-6 text-center">Run the catalog SQL migration to manage catalogs.</p>';
+
+        subList.innerHTML = subs.length ? subs.map(s => {
+          const parent = cats.find(c => String(c.id) === String(s.categoryId));
+          return `
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900">${esc(s.nameEn)} ${s.isActive ? '' : '<span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 rounded">Hidden</span>'}</div>
+                <div class="text-[11px] text-slate-500">Under: <strong>${esc(parent ? parent.nameEn : '—')}</strong>${s.nameMl ? ' · ' + esc(s.nameMl) : ''} · order: ${s.sortOrder}</div>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" data-sub-edit="${esc(s.id)}" class="p-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-100" aria-label="Edit sub-catalog"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-sub-del="${esc(s.id)}" data-sub-name="${esc(s.nameEn)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100" aria-label="Delete sub-catalog"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="text-slate-400 py-6 text-center">No sub-catalogs yet. Click "Add Sub-Catalog" above.</p>';
+
+        catList.querySelectorAll('[data-cat-edit]').forEach(b => b.addEventListener('click', () => openCatEditor(b.dataset.catEdit)));
+        catList.querySelectorAll('[data-cat-del]').forEach(b => b.addEventListener('click', async () => {
+          if (!window.confirm(`Delete catalog "${b.dataset.catName}" and its sub-catalogs?`)) return;
+          try { await S.deleteCategoryCloud(b.dataset.catDel, b.dataset.catName); await syncFromCloud(); showToast('Catalog deleted'); } catch (err) { showToast(err.message, true); }
+        }));
+        subList.querySelectorAll('[data-sub-edit]').forEach(b => b.addEventListener('click', () => openSubEditor(b.dataset.subEdit)));
+        subList.querySelectorAll('[data-sub-del]').forEach(b => b.addEventListener('click', async () => {
+          if (!window.confirm(`Delete sub-catalog "${b.dataset.subName}"?`)) return;
+          try { await S.deleteSubcategoryCloud(b.dataset.subDel, b.dataset.subName); await syncFromCloud(); showToast('Sub-catalog deleted'); } catch (err) { showToast(err.message, true); }
+        }));
+      }
+
+      function openCatEditor(editId) {
+        document.getElementById('catEditId').value = editId || '';
+        const item = editId ? cache.categories.find(c => String(c.id) === String(editId)) : null;
+        document.getElementById('catModalTitle').textContent = item ? 'Edit Catalog' : 'Add Catalog';
+        document.getElementById('catNameEn').value = item ? item.nameEn : '';
+        document.getElementById('catNameMl').value = item ? item.nameMl : '';
+        document.getElementById('catIcon').value = item ? item.icon : 'package';
+        document.getElementById('catOrder').value = item ? item.sortOrder : (cache.categories.length + 1);
+        document.getElementById('catActive').value = (!item || item.isActive) ? '1' : '0';
+        openModal('catModal');
+        document.getElementById('catNameEn').focus();
+      }
+
+      function openSubEditor(editId) {
+        const sel = document.getElementById('subParentCat');
+        sel.innerHTML = (cache.categories || []).map(c => `<option value="${esc(c.id)}">${esc(c.nameEn)}</option>`).join('');
+        document.getElementById('subEditId').value = editId || '';
+        const item = editId ? cache.subcategories.find(s => String(s.id) === String(editId)) : null;
+        document.getElementById('subModalTitle').textContent = item ? 'Edit Sub-Catalog' : 'Add Sub-Catalog';
+        if (item) sel.value = item.categoryId;
+        document.getElementById('subNameEn').value = item ? item.nameEn : '';
+        document.getElementById('subNameMl').value = item ? item.nameMl : '';
+        document.getElementById('subOrder').value = item ? item.sortOrder : 1;
+        document.getElementById('subActive').value = (!item || item.isActive) ? '1' : '0';
+        openModal('subModal');
+        document.getElementById('subNameEn').focus();
+      }
+
+      function renderBrandsAdmin() {
+        const grid = document.getElementById('adminBrandGrid');
+        const list = cache.brands || [];
+        grid.innerHTML = list.length ? list.map(b => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex flex-col items-center text-center gap-2 ${b.isActive ? '' : 'opacity-50'}">
+            ${b.logoUrl
+              ? `<img src="${esc(b.logoUrl)}" alt="${esc(b.name)}" class="w-11 h-11 rounded-xl object-contain border border-slate-100 bg-white p-1" />`
+              : `<div class="w-11 h-11 rounded-xl bg-gradient-to-br ${esc(b.color)} text-white font-extrabold text-sm flex items-center justify-center shadow-sm">${esc(b.name.slice(0, 2).toUpperCase())}</div>`}
+            <div class="leading-tight">
+              <div class="font-bold text-xs text-slate-900">${esc(b.name)}</div>
+              <div class="text-[10px] text-slate-500">${esc(b.tag || '—')}</div>
+            </div>
+            <div class="flex gap-1.5 w-full pt-1 border-t border-slate-100">
+              <button type="button" data-brand-edit="${esc(b.id)}" class="flex-1 py-1 rounded-lg bg-brand-50 text-brand-700 text-[10px] font-bold hover:bg-brand-100">Edit</button>
+              <button type="button" data-brand-del="${esc(b.id)}" data-brand-name="${esc(b.name)}" class="flex-1 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold hover:bg-rose-100">Del</button>
+            </div>
+          </div>
+        `).join('') : '<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-xs text-slate-500">Run the catalog SQL migration to manage brands dynamically.</div>';
+
+        grid.querySelectorAll('[data-brand-edit]').forEach(b => b.addEventListener('click', () => openBrandEditor(b.dataset.brandEdit)));
+        grid.querySelectorAll('[data-brand-del]').forEach(b => b.addEventListener('click', async () => {
+          if (!window.confirm(`Delete brand "${b.dataset.brandName}"?`)) return;
+          try { await S.deleteBrandCloud(b.dataset.brandDel, b.dataset.brandName); await syncFromCloud(); showToast('Brand deleted'); } catch (err) { showToast(err.message, true); }
+        }));
+      }
+
+      function openBrandEditor(editId) {
+        const colSel = document.getElementById('brandColor');
+        colSel.innerHTML = S.BRAND_COLORS.map(c => `<option value="${esc(c.value)}">${esc(c.label)}</option>`).join('');
+        document.getElementById('brandEditId').value = editId || '';
+        const item = editId ? cache.brands.find(b => String(b.id) === String(editId)) : null;
+        document.getElementById('brandModalTitle').textContent = item ? 'Edit Brand' : 'Add Brand';
+        document.getElementById('brandName').value = item ? item.name : '';
+        document.getElementById('brandTag').value = item ? item.tag : '';
+        document.getElementById('brandLogoUrl').value = item ? (item.logoUrl || '') : '';
+        colSel.value = item ? item.color : 'from-brand-600 to-brand-800';
+        document.getElementById('brandOrder').value = item ? item.sortOrder : (cache.brands.length + 1);
+        document.getElementById('brandActive').value = (!item || item.isActive) ? '1' : '0';
+        openModal('brandModal');
+        document.getElementById('brandName').focus();
+      }
+
       function renderAccessories() {
         const list = cache.accessories;
         const grid = document.getElementById('adminAccGrid');
         if (!list.length) {
-          grid.innerHTML = '<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-xs text-slate-500">No accessories added yet.</div>';
+          grid.innerHTML = '<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-xs text-slate-500">No products added yet.</div>';
           return;
         }
         grid.innerHTML = list.map(item => {
-          const cat = S.ACC_CATEGORIES.find(c => c.id === item.category) || S.ACC_CATEGORIES[S.ACC_CATEGORIES.length - 1];
+          const catLabel = getCatLabel(item.category);
+          const sub = item.subcategoryId ? (cache.subcategories || []).find(s => String(s.id) === String(item.subcategoryId)) : null;
           const inStock = item.inStock !== false;
+          const mrpNum = item.mrpPrice !== '' ? Number(item.mrpPrice) : null;
+          const offerNum = item.offerPrice !== '' ? Number(item.offerPrice) : (item.price !== '' ? Number(item.price) : null);
+          const hasDiscount = mrpNum !== null && offerNum !== null && mrpNum > offerNum;
+          const pctOff = hasDiscount ? Math.round(((mrpNum - offerNum) / mrpNum) * 100) : 0;
+          const stockText = item.stockQty !== null && item.stockQty !== undefined
+            ? (inStock ? `In Stock (${item.stockQty})` : `Out (${item.stockQty})`)
+            : (inStock ? 'In Stock' : 'Out of Stock');
+
           return `
-            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-start justify-between gap-2 mb-2">
-                  <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">${esc(cat.en)}</span>
-                  <button type="button" data-acc-stock="${esc(item.id)}" data-acc-next="${!inStock}" data-acc-name="${esc(item.name)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${inStock ? 'bg-green-50 text-green-700 border-green-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
-                    ${inStock ? 'In Stock' : 'Out of Stock'}
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+              ${item.imageUrl ? `<img src="${esc(item.imageUrl)}" alt="${esc(item.name)}" loading="lazy" onerror="this.style.display='none'" class="w-full h-36 object-cover bg-slate-100 border-b border-slate-100" />` : ''}
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-2 flex-wrap">
+                    <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">${esc(catLabel)}${sub ? ' · ' + esc(sub.nameEn) : ''}</span>
+                    <button type="button" data-acc-stock="${esc(item.id)}" data-acc-next="${!inStock}" data-acc-name="${esc(item.name)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${inStock ? 'bg-green-50 text-green-700 border-green-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
+                      ${esc(stockText)}
+                    </button>
+                  </div>
+                  <div class="font-bold text-sm text-slate-900">${esc(item.name)}</div>
+                  ${item.nameMl ? `<div class="text-xs text-slate-600 mt-0.5">${esc(item.nameMl)}</div>` : ''}
+                  ${item.description ? `<p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">${esc(item.description)}</p>` : ''}
+                  <div class="flex items-baseline gap-2 mt-2 flex-wrap">
+                    ${offerNum !== null ? `<span class="text-base font-extrabold text-slate-900">₹${offerNum}</span>` : (mrpNum !== null ? `<span class="text-base font-extrabold text-slate-900">₹${mrpNum}</span>` : `<span class="text-xs font-semibold text-brand-700">Ask on WhatsApp</span>`)}
+                    ${hasDiscount ? `<span class="text-xs text-slate-400 line-through">₹${mrpNum}</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-700">${pctOff}% OFF</span>` : ''}
+                  </div>
+                </div>
+                <div class="flex gap-2 pt-2 border-t border-slate-100">
+                  <button type="button" data-acc-edit="${esc(item.id)}" class="flex-1 inline-flex items-center justify-center gap-1 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold py-2 rounded-xl transition">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                  </button>
+                  <button type="button" data-acc-del="${esc(item.id)}" data-acc-name="${esc(item.name)}" class="flex-1 inline-flex items-center justify-center gap-1 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold py-2 rounded-xl transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
                   </button>
                 </div>
-                <div class="font-bold text-sm text-slate-900">${esc(item.name)}</div>
-                ${item.nameMl ? `<div class="text-xs text-slate-600 mt-0.5">${esc(item.nameMl)}</div>` : ''}
-                ${item.description ? `<p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">${esc(item.description)}</p>` : ''}
-                <div class="text-sm font-extrabold text-slate-900 mt-2">${item.price ? '₹' + esc(item.price) : '<span class="text-xs font-semibold text-brand-700">Ask on WhatsApp</span>'}</div>
-              </div>
-              <div class="flex gap-2 pt-2 border-t border-slate-100">
-                <button type="button" data-acc-edit="${esc(item.id)}" class="flex-1 inline-flex items-center justify-center gap-1 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold py-2 rounded-xl transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
-                </button>
-                <button type="button" data-acc-del="${esc(item.id)}" data-acc-name="${esc(item.name)}" class="flex-1 inline-flex items-center justify-center gap-1 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold py-2 rounded-xl transition">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
-                </button>
               </div>
             </div>
           `;
         }).join('');
 
-        grid.querySelectorAll('button[data-acc-edit]').forEach(btn => {
-          btn.addEventListener('click', () => openAccEditor(btn.dataset.accEdit));
-        });
-        grid.querySelectorAll('button[data-acc-stock]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            try {
-              await S.toggleAccessoryStockCloud(btn.dataset.accStock, btn.dataset.accNext === 'true', btn.dataset.accName);
-              await syncFromCloud();
-              showToast('Stock status updated');
-            } catch (err) { showToast(err.message, true); }
-          });
-        });
-        grid.querySelectorAll('button[data-acc-del]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            if (!window.confirm(`Delete "${btn.dataset.accName}" from Supabase?`)) return;
-            try {
-              await S.deleteAccessoryCloud(btn.dataset.accDel, btn.dataset.accName);
-              await syncFromCloud();
-              showToast('Accessory deleted');
-            } catch (err) { showToast(err.message, true); }
-          });
-        });
+        grid.querySelectorAll('button[data-acc-edit]').forEach(btn => btn.addEventListener('click', () => openAccEditor(btn.dataset.accEdit)));
+        grid.querySelectorAll('button[data-acc-stock]').forEach(btn => btn.addEventListener('click', async () => {
+          try { await S.toggleAccessoryStockCloud(btn.dataset.accStock, btn.dataset.accNext === 'true', btn.dataset.accName); await syncFromCloud(); showToast('Stock status updated'); } catch (err) { showToast(err.message, true); }
+        }));
+        grid.querySelectorAll('button[data-acc-del]').forEach(btn => btn.addEventListener('click', async () => {
+          if (!window.confirm(`Delete "${btn.dataset.accName}" from Supabase?`)) return;
+          try { await S.deleteAccessoryCloud(btn.dataset.accDel, btn.dataset.accName); await syncFromCloud(); showToast('Product deleted'); } catch (err) { showToast(err.message, true); }
+        }));
       }
 
-      function populateAccCatSelect() {
-        document.getElementById('accCat').innerHTML = S.ACC_CATEGORIES
-          .filter(c => c.id !== 'all')
-          .map(c => `<option value="${c.id}">${esc(c.en)} / ${esc(c.ml)}</option>`).join('');
+      function populateAccCatSelect(selectedCatSlug, selectedSubId) {
+        const catSel = document.getElementById('accCat');
+        const source = (cache.categories && cache.categories.length)
+          ? cache.categories.map(c => ({ slug: c.slug, label: `${c.nameEn}${c.nameMl ? ' / ' + c.nameMl : ''}`, id: c.id }))
+          : S.ACC_CATEGORIES.filter(c => c.id !== 'all').map(c => ({ slug: c.id, label: `${c.en} / ${c.ml}`, id: c.id }));
+        catSel.innerHTML = source.map(c => `<option value="${esc(c.slug)}" data-cat-id="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+        if (selectedCatSlug) catSel.value = selectedCatSlug;
+        populateAccSubSelect(catSel.value, selectedSubId);
+      }
+
+      function populateAccSubSelect(catSlug, selectedSubId) {
+        const subSel = document.getElementById('accSubCat');
+        const parent = (cache.categories || []).find(c => c.slug === catSlug);
+        const filtered = parent ? (cache.subcategories || []).filter(s => String(s.categoryId) === String(parent.id)) : [];
+        subSel.innerHTML = '<option value="">None</option>' + filtered.map(s => `<option value="${esc(s.id)}">${esc(s.nameEn)}${s.nameMl ? ' / ' + esc(s.nameMl) : ''}</option>`).join('');
+        if (selectedSubId) subSel.value = String(selectedSubId);
+      }
+
+      function updateAccImgPreview() {
+        const url = S.safeImgUrl(document.getElementById('accImgUrl').value);
+        const img = document.getElementById('accImgPreview');
+        if (url) { img.src = url; img.classList.remove('hidden'); } else { img.removeAttribute('src'); img.classList.add('hidden'); }
       }
 
       function openAccEditor(editId) {
-        populateAccCatSelect();
         document.getElementById('accEditId').value = editId || '';
-        if (editId) {
-          const item = cache.accessories.find(a => String(a.id) === String(editId));
-          if (!item) return;
-          document.getElementById('accModalTitle').textContent = 'Edit Accessory';
+        const item = editId ? cache.accessories.find(a => String(a.id) === String(editId)) : null;
+        if (item) {
+          document.getElementById('accModalTitle').textContent = 'Edit Product';
           document.getElementById('accNameEn').value = item.name || '';
           document.getElementById('accNameMl').value = item.nameMl || '';
-          document.getElementById('accCat').value = item.category || 'other';
-          document.getElementById('accPrice').value = item.price !== undefined && item.price !== null ? item.price : '';
+          populateAccCatSelect(item.category || 'other', item.subcategoryId);
+          document.getElementById('accMrp').value = item.mrpPrice || '';
+          document.getElementById('accOffer').value = item.offerPrice || item.price || '';
+          document.getElementById('accStockQty').value = item.stockQty !== null && item.stockQty !== undefined ? item.stockQty : '';
           document.getElementById('accStock').value = item.inStock !== false ? 'in' : 'out';
+          document.getElementById('accImgUrl').value = item.imageUrl || '';
           document.getElementById('accDescEn').value = item.description || '';
           document.getElementById('accDescMl').value = item.descriptionMl || '';
         } else {
-          document.getElementById('accModalTitle').textContent = 'Add Accessory';
+          document.getElementById('accModalTitle').textContent = 'Add Product';
           document.getElementById('accForm').reset();
           document.getElementById('accEditId').value = '';
+          populateAccCatSelect('', '');
         }
+        updateAccImgPreview();
         openModal('accModal');
         document.getElementById('accNameEn').focus();
       }
@@ -1078,9 +1381,12 @@
       }
 
       function renderAll() {
+        document.getElementById('migrationBanner').classList.toggle('hidden', !cache.needsCatalogMigration);
         renderOverview();
         renderEnquiries();
+        renderCatalogs();
         renderAccessories();
+        renderBrandsAdmin();
         renderLogs();
         renderSecurityStatus();
         document.getElementById('lastUpdatedBadge').textContent = 'Synced ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -1144,11 +1450,69 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.gotoTab)));
       document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
-      ['accModal', 'enqModal', 'twoFaModal'].forEach(id => {
+      ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { closeModal('accModal'); closeModal('enqModal'); closeModal('twoFaModal'); }
+        if (e.key === 'Escape') { ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal'].forEach(closeModal); }
+      });
+
+      document.getElementById('accCat').addEventListener('change', e => populateAccSubSelect(e.target.value, ''));
+      document.getElementById('accImgUrl').addEventListener('input', updateAccImgPreview);
+      document.getElementById('openAddCatBtn').addEventListener('click', () => openCatEditor(''));
+      document.getElementById('openAddSubBtn').addEventListener('click', () => {
+        if (!cache.categories.length) return showToast('Create a main catalog first', true);
+        openSubEditor('');
+      });
+      document.getElementById('openAddBrandBtn').addEventListener('click', () => openBrandEditor(''));
+
+      document.getElementById('catForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          await S.saveCategoryCloud(document.getElementById('catEditId').value.trim(), {
+            nameEn: document.getElementById('catNameEn').value.trim(),
+            nameMl: document.getElementById('catNameMl').value.trim(),
+            icon: document.getElementById('catIcon').value.trim() || 'package',
+            sortOrder: document.getElementById('catOrder').value,
+            isActive: document.getElementById('catActive').value === '1'
+          });
+          closeModal('catModal');
+          await syncFromCloud();
+          showToast('Catalog saved');
+        } catch (err) { showToast(err.message, true); }
+      });
+
+      document.getElementById('subForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          await S.saveSubcategoryCloud(document.getElementById('subEditId').value.trim(), {
+            categoryId: document.getElementById('subParentCat').value,
+            nameEn: document.getElementById('subNameEn').value.trim(),
+            nameMl: document.getElementById('subNameMl').value.trim(),
+            sortOrder: document.getElementById('subOrder').value,
+            isActive: document.getElementById('subActive').value === '1'
+          });
+          closeModal('subModal');
+          await syncFromCloud();
+          showToast('Sub-catalog saved');
+        } catch (err) { showToast(err.message, true); }
+      });
+
+      document.getElementById('brandForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          await S.saveBrandCloud(document.getElementById('brandEditId').value.trim(), {
+            name: document.getElementById('brandName').value.trim(),
+            tag: document.getElementById('brandTag').value.trim(),
+            logoUrl: document.getElementById('brandLogoUrl').value.trim(),
+            color: document.getElementById('brandColor').value,
+            sortOrder: document.getElementById('brandOrder').value,
+            isActive: document.getElementById('brandActive').value === '1'
+          });
+          closeModal('brandModal');
+          await syncFromCloud();
+          showToast('Brand saved');
+        } catch (err) { showToast(err.message, true); }
       });
 
       document.getElementById('headerRefreshBtn').addEventListener('click', async () => {
@@ -1214,14 +1578,18 @@
             name,
             nameMl: document.getElementById('accNameMl').value.trim(),
             category: document.getElementById('accCat').value,
-            price: document.getElementById('accPrice').value.trim(),
+            subcategoryId: document.getElementById('accSubCat').value,
+            mrpPrice: document.getElementById('accMrp').value.trim(),
+            offerPrice: document.getElementById('accOffer').value.trim(),
+            stockQty: document.getElementById('accStockQty').value.trim(),
             inStock: document.getElementById('accStock').value === 'in',
+            imageUrl: document.getElementById('accImgUrl').value.trim(),
             description: document.getElementById('accDescEn').value.trim(),
             descriptionMl: document.getElementById('accDescMl').value.trim()
           });
           closeModal('accModal');
           await syncFromCloud();
-          showToast(editId ? 'Accessory updated' : 'Accessory added');
+          showToast(editId ? 'Product updated' : 'Product added');
         } catch (err) { showToast(err.message, true); }
       });
 
