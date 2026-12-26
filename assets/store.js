@@ -1,6 +1,6 @@
-/* Phone Lab — Shared Local Data, Settings, Enquiry Tracking & Admin Log Store
- * Note: Data is stored in browser localStorage (same origin across index.html & admin.html).
- * For multi-device live sync and server-enforced authentication, connect a backend such as Supabase or Firebase.
+/* Phone Lab — Shared Supabase Cloud + Local Cache Data Store
+ * Uses Supabase Postgres (RLS protected) as the primary source of truth,
+ * with localStorage cache for instant zero-flicker homepage rendering.
  */
 (function (global) {
   'use strict';
@@ -9,8 +9,7 @@
     settings: 'phoneLabSettings_v1',
     accessories: 'phoneLabAccessories_v1',
     enquiries: 'phoneLabEnquiries_v1',
-    adminLog: 'phoneLabAdminLog_v1',
-    adminPin: 'phoneLabAdminPin_v1'
+    adminLog: 'phoneLabAdminLog_v1'
   };
 
   const DEFAULT_SETTINGS = {
@@ -131,6 +130,16 @@
     { id: 'other', en: 'Other', ml: 'മറ്റുള്ളവ', icon: 'package' }
   ];
 
+  const VALID_BRANCH_IDS = new Set(['pallana', 'panoor', 'kvjetty']);
+
+  function sb() {
+    return global.PhoneLabSupabase && global.PhoneLabSupabase.getClient();
+  }
+
+  function sbConfig() {
+    return global.PhoneLabSupabase && global.PhoneLabSupabase.CONFIG;
+  }
+
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -138,8 +147,7 @@
   function safeRead(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
-      if (!raw) return fallback;
-      return JSON.parse(raw);
+      return raw ? JSON.parse(raw) : fallback;
     } catch (e) {
       return fallback;
     }
@@ -162,15 +170,110 @@
     return String(val || '').replace(/\D+/g, '');
   }
 
+  function escapeHtml(str) {
+    return String(str === null || str === undefined ? '' : str).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  // ---- Mapping helpers (DB snake_case <-> UI camelCase) ----
+  function mapSettingsFromDb(row, branches) {
+    const base = deepClone(DEFAULT_SETTINGS);
+    if (row) {
+      base.brandName = row.brand_name || base.brandName;
+      base.callNumber = row.call_number || base.callNumber;
+      base.whatsappNumber = row.whatsapp_number || base.whatsappNumber;
+      base.whatsappDisplay = row.whatsapp_display || base.whatsappDisplay;
+      base.instagramHandle = row.instagram_handle || base.instagramHandle;
+      base.instagramUrl = row.instagram_url || base.instagramUrl;
+      base.facebookUrl = row.facebook_url || base.facebookUrl;
+      base.discountPercent = row.discount_percent !== null && row.discount_percent !== undefined ? Number(row.discount_percent) : base.discountPercent;
+      base.websiteDisplay = row.website_display || base.websiteDisplay;
+      base.heroBadgeEn = row.hero_badge_en || base.heroBadgeEn;
+      base.heroBadgeMl = row.hero_badge_ml || base.heroBadgeMl;
+    }
+    if (Array.isArray(branches) && branches.length) {
+      base.branches = branches.map(function (b) {
+        return {
+          id: b.id,
+          sortOrder: b.sort_order || 0,
+          badgeEn: b.badge_en || '',
+          badgeMl: b.badge_ml || '',
+          titleEn: b.title_en || '',
+          titleMl: b.title_ml || '',
+          addrEn: b.addr_en || '',
+          addrMl: b.addr_ml || '',
+          hoursEn: b.hours_en || '',
+          hoursMl: b.hours_ml || '',
+          mapUrl: b.map_url || '',
+          waLabel: b.wa_label || b.title_en || b.id
+        };
+      });
+    }
+    return base;
+  }
+
+  function mapAccessoryFromDb(r) {
+    return {
+      id: String(r.id),
+      dbId: r.id,
+      slug: r.slug || null,
+      name: r.name_en || '',
+      nameMl: r.name_ml || '',
+      category: r.category || 'other',
+      price: r.price !== null && r.price !== undefined ? String(r.price).replace(/\.00$/, '') : '',
+      description: r.description_en || '',
+      descriptionMl: r.description_ml || '',
+      inStock: r.in_stock !== false,
+      sortOrder: r.sort_order || 0
+    };
+  }
+
+  function mapEnquiryFromDb(r) {
+    return {
+      id: String(r.id),
+      dbId: r.id,
+      timestamp: r.created_at,
+      source: r.source || 'website',
+      type: r.type,
+      status: r.status || 'New',
+      lang: r.lang || 'en',
+      customerName: r.customer_name || '',
+      customerPhone: r.customer_phone || '',
+      place: r.place || '',
+      brand: r.brand || '',
+      model: r.model || '',
+      issues: Array.isArray(r.issues) ? r.issues : [],
+      serviceMode: r.service_mode || '',
+      branchId: r.branch_id || '',
+      accessoryId: r.accessory_id || null,
+      accessoryName: r.accessory_name || '',
+      targetNumber: r.target_number || '',
+      instaDiscount: Boolean(r.insta_discount),
+      estimatedAmount: r.estimated_amount !== null && r.estimated_amount !== undefined ? String(r.estimated_amount).replace(/\.00$/, '') : '',
+      notes: r.notes || ''
+    };
+  }
+
+  function mapLogFromDb(r) {
+    return {
+      id: String(r.id),
+      timestamp: r.created_at,
+      section: r.section || 'Admin',
+      action: r.action || 'update',
+      details: r.details || '',
+      metadata: r.metadata || {}
+    };
+  }
+
+  // ---- Local cache reads (instant paint) ----
   function getSettings() {
     const saved = safeRead(KEYS.settings, null);
     const merged = deepClone(DEFAULT_SETTINGS);
     if (saved && typeof saved === 'object') {
       Object.keys(merged).forEach(function (k) {
         if (k === 'branches') return;
-        if (saved[k] !== undefined && saved[k] !== null && saved[k] !== '') {
-          merged[k] = saved[k];
-        }
+        if (saved[k] !== undefined && saved[k] !== null && saved[k] !== '') merged[k] = saved[k];
       });
       if (Array.isArray(saved.branches)) {
         merged.branches = merged.branches.map(function (defBr) {
@@ -183,15 +286,12 @@
   }
 
   function saveSettings(next) {
-    const ok = safeWrite(KEYS.settings, next);
-    if (ok) logAdminAction('settings_update', 'Updated site settings & branch details', 'Settings');
-    return ok;
+    return safeWrite(KEYS.settings, next);
   }
 
   function getAccessories() {
     const saved = safeRead(KEYS.accessories, null);
     if (Array.isArray(saved)) {
-      // Backfill Malayalam defaults for built-in items created by older versions
       const defMap = {};
       DEFAULT_ACCESSORIES.forEach(function (d) { defMap[d.id] = d; });
       return saved.map(function (item) {
@@ -215,149 +315,245 @@
     return Array.isArray(saved) ? saved : [];
   }
 
-  function saveEnquiries(list) {
-    return safeWrite(KEYS.enquiries, list.slice(0, 1000));
-  }
-
-  function recordEnquiry(entry) {
-    const list = getEnquiries();
-    const record = {
-      id: makeId('enq'),
-      timestamp: new Date().toISOString(),
-      source: entry.source || 'website', // website | manual
-      type: entry.type || 'repair_whatsapp', // repair_whatsapp | repair_copy | branch_whatsapp | accessory_order | call_click | maps_click | nav_whatsapp | cta_whatsapp | social_click | walkin
-      status: entry.status || 'New', // New | Quoted | In Progress | Completed | Cancelled
-      lang: entry.lang || 'en',
-      brand: entry.brand || '',
-      model: entry.model || '',
-      issues: Array.isArray(entry.issues) ? entry.issues : (entry.issues ? [entry.issues] : []),
-      serviceMode: entry.serviceMode || '',
-      branchId: entry.branchId || '',
-      customerName: entry.customerName || '',
-      customerPhone: entry.customerPhone || '',
-      place: entry.place || '',
-      targetNumber: entry.targetNumber || '',
-      accessoryName: entry.accessoryName || '',
-      instaDiscount: Boolean(entry.instaDiscount),
-      estimatedAmount: entry.estimatedAmount !== undefined && entry.estimatedAmount !== null ? String(entry.estimatedAmount) : '',
-      notes: entry.notes || ''
-    };
-    list.unshift(record);
-    saveEnquiries(list);
-    return record;
-  }
-
-  function updateEnquiry(id, patch) {
-    const list = getEnquiries();
-    const idx = list.findIndex(function (e) { return e.id === id; });
-    if (idx < 0) return null;
-    list[idx] = Object.assign({}, list[idx], patch, { updatedAt: new Date().toISOString() });
-    saveEnquiries(list);
-    return list[idx];
-  }
-
-  function deleteEnquiry(id) {
-    const list = getEnquiries();
-    const target = list.find(function (e) { return e.id === id; });
-    const next = list.filter(function (e) { return e.id !== id; });
-    saveEnquiries(next);
-    if (target) {
-      logAdminAction('enquiry_delete', 'Deleted enquiry ' + (target.customerPhone || target.customerName || target.type), 'Enquiries');
-    }
-    return next;
-  }
-
-  function clearEnquiries() {
-    const count = getEnquiries().length;
-    saveEnquiries([]);
-    logAdminAction('enquiry_clear', 'Cleared ' + count + ' enquiry record(s)', 'Enquiries');
-  }
-
   function getAdminLog() {
     const saved = safeRead(KEYS.adminLog, []);
     return Array.isArray(saved) ? saved : [];
   }
 
-  function logAdminAction(action, details, section) {
-    const list = getAdminLog();
-    const entry = {
-      id: makeId('log'),
+  // ---- Public website cloud sync & fire-and-forget tracking ----
+  async function syncPublicData() {
+    const client = sb();
+    if (!client) return null;
+    try {
+      const [setRes, brRes, accRes] = await Promise.all([
+        client.from('site_settings').select('*').eq('singleton_key', 'default').maybeSingle(),
+        client.from('branches').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
+        client.from('accessories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true })
+      ]);
+
+      const settings = (!setRes.error || !brRes.error)
+        ? mapSettingsFromDb(setRes.data, brRes.error ? null : brRes.data)
+        : getSettings();
+      if (!setRes.error) safeWrite(KEYS.settings, settings);
+
+      let accessories = getAccessories();
+      if (!accRes.error && Array.isArray(accRes.data)) {
+        accessories = accRes.data.map(mapAccessoryFromDb);
+        safeWrite(KEYS.accessories, accessories);
+      }
+      return { settings, accessories };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function recordEnquiry(entry) {
+    const branchId = VALID_BRANCH_IDS.has(entry.branchId) ? entry.branchId : null;
+    const accIdNum = entry.accessoryId && /^\d+$/.test(String(entry.accessoryId)) ? Number(entry.accessoryId) : null;
+    const payload = {
+      source: 'website',
+      type: entry.type || 'repair_whatsapp',
+      status: 'New',
+      lang: entry.lang === 'ml' ? 'ml' : 'en',
+      customer_name: entry.customerName || null,
+      customer_phone: entry.customerPhone || null,
+      place: entry.place || null,
+      brand: entry.brand || null,
+      model: entry.model || null,
+      issues: Array.isArray(entry.issues) ? entry.issues : [],
+      service_mode: entry.serviceMode || null,
+      branch_id: branchId,
+      accessory_id: accIdNum,
+      accessory_name: entry.accessoryName || null,
+      target_number: entry.targetNumber || null,
+      insta_discount: Boolean(entry.instaDiscount)
+    };
+
+    // Keep local copy for instant fallback
+    const localList = getEnquiries();
+    const localRecord = Object.assign({
+      id: makeId('enq'),
       timestamp: new Date().toISOString(),
+      source: 'website',
+      status: 'New',
+      estimatedAmount: '',
+      notes: ''
+    }, entry);
+    localList.unshift(localRecord);
+    safeWrite(KEYS.enquiries, localList.slice(0, 200));
+
+    // Send reliably with keepalive so WhatsApp/tel: clicks still deliver
+    const cfg = sbConfig();
+    if (cfg && cfg.url && cfg.publishableKey && typeof fetch === 'function') {
+      fetch(cfg.url + '/rest/v1/enquiries', {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'apikey': cfg.publishableKey,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    }
+    return localRecord;
+  }
+
+  // ---- Authenticated Admin Cloud CRUD ----
+  async function fetchAdminBundle() {
+    const client = sb();
+    const [setRes, brRes, accRes, enqRes, logRes] = await Promise.all([
+      client.from('site_settings').select('*').eq('singleton_key', 'default').maybeSingle(),
+      client.from('branches').select('*').order('sort_order', { ascending: true }),
+      client.from('accessories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      client.from('enquiries').select('*').order('created_at', { ascending: false }).limit(500),
+      client.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(300)
+    ]);
+
+    if (setRes.error) throw new Error('Settings load failed: ' + setRes.error.message);
+    if (brRes.error) throw new Error('Branches load failed: ' + brRes.error.message);
+    if (accRes.error) throw new Error('Accessories load failed: ' + accRes.error.message);
+    if (enqRes.error) throw new Error('Enquiries load failed: ' + enqRes.error.message);
+    if (logRes.error) throw new Error('Audit log load failed: ' + logRes.error.message);
+
+    const settings = mapSettingsFromDb(setRes.data, brRes.data);
+    const accessories = (accRes.data || []).map(mapAccessoryFromDb);
+    const enquiries = (enqRes.data || []).map(mapEnquiryFromDb);
+    const logs = (logRes.data || []).map(mapLogFromDb);
+
+    safeWrite(KEYS.settings, settings);
+    safeWrite(KEYS.accessories, accessories);
+    safeWrite(KEYS.enquiries, enquiries);
+    safeWrite(KEYS.adminLog, logs);
+
+    return { settings, accessories, enquiries, logs };
+  }
+
+  async function logAdminActionCloud(action, details, section, metadata) {
+    const client = sb();
+    if (!client) return;
+    await client.from('admin_audit_logs').insert({
       action: action || 'update',
       section: section || 'Admin',
-      details: details || ''
+      details: details || '',
+      metadata: metadata || {}
+    });
+  }
+
+  async function createEnquiryCloud(entry) {
+    const client = sb();
+    const { data, error } = await client.from('enquiries').insert({
+      source: 'manual',
+      type: entry.type || 'walkin',
+      status: entry.status || 'New',
+      lang: entry.lang || 'en',
+      customer_name: entry.customerName || null,
+      customer_phone: entry.customerPhone || null,
+      place: entry.place || null,
+      brand: entry.brand || null,
+      model: entry.model || null,
+      issues: Array.isArray(entry.issues) ? entry.issues : [],
+      estimated_amount: entry.estimatedAmount !== '' && entry.estimatedAmount !== null ? Number(entry.estimatedAmount) : null,
+      notes: entry.notes || null
+    }).select().single();
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('enquiry_add', `Logged enquiry for ${entry.customerPhone || entry.customerName || 'customer'}`, 'Enquiries');
+    return mapEnquiryFromDb(data);
+  }
+
+  async function updateEnquiryStatusCloud(id, status, label) {
+    const client = sb();
+    const { error } = await client.from('enquiries').update({ status }).eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('enquiry_status', `Updated status to "${status}" for ${label}`, 'Enquiries');
+  }
+
+  async function deleteEnquiryCloud(id, label) {
+    const client = sb();
+    const { error } = await client.from('enquiries').delete().eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('enquiry_delete', `Deleted enquiry ${label}`, 'Enquiries');
+  }
+
+  async function saveAccessoryCloud(editId, itemData) {
+    const client = sb();
+    const row = {
+      name_en: itemData.name,
+      name_ml: itemData.nameMl || null,
+      category: itemData.category || 'other',
+      price: itemData.price !== '' && itemData.price !== null && itemData.price !== undefined ? Number(itemData.price) : null,
+      in_stock: itemData.inStock !== false,
+      description_en: itemData.description || null,
+      description_ml: itemData.descriptionMl || null
     };
-    list.unshift(entry);
-    safeWrite(KEYS.adminLog, list.slice(0, 500));
-    return entry;
-  }
-
-  function clearAdminLog() {
-    safeWrite(KEYS.adminLog, []);
-  }
-
-  function getAdminPin() {
-    try {
-      return localStorage.getItem(KEYS.adminPin) || '';
-    } catch (e) {
-      return '';
+    if (editId && /^\d+$/.test(String(editId))) {
+      const { error } = await client.from('accessories').update(row).eq('id', Number(editId));
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('accessory_edit', `Edited accessory "${itemData.name}"`, 'Accessories');
+    } else {
+      const { error } = await client.from('accessories').insert(row);
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('accessory_add', `Added accessory "${itemData.name}"`, 'Accessories');
     }
   }
 
-  function setAdminPin(pin) {
-    const cleaned = String(pin || '').trim();
-    try {
-      if (!cleaned) {
-        localStorage.removeItem(KEYS.adminPin);
-        logAdminAction('pin_removed', 'Removed optional local access PIN', 'Security');
-      } else {
-        localStorage.setItem(KEYS.adminPin, cleaned);
-        logAdminAction('pin_updated', 'Updated optional local access PIN', 'Security');
-      }
-      return true;
-    } catch (e) {
-      return false;
-    }
+  async function toggleAccessoryStockCloud(id, nextInStock, name) {
+    const client = sb();
+    const { error } = await client.from('accessories').update({ in_stock: nextInStock }).eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('accessory_stock', `Set "${name}" to ${nextInStock ? 'In Stock' : 'Out of Stock'}`, 'Accessories');
   }
 
-  function exportAllData() {
+  async function deleteAccessoryCloud(id, name) {
+    const client = sb();
+    const { error } = await client.from('accessories').delete().eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('accessory_delete', `Deleted accessory "${name}"`, 'Accessories');
+  }
+
+  async function saveSettingsCloud(next) {
+    const client = sb();
+    const { error: setErr } = await client.from('site_settings').update({
+      call_number: sanitizeDigits(next.callNumber),
+      whatsapp_number: sanitizeDigits(next.whatsappNumber),
+      whatsapp_display: sanitizeDigits(next.whatsappDisplay),
+      instagram_handle: next.instagramHandle,
+      instagram_url: next.instagramUrl,
+      facebook_url: next.facebookUrl,
+      discount_percent: Number(next.discountPercent) || 0,
+      website_display: next.websiteDisplay,
+      hero_badge_en: next.heroBadgeEn,
+      hero_badge_ml: next.heroBadgeMl
+    }).eq('singleton_key', 'default');
+    if (setErr) throw new Error(setErr.message);
+
+    for (const b of (next.branches || [])) {
+      const { error: brErr } = await client.from('branches').update({
+        title_en: b.titleEn,
+        title_ml: b.titleMl,
+        addr_en: b.addrEn,
+        addr_ml: b.addrMl,
+        hours_en: b.hoursEn,
+        hours_ml: b.hoursMl,
+        map_url: b.mapUrl
+      }).eq('id', b.id);
+      if (brErr) throw new Error(`Branch ${b.id}: ` + brErr.message);
+    }
+
+    safeWrite(KEYS.settings, next);
+    await logAdminActionCloud('settings_update', 'Updated live site settings & branch details', 'Settings');
+  }
+
+  function exportAllData(bundle) {
     return {
       app: 'Phone Lab Website Data',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      settings: getSettings(),
-      accessories: getAccessories(),
-      enquiries: getEnquiries(),
-      adminLog: getAdminLog()
+      settings: (bundle && bundle.settings) || getSettings(),
+      accessories: (bundle && bundle.accessories) || getAccessories(),
+      enquiries: (bundle && bundle.enquiries) || getEnquiries(),
+      adminLog: (bundle && bundle.logs) || getAdminLog()
     };
-  }
-
-  function importAllData(payload) {
-    if (!payload || typeof payload !== 'object') {
-      throw new Error('Invalid backup file format.');
-    }
-    if (payload.settings && typeof payload.settings === 'object') {
-      safeWrite(KEYS.settings, payload.settings);
-    }
-    if (Array.isArray(payload.accessories)) {
-      safeWrite(KEYS.accessories, payload.accessories);
-    }
-    if (Array.isArray(payload.enquiries)) {
-      safeWrite(KEYS.enquiries, payload.enquiries);
-    }
-    if (Array.isArray(payload.adminLog)) {
-      safeWrite(KEYS.adminLog, payload.adminLog);
-    }
-    logAdminAction('backup_import', 'Imported backup JSON data', 'Backup');
-  }
-
-  function resetAllData() {
-    try {
-      localStorage.removeItem(KEYS.settings);
-      localStorage.removeItem(KEYS.accessories);
-      localStorage.removeItem(KEYS.enquiries);
-      localStorage.removeItem(KEYS.adminLog);
-    } catch (e) {}
   }
 
   function csvCell(v) {
@@ -375,62 +571,42 @@
     const lines = [header.map(csvCell).join(',')];
     rows.forEach(function (r) {
       lines.push([
-        r.id,
-        r.timestamp,
-        r.source,
-        r.type,
-        r.status,
-        r.lang,
-        r.customerName,
-        r.customerPhone,
-        r.place,
-        r.brand,
-        r.model,
+        r.id, r.timestamp, r.source, r.type, r.status, r.lang,
+        r.customerName, r.customerPhone, r.place, r.brand, r.model,
         Array.isArray(r.issues) ? r.issues.join('; ') : r.issues,
-        r.serviceMode,
-        r.branchId,
-        r.accessoryName,
-        r.targetNumber,
-        r.instaDiscount ? 'Yes' : 'No',
-        r.estimatedAmount,
-        r.notes
+        r.serviceMode, r.branchId, r.accessoryName, r.targetNumber,
+        r.instaDiscount ? 'Yes' : 'No', r.estimatedAmount, r.notes
       ].map(csvCell).join(','));
     });
     return lines.join('\r\n');
   }
 
-  function escapeHtml(str) {
-    return String(str === null || str === undefined ? '' : str).replace(/[&<>"']/g, function (m) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-    });
-  }
-
   global.PhoneLabStore = {
-    KEYS: KEYS,
-    DEFAULT_SETTINGS: DEFAULT_SETTINGS,
-    DEFAULT_ACCESSORIES: DEFAULT_ACCESSORIES,
-    ACC_CATEGORIES: ACC_CATEGORIES,
-    sanitizeDigits: sanitizeDigits,
-    makeId: makeId,
-    escapeHtml: escapeHtml,
-    getSettings: getSettings,
-    saveSettings: saveSettings,
-    getAccessories: getAccessories,
-    saveAccessories: saveAccessories,
-    getEnquiries: getEnquiries,
-    saveEnquiries: saveEnquiries,
-    recordEnquiry: recordEnquiry,
-    updateEnquiry: updateEnquiry,
-    deleteEnquiry: deleteEnquiry,
-    clearEnquiries: clearEnquiries,
-    getAdminLog: getAdminLog,
-    logAdminAction: logAdminAction,
-    clearAdminLog: clearAdminLog,
-    getAdminPin: getAdminPin,
-    setAdminPin: setAdminPin,
-    exportAllData: exportAllData,
-    importAllData: importAllData,
-    resetAllData: resetAllData,
-    buildEnquiriesCsv: buildEnquiriesCsv
+    KEYS,
+    DEFAULT_SETTINGS,
+    DEFAULT_ACCESSORIES,
+    ACC_CATEGORIES,
+    sanitizeDigits,
+    makeId,
+    escapeHtml,
+    getSettings,
+    saveSettings,
+    getAccessories,
+    saveAccessories,
+    getEnquiries,
+    getAdminLog,
+    syncPublicData,
+    recordEnquiry,
+    fetchAdminBundle,
+    logAdminActionCloud,
+    createEnquiryCloud,
+    updateEnquiryStatusCloud,
+    deleteEnquiryCloud,
+    saveAccessoryCloud,
+    toggleAccessoryStockCloud,
+    deleteAccessoryCloud,
+    saveSettingsCloud,
+    exportAllData,
+    buildEnquiriesCsv
   };
 })(window);

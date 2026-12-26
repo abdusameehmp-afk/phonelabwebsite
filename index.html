@@ -23,6 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
+  <script src="assets/supabase-config.js"></script>
   <script src="assets/store.js"></script>
   <script>
     tailwind.config = {
@@ -1637,7 +1639,7 @@
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="text-sm font-extrabold ${item.price ? 'text-slate-900' : 'text-brand-700 text-xs'}">${priceText}</span>
               </div>
-              <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-acc-order-name="${escapeHtml(item.name)}"
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-acc-order-id="${escapeHtml(item.id)}" data-acc-order-name="${escapeHtml(item.name)}"
                 class="w-full inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${t('accOrderWa')}
               </a>
@@ -1652,6 +1654,7 @@
           STORE.recordEnquiry({
             type: 'accessory_order',
             lang: state.lang,
+            accessoryId: a.getAttribute('data-acc-order-id'),
             accessoryName: a.getAttribute('data-acc-order-name'),
             targetNumber: getWaNumber()
           });
@@ -1669,7 +1672,7 @@
             if (!target || !window.confirm(I18N[state.lang].accConfirmDelete(target.name))) return;
             state.accessories = state.accessories.filter(a => a.id !== id);
             saveAccessories();
-            STORE.logAdminAction('accessory_delete', `Deleted accessory "${target.name}" from quick editor`, 'Accessories');
+            if (STORE.logAdminActionCloud) STORE.logAdminActionCloud('accessory_delete', `Deleted accessory "${target.name}" from quick editor`, 'Accessories').catch(() => {});
             renderAccessories();
             if (window.lucide) lucide.createIcons();
             showToast(t('accDeletedToast'));
@@ -1883,7 +1886,7 @@
       if (!window.confirm(t('accConfirmReset'))) return;
       state.accessories = DEFAULT_ACCESSORIES.map(item => ({ ...item }));
       saveAccessories();
-      STORE.logAdminAction('accessory_reset', 'Reset accessories catalog from quick editor', 'Accessories');
+      if (STORE.logAdminActionCloud) STORE.logAdminActionCloud('accessory_reset', 'Reset accessories catalog from quick editor', 'Accessories').catch(() => {});
       renderAccessories();
       if (window.lucide) lucide.createIcons();
       showToast(t('accResetToast'));
@@ -1904,7 +1907,7 @@
         if (idx >= 0) {
           state.accessories[idx] = { ...state.accessories[idx], name, category, price, description, inStock };
         }
-        STORE.logAdminAction('accessory_edit', `Edited accessory "${name}" from quick editor`, 'Accessories');
+        if (STORE.logAdminActionCloud) STORE.logAdminActionCloud('accessory_edit', `Edited accessory "${name}" from quick editor`, 'Accessories').catch(() => {});
         showToast(t('accUpdatedToast'));
       } else {
         state.accessories.unshift({
@@ -1915,7 +1918,7 @@
           description,
           inStock
         });
-        STORE.logAdminAction('accessory_add', `Added accessory "${name}" from quick editor`, 'Accessories');
+        if (STORE.logAdminActionCloud) STORE.logAdminActionCloud('accessory_add', `Added accessory "${name}" from quick editor`, 'Accessories').catch(() => {});
         showToast(t('accAddedToast'));
       }
 
@@ -1955,6 +1958,16 @@
     renderAll();
     if (state.accAdminEnabled) {
       showToast(t('accAdminUnlockedToast'));
+    }
+
+    // Sync live settings, branches & accessories from Supabase in background
+    if (STORE.syncPublicData) {
+      STORE.syncPublicData().then(res => {
+        if (!res) return;
+        state.settings = res.settings;
+        state.accessories = res.accessories;
+        renderAll();
+      }).catch(() => {});
     }
   </script>
 </body>
