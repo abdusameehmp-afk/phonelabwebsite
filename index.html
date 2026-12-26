@@ -24,8 +24,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=4"></script>
-  <script src="assets/store.js?v=4"></script>
+  <script src="assets/supabase-config.js?v=5"></script>
+  <script src="assets/store.js?v=5"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -62,12 +62,33 @@
     .faq-inner { overflow: hidden; }
     .faq-item.open .faq-chevron { transform: rotate(180deg); }
     .faq-chevron { transition: transform 0.2s ease; }
+
+    /* Event / Festival Themes (live-controlled from Admin -> Site & Branches) */
+    :root { --theme-bar: #1e3a8a; --theme-accent: #1d4ed8; --theme-hero-a: #eff6ff; --theme-hero-b: #f0f9ff; }
+    body[data-theme="onam"]      { --theme-bar: #78350f; --theme-accent: #b45309; --theme-hero-a: #fffbeb; --theme-hero-b: #fef3c7; }
+    body[data-theme="christmas"] { --theme-bar: #14532d; --theme-accent: #b91c1c; --theme-hero-a: #f0fdf4; --theme-hero-b: #fef2f2; }
+    body[data-theme="diwali"]    { --theme-bar: #4c1d95; --theme-accent: #d97706; --theme-hero-a: #fff7ed; --theme-hero-b: #f5f3ff; }
+    body[data-theme="eid"]       { --theme-bar: #064e3b; --theme-accent: #047857; --theme-hero-a: #ecfdf5; --theme-hero-b: #f0fdfa; }
+    body[data-theme="newyear"]   { --theme-bar: #0f172a; --theme-accent: #4338ca; --theme-hero-a: #eef2ff; --theme-hero-b: #fefce8; }
+    body[data-theme="summer"]    { --theme-bar: #0c4a6e; --theme-accent: #0284c7; --theme-hero-a: #ecfeff; --theme-hero-b: #fff7ed; }
+    .theme-topbar { background-color: var(--theme-bar); transition: background-color 0.35s ease; }
+    .theme-hero-bg { background: linear-gradient(135deg, var(--theme-hero-a), #ffffff, var(--theme-hero-b)); }
+    .theme-banner { background-color: var(--theme-accent); color: #ffffff; }
+
+    /* Lightweight pure-CSS event animations */
+    @keyframes plFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes plFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 0; } 15% { opacity: 0.85; } 100% { transform: translateY(110px) rotate(180deg); opacity: 0; } }
+    body[data-anim="subtle"] .hero-float-accent { animation: plFloat 4s ease-in-out infinite; }
+    .event-particle { position: absolute; top: 0; font-size: 16px; pointer-events: none; animation: plFall linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      body[data-anim="subtle"] .hero-float-accent, .event-particle { animation: none !important; display: none; }
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden" data-theme="default" data-anim="subtle">
 
   <!-- Top Announcement Bar -->
-  <div class="bg-brand-900 text-white text-xs sm:text-sm py-2 px-4">
+  <div class="theme-topbar text-white text-xs sm:text-sm py-2 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <i data-lucide="sparkles" class="w-4 h-4 text-sky-300 shrink-0"></i>
@@ -152,8 +173,12 @@
   </header>
 
   <main id="top">
+    <!-- Optional Live Event / Festival Banner -->
+    <div id="eventBanner" class="hidden theme-banner text-center text-xs sm:text-sm font-bold py-2 px-4 shadow-sm"></div>
+
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-brand-50 via-white to-sky-50 border-b border-slate-200 overflow-hidden">
+    <section class="relative theme-hero-bg border-b border-slate-200 overflow-hidden">
+      <div id="eventParticles" class="pointer-events-none absolute inset-x-0 top-0 h-32 overflow-hidden hidden" aria-hidden="true"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 bg-white border border-brand-200 text-brand-800 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm">
@@ -261,8 +286,9 @@
                 </div>
                 <div>
                   <label for="modelInput" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblModel">Model Name</label>
-                  <input id="modelInput" type="text" placeholder="e.g. iPhone 15, Redmi Note 13"
+                  <input id="modelInput" type="text" list="modelSuggestions" placeholder="e.g. iPhone 15, Redmi Note 13"
                          class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+                  <datalist id="modelSuggestions"></datalist>
                 </div>
               </div>
 
@@ -318,6 +344,29 @@
                 </div>
               </div>
 
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="preferredSlot" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblSlot">Preferred Time Slot (Optional)</label>
+                  <select id="preferredSlot" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+                    <option value="">Any convenient time</option>
+                    <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                    <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                    <option value="Evening (4 PM – 7 PM)">Evening (4 PM – 7 PM)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="deviceCondition" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblCondition">Device Condition / Notes (Optional)</label>
+                  <input id="deviceCondition" type="text" placeholder="e.g. Turns on, cracked glass only"
+                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+                </div>
+              </div>
+
+              <div>
+                <label for="pickupAddress" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblPickupAddr">Pickup Address / Directions (Optional)</label>
+                <input id="pickupAddress" type="text" placeholder="House name, road, nearby landmark for doorstep pickup"
+                       class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+              </div>
+
               <label class="flex items-start gap-3 bg-gradient-to-r from-brand-50 to-sky-50 border border-brand-200 rounded-xl p-3.5 cursor-pointer">
                 <input id="instaDiscount" type="checkbox" class="mt-0.5 w-4 h-4 rounded text-brand-700 focus:ring-brand-600" />
                 <span class="text-xs sm:text-sm text-slate-800 leading-snug" data-i18n-html="instaCheck">
@@ -357,12 +406,37 @@
                   </div>
                 </div>
 
+                <!-- Instant Repair Quote Estimator -->
+                <div id="quoteEstimateBox" class="hidden bg-brand-900/70 border border-sky-400/30 rounded-xl p-3.5 space-y-2 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-sky-200 uppercase tracking-wide text-[10px]">Estimated Quote</span>
+                    <span id="quoteTotalBadge" class="text-base font-extrabold text-white">₹0</span>
+                  </div>
+                  <div id="quoteBreakdown" class="space-y-1 text-[11px] text-slate-200"></div>
+                  <div class="text-[10px] text-sky-200/80 border-t border-white/10 pt-1.5">Estimate only — final cost depends on inspection &amp; spare quality chosen.</div>
+                </div>
+
+                <!-- Confirmed Ref # Card (after submitting booking) -->
+                <div id="bookingRefBox" class="hidden bg-green-950/80 border border-green-400/40 rounded-xl p-3.5 space-y-2 text-xs">
+                  <div class="text-green-300 font-bold">Booking Received! Your Tracking Ref #:</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <code id="bookingRefCode" class="text-base font-mono font-extrabold text-white tracking-wider"></code>
+                    <button type="button" id="copyRefBtn" class="px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-500 text-white text-[10px] font-bold">Copy</button>
+                  </div>
+                  <a href="#track" id="jumpTrackBtn" class="inline-flex items-center gap-1 text-[11px] font-semibold text-green-300 hover:underline">Track live status ↓</a>
+                </div>
+
                 <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 text-xs text-slate-300 leading-relaxed" data-i18n="sumNote">
                   Exact repair cost depends on model and spare type (OEM / quality alternative). Tap below to get a quick, honest quote on WhatsApp before any repair begins.
                 </div>
               </div>
 
               <div class="space-y-2.5 mt-6">
+                <button id="bookRefSubmitBtn" type="button"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 disabled:opacity-60 text-white font-bold py-3 px-4 rounded-xl transition shadow-md">
+                  <i data-lucide="ticket" class="w-4 h-4"></i>
+                  <span data-i18n="btnBookRef">Submit &amp; Get Tracking Ref #</span>
+                </button>
                 <a id="waSubmitBtn" href="https://wa.me/919645650560" target="_blank" rel="noopener noreferrer"
                    class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl transition shadow-md">
                   <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -377,6 +451,28 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Live Repair Reference Tracker -->
+    <section id="track" class="py-12 sm:py-14 bg-white border-b border-slate-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1">Real-Time Status</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Track Your Repair</h2>
+          <p class="text-sm text-slate-600 mt-1">Enter your Reference Number (e.g. <code class="font-mono text-brand-700">PL-2612-XXXXX</code>) to check live repair &amp; pickup status.</p>
+        </div>
+
+        <form id="trackForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="trackRefInput" type="text" required placeholder="Enter Ref # (e.g. PL-2612-A7K9F)"
+                 class="flex-1 px-4 py-3 text-sm font-mono uppercase border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          <button id="trackSubmitBtn" type="submit" class="inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold px-6 py-3 rounded-xl transition shrink-0">
+            <i data-lucide="search" class="w-4 h-4"></i> Track Status
+          </button>
+        </form>
+
+        <div id="trackResult" class="hidden mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4"></div>
+        <p id="trackErr" class="hidden mt-4 text-center text-xs font-semibold text-rose-600"></p>
       </div>
     </section>
 
@@ -1228,6 +1324,11 @@
       name: '',
       phone: '',
       place: '',
+      preferredSlot: '',
+      pickupAddress: '',
+      deviceCondition: '',
+      lastRefCode: '',
+      lastEstimateTotal: null,
       instaDiscount: false,
       accCategory: 'all',
       accSubCategory: 'all',
@@ -1238,6 +1339,7 @@
       categories: STORE.getCategories ? STORE.getCategories() : [],
       subcategories: STORE.getSubcategories ? STORE.getSubcategories() : [],
       brands: STORE.getBrands ? STORE.getBrands() : BRANDS,
+      repairRates: STORE.getRepairRates ? STORE.getRepairRates() : [],
       accessories: loadAccessories()
     };
 
@@ -1315,6 +1417,49 @@
           el.textContent = s.websiteDisplay;
         }
       });
+
+      // Live Event Theme, Animation Mode & Seasonal Banner
+      document.body.setAttribute('data-theme', s.activeTheme || 'default');
+      document.body.setAttribute('data-anim', s.animationMode || 'subtle');
+      const bannerEl = document.getElementById('eventBanner');
+      const bannerMsg = state.lang === 'ml' ? (s.eventBannerMl || s.eventBannerEn) : (s.eventBannerEn || s.eventBannerMl);
+      if (bannerEl) {
+        if (bannerMsg) {
+          bannerEl.textContent = bannerMsg;
+          bannerEl.classList.remove('hidden');
+        } else {
+          bannerEl.classList.add('hidden');
+        }
+      }
+      const pWrap = document.getElementById('eventParticles');
+      if (pWrap) {
+        const glyphs = { onam: ['🌼', '🌺', '✨'], christmas: ['❄️', '✨', '🎄'], diwali: ['✨', '🪔', '⭐'], eid: ['🌙', '✨', '⭐'], newyear: ['🎉', '✨', '🎊'], summer: ['☀️', '✨'] };
+        const activeGlyphs = glyphs[s.activeTheme];
+        if ((s.animationMode === 'festive') && activeGlyphs) {
+          pWrap.classList.remove('hidden');
+          pWrap.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+            const g = activeGlyphs[idx % activeGlyphs.length];
+            const left = (idx * 10 + 4) % 96;
+            const dur = 6 + (idx % 4) * 1.5;
+            const delay = (idx % 5) * 0.9;
+            return `<span class="event-particle" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s">${g}</span>`;
+          }).join('');
+        } else {
+          pWrap.classList.add('hidden');
+          pWrap.innerHTML = '';
+        }
+      }
+
+      // Populate model autocomplete datalist from repair_rates
+      const dl = document.getElementById('modelSuggestions');
+      if (dl && Array.isArray(state.repairRates)) {
+        const models = Array.from(new Set(
+          state.repairRates
+            .filter(r => !state.brand || r.brand.toLowerCase() === state.brand.toLowerCase())
+            .map(r => r.model)
+        ));
+        dl.innerHTML = models.map(m => `<option value="${escapeHtml(m)}"></option>`).join('');
+      }
 
       // Update generic WhatsApp links (nav/CTA/branch) to live number
       document.querySelectorAll('a[data-track-type="nav_whatsapp"], a[data-track-type="branch_whatsapp"]').forEach(a => {
@@ -1510,26 +1655,83 @@
       const issueLabels = getSelectedIssueLabels();
       if (state.lang === 'ml') {
         const lines = ['നമസ്കാരം Phone Lab, എനിക്കൊരു റിപ്പയർ ക്വോട്ട് / ബുക്കിംഗ് വേണം:'];
+        if (state.lastRefCode) lines.push(`• റഫറൻസ് നമ്പർ: ${state.lastRefCode}`);
         if (state.brand) lines.push(`• ബ്രാൻഡ്: ${state.brand}`);
         if (state.model) lines.push(`• മോഡൽ: ${state.model}`);
         if (issueLabels.length) lines.push(`• പ്രശ്നം: ${issueLabels.join(', ')}`);
+        if (state.lastEstimateTotal) lines.push(`• ഏകദേശ ചെലവ്: ₹${state.lastEstimateTotal} (എസ്റ്റിമേറ്റ് മാത്രം)`);
         lines.push(`• സേവനം: ${modeLabel}`);
+        if (state.preferredSlot) lines.push(`• സമയം: ${state.preferredSlot}`);
         if (state.name) lines.push(`• പേര്: ${state.name}`);
         if (state.phone) lines.push(`• ഫോൺ: ${state.phone}`);
         if (state.place) lines.push(`• സ്ഥലം: ${state.place}`);
+        if (state.pickupAddress) lines.push(`• പിക്കപ്പ് വിലാസം: ${state.pickupAddress}`);
+        if (state.deviceCondition) lines.push(`• കണ്ടീഷൻ: ${state.deviceCondition}`);
         if (state.instaDiscount) lines.push(`• ഓഫർ: Instagram @${state.settings.instagramHandle} ഫോളോ ചെയ്യുന്നു (${state.settings.discountPercent}% OFF)`);
         return lines.join('\n');
       }
       const lines = ['Hi Phone Lab, I would like to book a repair / get a quote:'];
+      if (state.lastRefCode) lines.push(`• Ref #: ${state.lastRefCode}`);
       if (state.brand) lines.push(`• Brand: ${state.brand}`);
       if (state.model) lines.push(`• Model: ${state.model}`);
       if (issueLabels.length) lines.push(`• Issue(s): ${issueLabels.join(', ')}`);
+      if (state.lastEstimateTotal) lines.push(`• Est. Quote: ₹${state.lastEstimateTotal} (estimate only)`);
       lines.push(`• Service: ${modeLabel}`);
+      if (state.preferredSlot) lines.push(`• Preferred Slot: ${state.preferredSlot}`);
       if (state.name) lines.push(`• Name: ${state.name}`);
       if (state.phone) lines.push(`• Phone: ${state.phone}`);
       if (state.place) lines.push(`• Location: ${state.place}`);
+      if (state.pickupAddress) lines.push(`• Pickup Address: ${state.pickupAddress}`);
+      if (state.deviceCondition) lines.push(`• Condition: ${state.deviceCondition}`);
       if (state.instaDiscount) lines.push(`• Offer: Following @${state.settings.instagramHandle} on Instagram (${state.settings.discountPercent}% OFF request)`);
       return lines.join('\n');
+    }
+
+    function computeEstimateMatches() {
+      const rates = Array.isArray(state.repairRates) ? state.repairRates : [];
+      if (!rates.length || !state.brand || !state.model || !state.issues.size) return [];
+      const b = state.brand.toLowerCase();
+      const m = state.model.toLowerCase().trim();
+      const matched = [];
+      state.issues.forEach(issueId => {
+        const hit = rates.find(r =>
+          r.brand.toLowerCase() === b &&
+          (r.model.toLowerCase() === m || r.model.toLowerCase().includes(m) || m.includes(r.model.toLowerCase())) &&
+          r.issueId === issueId
+        );
+        if (hit) matched.push(hit);
+      });
+      return matched;
+    }
+
+    function updateEstimateBox() {
+      const box = document.getElementById('quoteEstimateBox');
+      const totalBadge = document.getElementById('quoteTotalBadge');
+      const bd = document.getElementById('quoteBreakdown');
+      if (!box) return;
+      const matches = computeEstimateMatches();
+      if (!matches.length) {
+        box.classList.add('hidden');
+        state.lastEstimateTotal = null;
+        return;
+      }
+      let sum = 0;
+      bd.innerHTML = matches.map(r => {
+        sum += r.totalRate;
+        const issObj = ISSUES.find(i => i.id === r.issueId);
+        const issName = issObj ? issObj[state.lang] : r.issueId;
+        return `<div class="flex justify-between gap-2"><span>${escapeHtml(issName)} <span class="text-sky-200/70">(${escapeHtml(r.spareQuality)}: ₹${r.spareRate} + ₹${r.serviceRate})</span></span><span class="font-bold">₹${r.totalRate}</span></div>`;
+      }).join('');
+      const discPct = Number(state.settings.discountPercent) || 0;
+      let finalTotal = sum;
+      if (state.instaDiscount && discPct > 0) {
+        const off = Math.round(sum * (discPct / 100));
+        finalTotal = Math.max(0, sum - off);
+        bd.innerHTML += `<div class="flex justify-between gap-2 text-green-300 font-semibold"><span>Instagram ${discPct}% OFF</span><span>-₹${off}</span></div>`;
+      }
+      state.lastEstimateTotal = finalTotal;
+      totalBadge.textContent = `~₹${finalTotal}`;
+      box.classList.remove('hidden');
     }
 
     function updateSummary() {
@@ -1542,6 +1744,7 @@
       document.getElementById('sumDiscount').className = state.instaDiscount ? 'font-semibold text-right text-green-400' : 'font-semibold text-right text-slate-400';
       document.getElementById('issueCount').textContent = I18N[state.lang].selectedCount(state.issues.size);
 
+      updateEstimateBox();
       const msg = buildWhatsAppMessage();
       document.getElementById('waSubmitBtn').href = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
     }
@@ -1849,7 +2052,107 @@
     document.getElementById('customerName').addEventListener('input', e => { state.name = e.target.value.trim(); updateSummary(); });
     document.getElementById('customerPhone').addEventListener('input', e => { state.phone = e.target.value.trim(); updateSummary(); });
     document.getElementById('customerPlace').addEventListener('input', e => { state.place = e.target.value.trim(); updateSummary(); });
+    document.getElementById('preferredSlot').addEventListener('change', e => { state.preferredSlot = e.target.value; updateSummary(); });
+    document.getElementById('pickupAddress').addEventListener('input', e => { state.pickupAddress = e.target.value.trim(); updateSummary(); });
+    document.getElementById('deviceCondition').addEventListener('input', e => { state.deviceCondition = e.target.value.trim(); updateSummary(); });
     document.getElementById('instaDiscount').addEventListener('change', e => { state.instaDiscount = e.target.checked; updateSummary(); });
+
+    // Submit booking to Supabase & generate live Tracking Ref #
+    document.getElementById('bookRefSubmitBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('bookRefSubmitBtn');
+      btn.disabled = true;
+      try {
+        const ref = await STORE.submitWebsiteBookingCloud({
+          lang: state.lang,
+          brand: state.brand,
+          model: state.model,
+          issues: getSelectedIssueLabels(),
+          serviceMode: SERVICE_MODES[state.modeId][state.lang],
+          branchId: state.modeId,
+          customerName: state.name,
+          customerPhone: state.phone,
+          place: state.place,
+          instaDiscount: state.instaDiscount,
+          estimatedAmount: state.lastEstimateTotal,
+          preferredSlot: state.preferredSlot,
+          pickupAddress: state.pickupAddress,
+          deviceCondition: state.deviceCondition
+        });
+        state.lastRefCode = ref;
+        document.getElementById('bookingRefCode').textContent = ref;
+        document.getElementById('bookingRefBox').classList.remove('hidden');
+        document.getElementById('trackRefInput').value = ref;
+        updateSummary();
+        showToast('Booking saved! Ref #: ' + ref);
+      } catch (err) {
+        showToast('Could not save ref #: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('copyRefBtn').addEventListener('click', () => {
+      if (state.lastRefCode && navigator.clipboard) {
+        navigator.clipboard.writeText(state.lastRefCode).then(() => showToast('Ref # copied!')).catch(() => {});
+      }
+    });
+
+    // Live Reference Number Tracker
+    async function runTrackLookup(refCode) {
+      const resBox = document.getElementById('trackResult');
+      const errBox = document.getElementById('trackErr');
+      resBox.classList.add('hidden');
+      errBox.classList.add('hidden');
+      try {
+        const data = await STORE.trackRepairByRefCloud(refCode);
+        if (!data) {
+          errBox.textContent = 'No repair found for that Reference Number. Please double-check and try again.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        const stages = ['New', 'Quoted', 'In Progress', 'Completed'];
+        const curIdx = stages.indexOf(data.status);
+        const isCancelled = data.status === 'Cancelled';
+        const stepsHtml = isCancelled
+          ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">This request was cancelled. Call or WhatsApp us for details.</div>`
+          : `<div class="grid grid-cols-4 gap-2 text-center text-[11px]">
+               ${stages.map((st, idx) => {
+                 const done = curIdx >= idx;
+                 return `<div class="p-2 rounded-xl border ${done ? 'bg-brand-700 text-white border-brand-700 font-bold' : 'bg-white text-slate-400 border-slate-200'}">${st}</div>`;
+               }).join('')}
+             </div>`;
+        resBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase text-slate-500">Reference Number</div>
+              <div class="font-mono text-lg font-extrabold text-brand-700">${escapeHtml(data.ref_code)}</div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${isCancelled ? 'bg-rose-100 text-rose-700' : 'bg-green-100 text-green-700'}">${escapeHtml(data.status)}</span>
+          </div>
+          ${stepsHtml}
+          <div class="grid sm:grid-cols-2 gap-2 text-xs text-slate-700">
+            <div><strong>Device:</strong> ${escapeHtml([data.brand, data.model].filter(Boolean).join(' ') || '—')}</div>
+            <div><strong>Estimated Quote:</strong> ${data.estimated_amount !== null ? '₹' + escapeHtml(String(data.estimated_amount).replace(/\.00$/, '')) + ' (est.)' : 'Pending quote'}</div>
+            <div><strong>Issues:</strong> ${escapeHtml(Array.isArray(data.issues) && data.issues.length ? data.issues.join(', ') : '—')}</div>
+            <div><strong>Preferred Slot:</strong> ${escapeHtml(data.preferred_slot || '—')}</div>
+          </div>
+          ${data.status_note ? `<div class="bg-brand-50 border border-brand-200 text-brand-900 rounded-xl p-3 text-xs"><strong>Latest Shop Update:</strong> ${escapeHtml(data.status_note)}</div>` : ''}
+          <div class="text-[11px] text-slate-400">Last updated: ${escapeHtml(new Date(data.updated_at || data.created_at).toLocaleString('en-IN'))}</div>
+        `;
+        resBox.classList.remove('hidden');
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('trackForm').addEventListener('submit', e => {
+      e.preventDefault();
+      runTrackLookup(document.getElementById('trackRefInput').value);
+    });
+    document.getElementById('jumpTrackBtn').addEventListener('click', () => {
+      if (state.lastRefCode) runTrackLookup(state.lastRefCode);
+    });
 
     // Track enquiry submissions & clicks into shared local store for admin.html
     document.getElementById('waSubmitBtn').addEventListener('click', () => {
@@ -2051,6 +2354,7 @@
         if (Array.isArray(res.categories) && res.categories.length) state.categories = res.categories;
         if (Array.isArray(res.subcategories)) state.subcategories = res.subcategories;
         if (Array.isArray(res.brands) && res.brands.length) state.brands = res.brands;
+        if (Array.isArray(res.repairRates)) state.repairRates = res.repairRates;
         state.accessories = res.accessories;
         renderAll();
       }).catch(() => {});

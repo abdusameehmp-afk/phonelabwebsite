@@ -16,9 +16,9 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=4"></script>
-  <script src="assets/store.js?v=4"></script>
-  <script src="assets/auth.js?v=4"></script>
+  <script src="assets/supabase-config.js?v=5"></script>
+  <script src="assets/store.js?v=5"></script>
+  <script src="assets/auth.js?v=5"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -196,7 +196,7 @@
 
       <!-- Optional Migration Notice (shown only until new tables exist) -->
       <div id="migrationBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-950 rounded-2xl px-4 py-3 text-xs leading-relaxed">
-        <strong>One-time SQL update needed:</strong> To enable dynamic <strong>Catalogs, Sub-Catalogs, Image URLs, Live Stock Qty, Offer/Real Prices, and Brands</strong>, run <code>supabase/migrations/20261226195000_catalog_subcatalog_brands.sql</code> in Supabase SQL Editor once (or wait for GitHub auto-deploy).
+        <strong>One-time SQL update needed:</strong> Run the pending migration(s) in Supabase SQL Editor once (<code>20261226195000_catalog_subcatalog_brands.sql</code> / <code>20261226200500_quotes_tracking_themes.sql</code>).
       </div>
 
       <!-- Navigation Tabs -->
@@ -215,6 +215,9 @@
         </button>
         <button type="button" data-tab="brands" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
           <i data-lucide="smartphone" class="w-4 h-4"></i> Brands
+        </button>
+        <button type="button" data-tab="rates" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+          <i data-lucide="calculator" class="w-4 h-4"></i> Repair Rates
         </button>
         <button type="button" data-tab="settings" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
           <i data-lucide="store" class="w-4 h-4"></i> Site &amp; Branches
@@ -421,6 +424,39 @@
         <div id="adminBrandGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
       </section>
 
+      <!-- TAB: REPAIR RATES (Brand / Model / Issue / Spare Rate + Service Rate) -->
+      <section id="tab-rates" class="tab-panel space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-base text-slate-900">Repair Cost Estimator Rates</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Set spare part rate + service charge per Brand, Model &amp; Issue. Visitors get an instant estimate (clearly marked as estimate only).</p>
+          </div>
+          <button id="openAddRateBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Rate
+          </button>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Brand / Model</th>
+                  <th class="px-4 py-3 font-bold">Issue &amp; Quality</th>
+                  <th class="px-4 py-3 font-bold">Spare ₹</th>
+                  <th class="px-4 py-3 font-bold">Service ₹</th>
+                  <th class="px-4 py-3 font-bold">Total Est. ₹</th>
+                  <th class="px-4 py-3 font-bold">Warranty / Time</th>
+                  <th class="px-4 py-3 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rateTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div id="rateEmpty" class="hidden py-10 text-center text-xs text-slate-500">No repair rates yet. Click <strong>Add Rate</strong> (or run the quotes SQL migration) to power the instant estimate calculator.</div>
+        </div>
+      </section>
+
       <!-- TAB: SITE & BRANCHES -->
       <section id="tab-settings" class="tab-panel space-y-5">
         <form id="settingsForm" class="space-y-5">
@@ -475,6 +511,35 @@
               <div class="sm:col-span-2">
                 <label for="setHeroBadgeMl" class="block font-bold text-slate-700 mb-1">Hero Badge (Malayalam)</label>
                 <input id="setHeroBadgeMl" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 text-brand-700"></i> Event Theme &amp; Animations</h2>
+              <p class="text-xs text-slate-500">Switch seasonal website colors, greeting banner, and subtle animations live for every visitor.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <div>
+                <label for="setTheme" class="block font-bold text-slate-700 mb-1">Event Theme</label>
+                <select id="setTheme" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"></select>
+              </div>
+              <div>
+                <label for="setAnimMode" class="block font-bold text-slate-700 mb-1">Animation Style</label>
+                <select id="setAnimMode" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                  <option value="subtle">Subtle (Float &amp; Glow)</option>
+                  <option value="festive">Festive Particles</option>
+                  <option value="none">None (Static)</option>
+                </select>
+              </div>
+              <div>
+                <label for="setEventBannerEn" class="block font-bold text-slate-700 mb-1">Event Banner (English, optional)</label>
+                <input id="setEventBannerEn" type="text" placeholder="e.g. Onam Special: 10% OFF screens!" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+              </div>
+              <div>
+                <label for="setEventBannerMl" class="block font-bold text-slate-700 mb-1">Event Banner (Malayalam, optional)</label>
+                <input id="setEventBannerMl" type="text" placeholder="e.g. ഓണം സ്പെഷ്യൽ ഓഫർ!" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               </div>
             </div>
           </div>
@@ -790,6 +855,40 @@
     </div>
   </div>
 
+  <!-- Modal: Add / Edit Repair Rate -->
+  <div id="rateModal" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="rateModalTitle" class="font-extrabold text-base text-slate-900">Add Repair Rate</h3>
+        <button type="button" data-close-modal="rateModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="rateForm" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="rateEditId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Brand *</label><input id="rateBrand" type="text" required placeholder="e.g. Apple" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Model *</label><input id="rateModel" type="text" required placeholder="e.g. iPhone 13" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Issue *</label><select id="rateIssue" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"></select></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Spare Quality</label><input id="rateQuality" type="text" value="Standard / OEM" placeholder="OEM / Service Pack" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Spare Part Rate ₹ *</label><input id="rateSpare" type="number" min="0" step="1" required placeholder="4500" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Service Charge ₹ *</label><input id="rateService" type="number" min="0" step="1" required placeholder="600" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-bold text-slate-700 mb-1">Warranty</label><input id="rateWarranty" type="text" placeholder="3 months warranty" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+          <div><label class="block font-bold text-slate-700 mb-1">Turnaround Time</label><input id="rateTime" type="text" placeholder="45–60 mins" class="w-full px-3 py-2 border border-slate-300 rounded-xl" /></div>
+        </div>
+        <div><label class="block font-bold text-slate-700 mb-1">Status</label><select id="rateActive" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"><option value="1">Active (Visible in Estimator)</option><option value="0">Hidden</option></select></div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="rateModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Rate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Enroll Google Authenticator via Supabase MFA -->
   <div id="twoFaModal" role="dialog" aria-modal="true" aria-labelledby="twoFaModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md max-h-[90vh] overflow-y-auto">
@@ -834,7 +933,7 @@
       const A = window.PhoneLabAuth;
       const esc = S.escapeHtml;
 
-      let cache = { settings: S.DEFAULT_SETTINGS, categories: [], subcategories: [], accessories: [], brands: [], enquiries: [], logs: [], needsCatalogMigration: false };
+      let cache = { settings: S.DEFAULT_SETTINGS, categories: [], subcategories: [], accessories: [], brands: [], repairRates: [], enquiries: [], logs: [], needsCatalogMigration: false, needsQuotesMigration: false };
       let sessionState = null;
       let enrollFactor = null;
 
@@ -1023,11 +1122,16 @@
 
         tbody.innerHTML = filtered.map(e => {
           const detailParts = [];
+          if (e.refCode) detailParts.push(`<span class="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">${esc(e.refCode)}</span>`);
           if (e.brand || e.model) detailParts.push(`<strong>${esc([e.brand, e.model].filter(Boolean).join(' '))}</strong>`);
           if (e.issues && e.issues.length) detailParts.push(esc(e.issues.join(', ')));
           if (e.accessoryName) detailParts.push(`Item: <strong>${esc(e.accessoryName)}</strong>`);
           if (e.serviceMode) detailParts.push(esc(e.serviceMode));
+          if (e.preferredSlot) detailParts.push(`<span class="text-slate-600">Slot: ${esc(e.preferredSlot)}</span>`);
+          if (e.pickupAddress) detailParts.push(`<span class="text-slate-600">Addr: ${esc(e.pickupAddress)}</span>`);
+          if (e.deviceCondition) detailParts.push(`<span class="text-slate-600">Cond: ${esc(e.deviceCondition)}</span>`);
           if (e.instaDiscount) detailParts.push('<span class="text-green-700 font-semibold">IG Offer</span>');
+          if (e.statusNote) detailParts.push(`<span class="text-indigo-700 font-semibold">Live update: ${esc(e.statusNote)}</span>`);
           if (e.notes) detailParts.push(`<span class="text-slate-500">Note: ${esc(e.notes)}</span>`);
 
           const custLine = e.customerPhone
@@ -1046,6 +1150,9 @@
                 <select data-enq-status="${esc(e.id)}" data-enq-label="${esc(e.customerPhone || e.customerName || e.type)}" class="px-2 py-1 rounded-lg border text-[11px] font-bold ${STATUS_STYLES[e.status] || 'bg-white border-slate-300'}">${statusSel}</select>
               </td>
               <td class="px-4 py-3 text-right whitespace-nowrap">
+                <button type="button" data-enq-note="${esc(e.id)}" data-enq-cur="${esc(e.statusNote || '')}" data-enq-label="${esc(e.refCode || e.customerPhone || e.type)}" class="p-1.5 rounded-lg text-brand-700 hover:bg-brand-50" title="Update live customer tracking note" aria-label="Update live tracking note">
+                  <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                </button>
                 <button type="button" data-enq-del="${esc(e.id)}" data-enq-label="${esc(e.customerPhone || e.customerName || e.type)}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Delete enquiry" aria-label="Delete enquiry">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
@@ -1060,6 +1167,17 @@
               await S.updateEnquiryStatusCloud(sel.dataset.enqStatus, sel.value, sel.dataset.enqLabel);
               await syncFromCloud();
               showToast('Status updated');
+            } catch (err) { showToast(err.message, true); }
+          });
+        });
+        tbody.querySelectorAll('button[data-enq-note]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const note = window.prompt(`Live tracking update shown to customer for ${btn.dataset.enqLabel}:`, btn.dataset.enqCur || '');
+            if (note === null) return;
+            try {
+              await S.updateEnquiryNoteCloud(btn.dataset.enqNote, note.trim(), btn.dataset.enqLabel);
+              await syncFromCloud();
+              showToast('Live tracking note updated');
             } catch (err) { showToast(err.message, true); }
           });
         });
@@ -1322,6 +1440,12 @@
         document.getElementById('setWebsiteDisplay').value = st.websiteDisplay || '';
         document.getElementById('setHeroBadgeEn').value = st.heroBadgeEn || '';
         document.getElementById('setHeroBadgeMl').value = st.heroBadgeMl || '';
+        const thSel = document.getElementById('setTheme');
+        thSel.innerHTML = S.EVENT_THEMES.map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join('');
+        thSel.value = st.activeTheme || 'default';
+        document.getElementById('setAnimMode').value = st.animationMode || 'subtle';
+        document.getElementById('setEventBannerEn').value = st.eventBannerEn || '';
+        document.getElementById('setEventBannerMl').value = st.eventBannerMl || '';
 
         document.getElementById('branchEditors').innerHTML = (st.branches || []).map((b, idx) => `
           <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5 text-xs" data-branch-id="${esc(b.id)}">
@@ -1380,13 +1504,68 @@
         }
       }
 
+      function renderRepairRates() {
+        const tbody = document.getElementById('rateTableBody');
+        const empty = document.getElementById('rateEmpty');
+        const list = cache.repairRates || [];
+        if (!list.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        tbody.innerHTML = list.map(r => {
+          const iss = S.REPAIR_ISSUE_OPTIONS.find(i => i.id === r.issueId);
+          return `
+            <tr class="hover:bg-slate-50/70 ${r.isActive ? '' : 'opacity-50'}">
+              <td class="px-4 py-3 font-bold text-slate-900">${esc(r.brand)}<div class="font-normal text-slate-500">${esc(r.model)}</div></td>
+              <td class="px-4 py-3"><span class="font-semibold text-slate-800">${esc(iss ? iss.label : r.issueId)}</span><div class="text-[11px] text-slate-500">${esc(r.spareQuality)}</div></td>
+              <td class="px-4 py-3 font-semibold text-slate-700">₹${r.spareRate}</td>
+              <td class="px-4 py-3 font-semibold text-slate-700">₹${r.serviceRate}</td>
+              <td class="px-4 py-3 font-extrabold text-brand-700">₹${r.totalRate}</td>
+              <td class="px-4 py-3 text-[11px] text-slate-600">${esc(r.warrantyText || '—')}<div>${esc(r.turnaroundText || '')}</div></td>
+              <td class="px-4 py-3 text-right whitespace-nowrap">
+                <button type="button" data-rate-edit="${esc(r.id)}" class="p-1.5 rounded-lg text-brand-700 hover:bg-brand-50" aria-label="Edit rate"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button type="button" data-rate-del="${esc(r.id)}" data-rate-label="${esc(r.brand + ' ' + r.model)}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" aria-label="Delete rate"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-rate-edit]').forEach(b => b.addEventListener('click', () => openRateEditor(b.dataset.rateEdit)));
+        tbody.querySelectorAll('[data-rate-del]').forEach(b => b.addEventListener('click', async () => {
+          if (!window.confirm(`Delete repair rate for "${b.dataset.rateLabel}"?`)) return;
+          try { await S.deleteRepairRateCloud(b.dataset.rateDel, b.dataset.rateLabel); await syncFromCloud(); showToast('Repair rate deleted'); } catch (err) { showToast(err.message, true); }
+        }));
+      }
+
+      function openRateEditor(editId) {
+        const issSel = document.getElementById('rateIssue');
+        issSel.innerHTML = S.REPAIR_ISSUE_OPTIONS.map(i => `<option value="${i.id}">${esc(i.label)}</option>`).join('');
+        document.getElementById('rateEditId').value = editId || '';
+        const item = editId ? cache.repairRates.find(r => String(r.id) === String(editId)) : null;
+        document.getElementById('rateModalTitle').textContent = item ? 'Edit Repair Rate' : 'Add Repair Rate';
+        document.getElementById('rateBrand').value = item ? item.brand : '';
+        document.getElementById('rateModel').value = item ? item.model : '';
+        issSel.value = item ? item.issueId : 'display';
+        document.getElementById('rateQuality').value = item ? item.spareQuality : 'Standard / OEM';
+        document.getElementById('rateSpare').value = item ? item.spareRate : '';
+        document.getElementById('rateService').value = item ? item.serviceRate : '';
+        document.getElementById('rateWarranty').value = item ? item.warrantyText : '3 months warranty';
+        document.getElementById('rateTime').value = item ? item.turnaroundText : '45–60 mins';
+        document.getElementById('rateActive').value = (!item || item.isActive) ? '1' : '0';
+        openModal('rateModal');
+        document.getElementById('rateBrand').focus();
+      }
+
       function renderAll() {
-        document.getElementById('migrationBanner').classList.toggle('hidden', !cache.needsCatalogMigration);
+        document.getElementById('migrationBanner').classList.toggle('hidden', !(cache.needsCatalogMigration || cache.needsQuotesMigration));
         renderOverview();
         renderEnquiries();
         renderCatalogs();
         renderAccessories();
         renderBrandsAdmin();
+        renderRepairRates();
         renderLogs();
         renderSecurityStatus();
         document.getElementById('lastUpdatedBadge').textContent = 'Synced ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -1450,11 +1629,32 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.gotoTab)));
       document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
-      ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal'].forEach(id => {
+      ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal'].forEach(closeModal); }
+        if (e.key === 'Escape') { ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal'].forEach(closeModal); }
+      });
+
+      document.getElementById('openAddRateBtn').addEventListener('click', () => openRateEditor(''));
+      document.getElementById('rateForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          await S.saveRepairRateCloud(document.getElementById('rateEditId').value.trim(), {
+            brand: document.getElementById('rateBrand').value.trim(),
+            model: document.getElementById('rateModel').value.trim(),
+            issueId: document.getElementById('rateIssue').value,
+            spareQuality: document.getElementById('rateQuality').value.trim() || 'Standard / OEM',
+            spareRate: document.getElementById('rateSpare').value,
+            serviceRate: document.getElementById('rateService').value,
+            warrantyText: document.getElementById('rateWarranty').value.trim(),
+            turnaroundText: document.getElementById('rateTime').value.trim(),
+            isActive: document.getElementById('rateActive').value === '1'
+          });
+          closeModal('rateModal');
+          await syncFromCloud();
+          showToast('Repair rate saved');
+        } catch (err) { showToast(err.message, true); }
       });
 
       document.getElementById('accCat').addEventListener('change', e => populateAccSubSelect(e.target.value, ''));
@@ -1606,7 +1806,11 @@
           discountPercent: Number(document.getElementById('setDiscount').value) || 0,
           websiteDisplay: document.getElementById('setWebsiteDisplay').value.trim(),
           heroBadgeEn: document.getElementById('setHeroBadgeEn').value.trim() || cur.heroBadgeEn,
-          heroBadgeMl: document.getElementById('setHeroBadgeMl').value.trim() || cur.heroBadgeMl
+          heroBadgeMl: document.getElementById('setHeroBadgeMl').value.trim() || cur.heroBadgeMl,
+          activeTheme: document.getElementById('setTheme').value || 'default',
+          animationMode: document.getElementById('setAnimMode').value || 'subtle',
+          eventBannerEn: document.getElementById('setEventBannerEn').value.trim(),
+          eventBannerMl: document.getElementById('setEventBannerMl').value.trim()
         });
         next.branches = cur.branches.map(b => {
           const card = document.querySelector(`[data-branch-id="${b.id}"]`);

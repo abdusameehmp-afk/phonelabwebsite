@@ -11,8 +11,32 @@
     accessories: 'phoneLabAccessories_v1',
     brands: 'phoneLabBrands_v1',
     enquiries: 'phoneLabEnquiries_v1',
-    adminLog: 'phoneLabAdminLog_v1'
+    adminLog: 'phoneLabAdminLog_v1',
+    repairRates: 'phoneLabRepairRates_v1'
   };
+
+  const EVENT_THEMES = [
+    { id: 'default', label: 'Default — Phone Lab Blue' },
+    { id: 'onam', label: 'Onam — Festival Gold & Kasavu' },
+    { id: 'christmas', label: 'Christmas — Pine & Snow' },
+    { id: 'diwali', label: 'Diwali — Festive Amber Lights' },
+    { id: 'eid', label: 'Eid Mubarak — Royal Emerald' },
+    { id: 'newyear', label: 'New Year — Midnight Sparkle' },
+    { id: 'summer', label: 'Summer Sale — Ocean Breeze' }
+  ];
+
+  const REPAIR_ISSUE_OPTIONS = [
+    { id: 'display', label: 'Screen / Display' },
+    { id: 'battery', label: 'Battery Replacement' },
+    { id: 'charging', label: 'Charging Port' },
+    { id: 'backglass', label: 'Back Glass' },
+    { id: 'water', label: 'Water Damage' },
+    { id: 'camera', label: 'Camera Issue' },
+    { id: 'speaker', label: 'Speaker / Mic' },
+    { id: 'board', label: 'Motherboard / Power' },
+    { id: 'software', label: 'Software / OS Fix' },
+    { id: 'laptop', label: 'Laptop Service' }
+  ];
 
   const DEFAULT_SETTINGS = {
     brandName: 'Phone Lab',
@@ -26,6 +50,10 @@
     websiteDisplay: 'phoneslabsince2018.com',
     heroBadgeEn: 'Live Repair & Free Doorstep Pickup in Alappuzha',
     heroBadgeMl: 'ആലപ്പുഴയിൽ തത്സമയ റിപ്പയർ & ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ്',
+    activeTheme: 'default',
+    animationMode: 'subtle',
+    eventBannerEn: '',
+    eventBannerMl: '',
     branches: [
       {
         id: 'pallana', badgeEn: 'Main Branch', badgeMl: 'പ്രധാന ബ്രാഞ്ച്',
@@ -163,6 +191,10 @@
       base.websiteDisplay = row.website_display || base.websiteDisplay;
       base.heroBadgeEn = row.hero_badge_en || base.heroBadgeEn;
       base.heroBadgeMl = row.hero_badge_ml || base.heroBadgeMl;
+      base.activeTheme = row.active_theme || 'default';
+      base.animationMode = row.animation_mode || 'subtle';
+      base.eventBannerEn = row.event_banner_en || '';
+      base.eventBannerMl = row.event_banner_ml || '';
     }
     if (Array.isArray(branches) && branches.length) {
       base.branches = branches.map(function (b) {
@@ -224,16 +256,33 @@
     };
   }
 
+  function mapRepairRateFromDb(r) {
+    const spare = r.spare_rate !== null && r.spare_rate !== undefined ? Number(r.spare_rate) : 0;
+    const service = r.service_rate !== null && r.service_rate !== undefined ? Number(r.service_rate) : 0;
+    return {
+      id: String(r.id), dbId: r.id,
+      brand: r.brand || '', model: r.model || '', issueId: r.issue_id || 'display',
+      spareQuality: r.spare_quality || 'Standard / OEM',
+      spareRate: spare, serviceRate: service, totalRate: spare + service,
+      warrantyText: r.warranty_text || '', turnaroundText: r.turnaround_text || '',
+      isActive: r.is_active !== false
+    };
+  }
+
   function mapEnquiryFromDb(r) {
     return {
-      id: String(r.id), dbId: r.id, timestamp: r.created_at,
+      id: String(r.id), dbId: r.id, timestamp: r.created_at, updatedAt: r.updated_at,
+      refCode: r.ref_code || '',
       source: r.source || 'website', type: r.type, status: r.status || 'New', lang: r.lang || 'en',
       customerName: r.customer_name || '', customerPhone: r.customer_phone || '', place: r.place || '',
       brand: r.brand || '', model: r.model || '', issues: Array.isArray(r.issues) ? r.issues : [],
       serviceMode: r.service_mode || '', branchId: r.branch_id || '',
       accessoryId: r.accessory_id || null, accessoryName: r.accessory_name || '',
       targetNumber: r.target_number || '', instaDiscount: Boolean(r.insta_discount),
-      estimatedAmount: fmtMoney(r.estimated_amount), notes: r.notes || ''
+      estimatedAmount: fmtMoney(r.estimated_amount),
+      preferredSlot: r.preferred_slot || '', pickupAddress: r.pickup_address || '',
+      deviceCondition: r.device_condition || '', statusNote: r.status_note || '',
+      notes: r.notes || ''
     };
   }
 
@@ -283,19 +332,21 @@
   function saveAccessories(list) { return safeWrite(KEYS.accessories, list); }
   function getEnquiries() { const s = safeRead(KEYS.enquiries, []); return Array.isArray(s) ? s : []; }
   function getAdminLog() { const s = safeRead(KEYS.adminLog, []); return Array.isArray(s) ? s : []; }
+  function getRepairRates() { const s = safeRead(KEYS.repairRates, []); return Array.isArray(s) ? s : []; }
 
   // ---- Public sync & tracking ----
   async function syncPublicData() {
     const client = sb();
     if (!client) return null;
     try {
-      const [setRes, brRes, catRes, subRes, accRes, brandRes] = await Promise.all([
+      const [setRes, brRes, catRes, subRes, accRes, brandRes, rateRes] = await Promise.all([
         client.from('site_settings').select('*').eq('singleton_key', 'default').maybeSingle(),
         client.from('branches').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
         client.from('categories').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('id', { ascending: true }),
         client.from('subcategories').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('id', { ascending: true }),
         client.from('accessories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
-        client.from('brands').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('id', { ascending: true })
+        client.from('brands').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('id', { ascending: true }),
+        client.from('repair_rates').select('*').eq('is_active', true).order('brand', { ascending: true }).order('model', { ascending: true })
       ]);
 
       const settings = (!setRes.error || !brRes.error) ? mapSettingsFromDb(setRes.data, brRes.error ? null : brRes.data) : getSettings();
@@ -325,10 +376,52 @@
         safeWrite(KEYS.brands, brands);
       }
 
-      return { settings, categories, subcategories, accessories, brands };
+      let repairRates = getRepairRates();
+      if (!rateRes.error && Array.isArray(rateRes.data)) {
+        repairRates = rateRes.data.map(mapRepairRateFromDb);
+        safeWrite(KEYS.repairRates, repairRates);
+      }
+
+      return { settings, categories, subcategories, accessories, brands, repairRates };
     } catch (e) {
       return null;
     }
+  }
+
+  async function submitWebsiteBookingCloud(entry) {
+    const client = sb();
+    if (!client) throw new Error('Supabase client is not ready.');
+    const branchId = VALID_BRANCH_IDS.has(entry.branchId) ? entry.branchId : null;
+    const estNum = entry.estimatedAmount !== '' && entry.estimatedAmount !== null && entry.estimatedAmount !== undefined
+      ? Number(entry.estimatedAmount) : null;
+    const { data, error } = await client.rpc('submit_website_booking', {
+      p_lang: entry.lang === 'ml' ? 'ml' : 'en',
+      p_customer_name: entry.customerName || null,
+      p_customer_phone: entry.customerPhone || null,
+      p_place: entry.place || null,
+      p_brand: entry.brand || null,
+      p_model: entry.model || null,
+      p_issues: Array.isArray(entry.issues) ? entry.issues : [],
+      p_service_mode: entry.serviceMode || null,
+      p_branch_id: branchId,
+      p_insta_discount: Boolean(entry.instaDiscount),
+      p_estimated_amount: Number.isFinite(estNum) ? estNum : null,
+      p_preferred_slot: entry.preferredSlot || null,
+      p_pickup_address: entry.pickupAddress || null,
+      p_device_condition: entry.deviceCondition || null
+    });
+    if (error) throw new Error(error.message);
+    return data; // returns generated ref_code e.g. PL-2612-A7K9F
+  }
+
+  async function trackRepairByRefCloud(refCode) {
+    const client = sb();
+    if (!client) throw new Error('Supabase client is not ready.');
+    const clean = String(refCode || '').trim().toUpperCase();
+    if (!clean) throw new Error('Please enter your Reference Number.');
+    const { data, error } = await client.rpc('track_repair_by_ref', { p_ref: clean });
+    if (error) throw new Error(error.message);
+    return Array.isArray(data) && data.length ? data[0] : null;
   }
 
   function recordEnquiry(entry) {
@@ -367,13 +460,14 @@
   // ---- Admin Cloud Bundle & CRUD ----
   async function fetchAdminBundle() {
     const client = sb();
-    const [setRes, brRes, catRes, subRes, accRes, brandRes, enqRes, logRes] = await Promise.all([
+    const [setRes, brRes, catRes, subRes, accRes, brandRes, rateRes, enqRes, logRes] = await Promise.all([
       client.from('site_settings').select('*').eq('singleton_key', 'default').maybeSingle(),
       client.from('branches').select('*').order('sort_order', { ascending: true }),
       client.from('categories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       client.from('subcategories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       client.from('accessories').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
       client.from('brands').select('*').order('sort_order', { ascending: true }).order('id', { ascending: true }),
+      client.from('repair_rates').select('*').order('brand', { ascending: true }).order('model', { ascending: true }),
       client.from('enquiries').select('*').order('created_at', { ascending: false }).limit(500),
       client.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(300)
     ]);
@@ -385,11 +479,13 @@
     if (logRes.error) throw new Error('Audit log load failed: ' + logRes.error.message);
 
     const needsCatalogMigration = Boolean(catRes.error || subRes.error || brandRes.error);
+    const needsQuotesMigration = Boolean(rateRes.error);
     const settings = mapSettingsFromDb(setRes.data, brRes.data);
     const categories = (!catRes.error && Array.isArray(catRes.data)) ? catRes.data.map(mapCategoryFromDb) : [];
     const subcategories = (!subRes.error && Array.isArray(subRes.data)) ? subRes.data.map(mapSubcategoryFromDb) : [];
     const accessories = (accRes.data || []).map(mapAccessoryFromDb);
     const brands = (!brandRes.error && Array.isArray(brandRes.data)) ? brandRes.data.map(mapBrandFromDb) : [];
+    const repairRates = (!rateRes.error && Array.isArray(rateRes.data)) ? rateRes.data.map(mapRepairRateFromDb) : [];
     const enquiries = (enqRes.data || []).map(mapEnquiryFromDb);
     const logs = (logRes.data || []).map(mapLogFromDb);
 
@@ -398,10 +494,11 @@
     safeWrite(KEYS.subcategories, subcategories);
     safeWrite(KEYS.accessories, accessories);
     if (brands.length) safeWrite(KEYS.brands, brands);
+    safeWrite(KEYS.repairRates, repairRates);
     safeWrite(KEYS.enquiries, enquiries);
     safeWrite(KEYS.adminLog, logs);
 
-    return { settings, categories, subcategories, accessories, brands, enquiries, logs, needsCatalogMigration };
+    return { settings, categories, subcategories, accessories, brands, repairRates, enquiries, logs, needsCatalogMigration, needsQuotesMigration };
   }
 
   async function logAdminActionCloud(action, details, section, metadata) {
@@ -503,19 +600,61 @@
     await logAdminActionCloud('brand_delete', `Deleted brand "${name}"`, 'Brands');
   }
 
+  // Repair Rates (Spare Part Rate + Service Rate)
+  async function saveRepairRateCloud(editId, data) {
+    const client = sb();
+    const row = {
+      brand: data.brand,
+      model: data.model,
+      issue_id: data.issueId || 'display',
+      spare_quality: data.spareQuality || 'Standard / OEM',
+      spare_rate: Number(data.spareRate) || 0,
+      service_rate: Number(data.serviceRate) || 0,
+      warranty_text: data.warrantyText || '',
+      turnaround_text: data.turnaroundText || '',
+      is_active: data.isActive !== false
+    };
+    if (editId && /^\d+$/.test(String(editId))) {
+      const { error } = await client.from('repair_rates').update(row).eq('id', Number(editId));
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('rate_edit', `Updated repair rate: ${data.brand} ${data.model} (${data.issueId})`, 'Rates');
+    } else {
+      const { error } = await client.from('repair_rates').insert(row);
+      if (error) throw new Error(error.message);
+      await logAdminActionCloud('rate_add', `Added repair rate: ${data.brand} ${data.model} (${data.issueId})`, 'Rates');
+    }
+  }
+
+  async function deleteRepairRateCloud(id, label) {
+    const client = sb();
+    const { error } = await client.from('repair_rates').delete().eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('rate_delete', `Deleted repair rate: ${label}`, 'Rates');
+  }
+
   // Enquiries
   async function createEnquiryCloud(entry) {
     const client = sb();
+    const refCode = 'PL-' + new Date().toISOString().slice(2, 7).replace('-', '') + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
     const { data, error } = await client.from('enquiries').insert({
       source: 'manual', type: entry.type || 'walkin', status: entry.status || 'New', lang: entry.lang || 'en',
+      ref_code: refCode,
       customer_name: entry.customerName || null, customer_phone: entry.customerPhone || null, place: entry.place || null,
       brand: entry.brand || null, model: entry.model || null, issues: Array.isArray(entry.issues) ? entry.issues : [],
       estimated_amount: entry.estimatedAmount !== '' && entry.estimatedAmount !== null ? Number(entry.estimatedAmount) : null,
+      status_note: entry.statusNote || null,
       notes: entry.notes || null
     }).select().single();
     if (error) throw new Error(error.message);
-    await logAdminActionCloud('enquiry_add', `Logged enquiry for ${entry.customerPhone || entry.customerName || 'customer'}`, 'Enquiries');
+    await logAdminActionCloud('enquiry_add', `Logged enquiry ${refCode} for ${entry.customerPhone || entry.customerName || 'customer'}`, 'Enquiries');
     return mapEnquiryFromDb(data);
+  }
+
+  async function updateEnquiryNoteCloud(id, statusNote, label) {
+    const client = sb();
+    const { error } = await client.from('enquiries').update({ status_note: statusNote || null }).eq('id', Number(id));
+    if (error) throw new Error(error.message);
+    await logAdminActionCloud('enquiry_note', `Updated tracking note for ${label}`, 'Enquiries');
   }
 
   async function updateEnquiryStatusCloud(id, status, label) {
@@ -592,7 +731,11 @@
       discount_percent: Number(next.discountPercent) || 0,
       website_display: next.websiteDisplay,
       hero_badge_en: next.heroBadgeEn,
-      hero_badge_ml: next.heroBadgeMl
+      hero_badge_ml: next.heroBadgeMl,
+      active_theme: next.activeTheme || 'default',
+      animation_mode: next.animationMode || 'subtle',
+      event_banner_en: next.eventBannerEn || '',
+      event_banner_ml: next.eventBannerMl || ''
     }).eq('singleton_key', 'default');
     if (setErr) throw new Error(setErr.message);
 
@@ -649,6 +792,7 @@
       .on('postgres_changes', { event: '*', schema: 'public', table: 'subcategories' }, onChange)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'accessories' }, onChange)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'brands' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'repair_rates' }, onChange)
       .subscribe();
     return publicChannel;
   }
@@ -664,6 +808,7 @@
       .on('postgres_changes', { event: '*', schema: 'public', table: 'subcategories' }, p => onChange('subcategories', p))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'accessories' }, p => onChange('accessories', p))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'brands' }, p => onChange('brands', p))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'repair_rates' }, p => onChange('repair_rates', p))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, p => onChange('site_settings', p))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'branches' }, p => onChange('branches', p))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_audit_logs' }, p => onChange('admin_audit_logs', p))
@@ -677,14 +822,15 @@
   }
 
   global.PhoneLabStore = {
-    KEYS, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, ACC_CATEGORIES, DEFAULT_ACCESSORIES, DEFAULT_BRANDS, BRAND_COLORS,
+    KEYS, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, ACC_CATEGORIES, DEFAULT_ACCESSORIES, DEFAULT_BRANDS, BRAND_COLORS, EVENT_THEMES, REPAIR_ISSUE_OPTIONS,
     sanitizeDigits, slugify, makeId, escapeHtml, safeImgUrl, fmtMoney,
-    getSettings, saveSettings, getCategories, getSubcategories, getBrands, getAccessories, saveAccessories, getEnquiries, getAdminLog,
-    syncPublicData, recordEnquiry, fetchAdminBundle, logAdminActionCloud,
+    getSettings, saveSettings, getCategories, getSubcategories, getBrands, getAccessories, saveAccessories, getEnquiries, getAdminLog, getRepairRates,
+    syncPublicData, recordEnquiry, submitWebsiteBookingCloud, trackRepairByRefCloud, fetchAdminBundle, logAdminActionCloud,
     saveCategoryCloud, deleteCategoryCloud,
     saveSubcategoryCloud, deleteSubcategoryCloud,
     saveBrandCloud, deleteBrandCloud,
-    createEnquiryCloud, updateEnquiryStatusCloud, deleteEnquiryCloud,
+    saveRepairRateCloud, deleteRepairRateCloud,
+    createEnquiryCloud, updateEnquiryStatusCloud, updateEnquiryNoteCloud, deleteEnquiryCloud,
     saveAccessoryCloud, toggleAccessoryStockCloud, deleteAccessoryCloud,
     saveSettingsCloud, exportAllData, buildEnquiriesCsv,
     subscribePublicRealtime, subscribeAdminRealtime, unsubscribeAdminRealtime
