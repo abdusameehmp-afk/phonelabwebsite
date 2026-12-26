@@ -31,43 +31,50 @@
       topBarBg: '#1e3a8a', accent: '#1d4ed8', heroA: '#eff6ff', heroB: '#f0f9ff',
       ctaBg: '#1d4ed8', bannerBg: '#1d4ed8', bannerText: '#ffffff',
       sectionAltBg: '#f8fafc', cardTint: '#ffffff',
-      animationMode: 'subtle', particleGlyphs: ['✨'], particleCount: 8, particleSpeed: 7
+      fontScale: 'large', cardStyle: 'elevated', radiusMode: 'rounded', spacingMode: 'spacious',
+      animationMode: 'subtle', particleGlyphs: ['✨'], particleCount: 10, particleSpeed: 7, particleSize: 22
     },
     onam: {
       topBarBg: '#78350f', accent: '#b45309', heroA: '#fffbeb', heroB: '#fef3c7',
       ctaBg: '#b45309', bannerBg: '#d97706', bannerText: '#ffffff',
       sectionAltBg: '#fffbeb', cardTint: '#fffdf5',
-      animationMode: 'festive', particleGlyphs: ['🌼', '🌺', '✨'], particleCount: 12, particleSpeed: 7
+      fontScale: 'large', cardStyle: 'elevated', radiusMode: 'rounded', spacingMode: 'grand',
+      animationMode: 'festive', particleGlyphs: ['🌼', '🌺', '✨', '🎊'], particleCount: 16, particleSpeed: 7, particleSize: 26
     },
     christmas: {
       topBarBg: '#14532d', accent: '#b91c1c', heroA: '#f0fdf4', heroB: '#fef2f2',
       ctaBg: '#15803d', bannerBg: '#b91c1c', bannerText: '#ffffff',
       sectionAltBg: '#f8fafc', cardTint: '#ffffff',
-      animationMode: 'festive', particleGlyphs: ['❄️', '✨', '🎄'], particleCount: 14, particleSpeed: 8
+      fontScale: 'large', cardStyle: 'elevated', radiusMode: 'rounded', spacingMode: 'grand',
+      animationMode: 'festive', particleGlyphs: ['❄️', '✨', '🎄', '⭐'], particleCount: 18, particleSpeed: 8, particleSize: 24
     },
     diwali: {
       topBarBg: '#4c1d95', accent: '#d97706', heroA: '#fff7ed', heroB: '#f5f3ff',
       ctaBg: '#6d28d9', bannerBg: '#d97706', bannerText: '#ffffff',
       sectionAltBg: '#fdf4ff', cardTint: '#ffffff',
-      animationMode: 'sparkles', particleGlyphs: ['🪔', '✨', '⭐'], particleCount: 12, particleSpeed: 6
+      fontScale: 'large', cardStyle: 'glass', radiusMode: 'rounded', spacingMode: 'grand',
+      animationMode: 'sparkles', particleGlyphs: ['🪔', '✨', '⭐', '💫'], particleCount: 16, particleSpeed: 5, particleSize: 26
     },
     eid: {
       topBarBg: '#064e3b', accent: '#047857', heroA: '#ecfdf5', heroB: '#f0fdfa',
       ctaBg: '#047857', bannerBg: '#065f46', bannerText: '#ffffff',
       sectionAltBg: '#f0fdf4', cardTint: '#ffffff',
-      animationMode: 'sparkles', particleGlyphs: ['🌙', '✨', '⭐'], particleCount: 10, particleSpeed: 7
+      fontScale: 'large', cardStyle: 'elevated', radiusMode: 'pill', spacingMode: 'grand',
+      animationMode: 'sparkles', particleGlyphs: ['🌙', '✨', '⭐'], particleCount: 14, particleSpeed: 6, particleSize: 26
     },
     newyear: {
       topBarBg: '#0f172a', accent: '#4338ca', heroA: '#eef2ff', heroB: '#fefce8',
       ctaBg: '#3730a3', bannerBg: '#4338ca', bannerText: '#ffffff',
       sectionAltBg: '#f8fafc', cardTint: '#ffffff',
-      animationMode: 'confetti', particleGlyphs: ['🎉', '✨', '🎊', '⭐'], particleCount: 16, particleSpeed: 5
+      fontScale: 'xl', cardStyle: 'bold-border', radiusMode: 'rounded', spacingMode: 'grand',
+      animationMode: 'confetti', particleGlyphs: ['🎉', '✨', '🎊', '⭐', '🥂'], particleCount: 22, particleSpeed: 5, particleSize: 26
     },
     summer: {
       topBarBg: '#0c4a6e', accent: '#0284c7', heroA: '#ecfeff', heroB: '#fff7ed',
       ctaBg: '#0369a1', bannerBg: '#0284c7', bannerText: '#ffffff',
       sectionAltBg: '#f0f9ff', cardTint: '#ffffff',
-      animationMode: 'glow', particleGlyphs: ['☀️', '✨'], particleCount: 8, particleSpeed: 8
+      fontScale: 'large', cardStyle: 'glass', radiusMode: 'pill', spacingMode: 'spacious',
+      animationMode: 'glow', particleGlyphs: ['☀️', '✨'], particleCount: 10, particleSpeed: 8, particleSize: 26
     }
   };
 

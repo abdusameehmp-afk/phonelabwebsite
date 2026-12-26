@@ -16,9 +16,9 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=6"></script>
-  <script src="assets/store.js?v=6"></script>
-  <script src="assets/auth.js?v=6"></script>
+  <script src="assets/supabase-config.js?v=7"></script>
+  <script src="assets/store.js?v=7"></script>
+  <script src="assets/auth.js?v=7"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -549,6 +549,45 @@
               <div>
                 <label for="setEventBannerMl" class="block font-bold text-slate-700 mb-1">Event Banner (Malayalam)</label>
                 <input id="setEventBannerMl" type="text" placeholder="e.g. ഓണം സ്പെഷ്യൽ ഓഫർ!" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs pt-2 border-t border-slate-100">
+              <div>
+                <label for="advFontScale" class="block font-bold text-slate-700 mb-1">Text &amp; UI Size</label>
+                <select id="advFontScale" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                  <option value="normal">Standard (100%)</option>
+                  <option value="large">Large / Bold (108%)</option>
+                  <option value="xl">Extra Large (115%)</option>
+                </select>
+              </div>
+              <div>
+                <label for="advCardStyle" class="block font-bold text-slate-700 mb-1">Card Feel</label>
+                <select id="advCardStyle" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                  <option value="elevated">Elevated Shadow</option>
+                  <option value="glass">Glassmorphic</option>
+                  <option value="bold-border">Bold Theme Border</option>
+                  <option value="clean">Clean Flat</option>
+                </select>
+              </div>
+              <div>
+                <label for="advRadiusMode" class="block font-bold text-slate-700 mb-1">Corner Style</label>
+                <select id="advRadiusMode" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                  <option value="rounded">Modern Rounded</option>
+                  <option value="pill">Soft Pill Buttons</option>
+                  <option value="sharp">Crisp Minimal</option>
+                </select>
+              </div>
+              <div>
+                <label for="advSpacingMode" class="block font-bold text-slate-700 mb-1">Section Spacing</label>
+                <select id="advSpacingMode" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                  <option value="compact">Compact</option>
+                  <option value="spacious">Spacious</option>
+                  <option value="grand">Grand / Cinema</option>
+                </select>
+              </div>
+              <div>
+                <label for="advParticleSize" class="block font-bold text-slate-700 mb-1">Particle Size (px)</label>
+                <input id="advParticleSize" type="number" min="14" max="44" step="2" value="24" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               </div>
             </div>
             <div class="text-xs">
@@ -1544,9 +1583,16 @@
         document.getElementById('setAnimMode').value = st.animationMode || 'subtle';
         document.getElementById('setEventBannerEn').value = st.eventBannerEn || '';
         document.getElementById('setEventBannerMl').value = st.eventBannerMl || '';
-        document.getElementById('setCustomThemeJson').value = (st.customThemeJson && Object.keys(st.customThemeJson).length)
-          ? JSON.stringify(st.customThemeJson, null, 2)
+        const savedJson = (st.customThemeJson && typeof st.customThemeJson === 'object') ? st.customThemeJson : {};
+        document.getElementById('setCustomThemeJson').value = Object.keys(savedJson).length
+          ? JSON.stringify(savedJson, null, 2)
           : '';
+        const presetFallback = S.THEME_PRESETS[st.activeTheme || 'default'] || S.THEME_PRESETS.default;
+        document.getElementById('advFontScale').value = savedJson.fontScale || presetFallback.fontScale || 'large';
+        document.getElementById('advCardStyle').value = savedJson.cardStyle || presetFallback.cardStyle || 'elevated';
+        document.getElementById('advRadiusMode').value = savedJson.radiusMode || presetFallback.radiusMode || 'rounded';
+        document.getElementById('advSpacingMode').value = savedJson.spacingMode || presetFallback.spacingMode || 'spacious';
+        document.getElementById('advParticleSize').value = savedJson.particleSize || presetFallback.particleSize || 24;
         const tpls = st.waTemplates || S.DEFAULT_WA_TEMPLATES;
         document.getElementById('tplReplyEn').value = tpls.replyEn || S.DEFAULT_WA_TEMPLATES.replyEn;
         document.getElementById('tplReplyMl').value = tpls.replyMl || S.DEFAULT_WA_TEMPLATES.replyMl;
@@ -1835,7 +1881,13 @@
         const th = document.getElementById('setTheme').value;
         const preset = S.THEME_PRESETS[th] || S.THEME_PRESETS.default;
         document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
-        showToast('Preset JSON loaded — click Save to apply live');
+        document.getElementById('setAnimMode').value = preset.animationMode || 'subtle';
+        document.getElementById('advFontScale').value = preset.fontScale || 'large';
+        document.getElementById('advCardStyle').value = preset.cardStyle || 'elevated';
+        document.getElementById('advRadiusMode').value = preset.radiusMode || 'rounded';
+        document.getElementById('advSpacingMode').value = preset.spacingMode || 'spacious';
+        document.getElementById('advParticleSize').value = preset.particleSize || 24;
+        showToast('Preset loaded — click Save to apply live');
       });
       document.getElementById('copyThemeJsonBtn').addEventListener('click', () => {
         const txt = document.getElementById('setCustomThemeJson').value;
@@ -2021,6 +2073,11 @@
         if (rawTheme) {
           try { parsedThemeJson = JSON.parse(rawTheme); } catch (jsonErr) { return showToast('Invalid Theme JSON: ' + jsonErr.message, true); }
         }
+        parsedThemeJson.fontScale = document.getElementById('advFontScale').value || 'large';
+        parsedThemeJson.cardStyle = document.getElementById('advCardStyle').value || 'elevated';
+        parsedThemeJson.radiusMode = document.getElementById('advRadiusMode').value || 'rounded';
+        parsedThemeJson.spacingMode = document.getElementById('advSpacingMode').value || 'spacious';
+        parsedThemeJson.particleSize = Number(document.getElementById('advParticleSize').value) || 24;
         const cur = cache.settings;
         const next = Object.assign({}, cur, {
           callNumber: S.sanitizeDigits(document.getElementById('setCallNumber').value) || cur.callNumber,
