@@ -63,13 +63,57 @@
     .faq-item.open .faq-chevron { transform: rotate(180deg); }
     .faq-chevron { transition: transform 0.2s ease; }
 
-    /* Event / Festival Themes (live-controlled from Admin -> Event Theme & Animation Studio) */
+    /* Event / Festival Themes — Applied across EVERY section on the entire website */
     :root { --theme-bar: #1e3a8a; --theme-accent: #1d4ed8; --theme-hero-a: #eff6ff; --theme-hero-b: #f0f9ff; --theme-cta: #1d4ed8; --theme-banner-bg: #1d4ed8; --theme-banner-text: #ffffff; --theme-section-alt: #f8fafc; --theme-card: #ffffff; --particle-size: 24px; }
-    .theme-topbar { background-color: var(--theme-bar); transition: background-color 0.35s ease; }
-    .theme-hero-bg { background: linear-gradient(135deg, var(--theme-hero-a), #ffffff, var(--theme-hero-b)); transition: background 0.35s ease; }
-    .theme-banner { background-color: var(--theme-banner-bg); color: var(--theme-banner-text); }
-    .theme-cta-bg { background-color: var(--theme-cta) !important; transition: background-color 0.35s ease; }
-    .theme-alt-bg { background-color: var(--theme-section-alt); }
+    body[data-theme] { background-color: var(--theme-card); transition: background-color 0.35s ease; }
+    body[data-theme] .theme-topbar { background-color: var(--theme-bar); transition: background-color 0.35s ease; }
+    body[data-theme] .theme-hero-bg { background: linear-gradient(135deg, var(--theme-hero-a), var(--theme-card), var(--theme-hero-b)); transition: background 0.35s ease; }
+    body[data-theme] .theme-banner { background-color: var(--theme-banner-bg); color: var(--theme-banner-text); }
+    body[data-theme] .theme-cta-bg { background-color: var(--theme-cta) !important; transition: background-color 0.35s ease; }
+    body[data-theme] .theme-alt-bg { background-color: var(--theme-section-alt); }
+
+    /* Full-page section backgrounds */
+    body[data-theme] #brands,
+    body[data-theme] #track,
+    body[data-theme] #services,
+    body[data-theme] #branches { background-color: var(--theme-card); transition: background-color 0.35s ease; }
+    body[data-theme] #book,
+    body[data-theme] #accessories,
+    body[data-theme] #how-it-works,
+    body[data-theme] #faq { background-color: var(--theme-section-alt); transition: background-color 0.35s ease; }
+    body[data-theme] header { background-color: color-mix(in srgb, var(--theme-card) 93%, transparent); }
+    body[data-theme] #why-phone-lab { background: linear-gradient(135deg, var(--theme-bar), #0f172a 78%); transition: background 0.35s ease; }
+    body[data-theme] footer { background-color: #0f172a; background-image: linear-gradient(180deg, color-mix(in srgb, var(--theme-bar) 32%, #0f172a), #0f172a); transition: background 0.35s ease; }
+
+    /* Full-page brand accents (navbar, headings, buttons, pills, icon boxes, cards, FAB) */
+    body[data-theme] header .bg-gradient-to-br.from-brand-600.to-brand-800 { background-image: linear-gradient(135deg, var(--theme-accent), var(--theme-bar)); }
+    body[data-theme] .text-brand-700,
+    body[data-theme] .text-brand-800 { color: var(--theme-accent); }
+    body[data-theme] a:hover.hover\:text-brand-700,
+    body[data-theme] button:hover.hover\:text-brand-700 { color: var(--theme-accent); }
+    body[data-theme] .bg-brand-700,
+    body[data-theme] .bg-brand-600 { background-color: var(--theme-cta); transition: background-color 0.25s ease, filter 0.2s ease; }
+    body[data-theme] .bg-brand-700:hover,
+    body[data-theme] .bg-brand-600:hover { background-color: var(--theme-cta); filter: brightness(0.92); }
+    body[data-theme] .bg-brand-50 { background-color: var(--theme-hero-a); }
+    body[data-theme] .bg-brand-100 { background-color: var(--theme-hero-b); }
+    body[data-theme] .border-brand-200,
+    body[data-theme] .border-brand-600 { border-color: color-mix(in srgb, var(--theme-accent) 45%, white); }
+    body[data-theme] #branchesGrid > div:first-child { border-color: var(--theme-accent); background-image: linear-gradient(135deg, var(--theme-hero-a), var(--theme-card)); }
+    body[data-theme] #branchesGrid > div:not(:first-child) { background-image: linear-gradient(135deg, var(--theme-card), var(--theme-hero-a)); }
+    body[data-theme] #servicesGrid > div,
+    body[data-theme] #stepsGrid > div,
+    body[data-theme] #faqList > div,
+    body[data-theme] .brand-card,
+    body[data-theme] .acc-card { background-color: var(--theme-card); transition: all 0.2s ease; }
+    body[data-theme] #servicesGrid > div:hover { border-color: color-mix(in srgb, var(--theme-accent) 45%, white); background-color: var(--theme-hero-a); }
+    body[data-theme] .issue-pill.active,
+    body[data-theme] .lang-btn.active,
+    body[data-theme] .acc-filter.active { background-color: var(--theme-accent); border-color: var(--theme-accent); color: #ffffff; }
+    body[data-theme] .mode-card.active { border-color: var(--theme-accent); background-color: var(--theme-hero-a); box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent) 22%, transparent); }
+    body[data-theme] #quoteEstimateBox { background-color: color-mix(in srgb, var(--theme-bar) 78%, transparent); }
+    body[data-theme] .theme-summary-card { background: linear-gradient(155deg, color-mix(in srgb, var(--theme-bar) 68%, #0f172a), #0f172a); transition: background 0.35s ease; }
+    body[data-theme] #book .bg-gradient-to-r.from-brand-50.to-sky-50 { background-image: linear-gradient(90deg, var(--theme-hero-a), var(--theme-hero-b)); }
 
     /* Advanced Design Feel Controls (controlled live from Admin) */
     html[data-font-scale="large"] { font-size: 106%; }
@@ -77,35 +121,60 @@
     body[data-spacing="compact"] main > section { padding-top: 2.75rem !important; padding-bottom: 2.75rem !important; }
     body[data-spacing="grand"] main > section { padding-top: 5.25rem !important; padding-bottom: 5.25rem !important; }
     body[data-card-style="elevated"] .brand-card,
-    body[data-card-style="elevated"] .acc-card { box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22); }
+    body[data-card-style="elevated"] .acc-card,
+    body[data-card-style="elevated"] #servicesGrid > div,
+    body[data-card-style="elevated"] #stepsGrid > div,
+    body[data-card-style="elevated"] #branchesGrid > div,
+    body[data-card-style="elevated"] #faqList > div { box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22); }
     body[data-card-style="glass"] .brand-card,
-    body[data-card-style="glass"] .acc-card { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.7); box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.2); }
+    body[data-card-style="glass"] .acc-card,
+    body[data-card-style="glass"] #servicesGrid > div,
+    body[data-card-style="glass"] #stepsGrid > div,
+    body[data-card-style="glass"] #branchesGrid > div,
+    body[data-card-style="glass"] #faqList > div { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.72); box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.2); }
     body[data-card-style="bold-border"] .brand-card,
-    body[data-card-style="bold-border"] .acc-card { border-width: 2px; border-color: var(--theme-accent); }
+    body[data-card-style="bold-border"] .acc-card,
+    body[data-card-style="bold-border"] #servicesGrid > div,
+    body[data-card-style="bold-border"] #stepsGrid > div,
+    body[data-card-style="bold-border"] #branchesGrid > div,
+    body[data-card-style="bold-border"] #faqList > div { border-width: 2px; border-color: var(--theme-accent); }
+    body[data-card-style="clean"] .brand-card,
+    body[data-card-style="clean"] .acc-card,
+    body[data-card-style="clean"] #servicesGrid > div,
+    body[data-card-style="clean"] #stepsGrid > div,
+    body[data-card-style="clean"] #branchesGrid > div,
+    body[data-card-style="clean"] #faqList > div { box-shadow: none; }
     body[data-radius="pill"] a.rounded-xl,
     body[data-radius="pill"] button.rounded-xl { border-radius: 9999px !important; }
     body[data-radius="sharp"] .rounded-2xl,
     body[data-radius="sharp"] .rounded-xl { border-radius: 0.375rem !important; }
 
-    /* Lightweight pure-CSS event animations & scroll reveal */
+    /* Site-wide event animations & scroll reveal */
     @keyframes plFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes plFall { 0% { transform: translateY(-16px) rotate(0deg); opacity: 0; } 12% { opacity: 0.92; } 100% { transform: translateY(200px) rotate(240deg); opacity: 0; } }
-    @keyframes plTwinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.3); } }
-    @keyframes plGlowPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.2); } 50% { box-shadow: 0 0 28px 3px var(--theme-accent); } }
+    @keyframes plFallPage { 0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; } 10% { opacity: 0.8; } 85% { opacity: 0.7; } 100% { transform: translate3d(28px, 108vh, 0) rotate(320deg); opacity: 0; } }
+    @keyframes plTwinkle { 0%, 100% { opacity: 0.16; transform: scale(0.75); } 50% { opacity: 0.88; transform: scale(1.25); } }
+    @keyframes plGlowPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.18); } 50% { box-shadow: 0 0 26px 3px var(--theme-accent); } }
     @keyframes plReveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     body[data-anim="subtle"] .hero-float-accent { animation: plFloat 4s ease-in-out infinite; }
-    body[data-anim="glow"] .theme-topbar, body[data-anim="glow"] .theme-banner { animation: plGlowPulse 2.8s ease-in-out infinite; }
-    .event-particle { position: absolute; top: 0; font-size: var(--particle-size); pointer-events: none; animation: plFall linear infinite; }
+    body[data-anim="glow"] .theme-topbar,
+    body[data-anim="glow"] .theme-banner,
+    body[data-anim="glow"] .theme-cta-bg,
+    body[data-anim="glow"] #fabCallBtn { animation: plGlowPulse 2.8s ease-in-out infinite; }
+    #eventParticles { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+    .event-particle { position: absolute; top: 0; font-size: var(--particle-size); pointer-events: none; will-change: transform, opacity; animation: plFallPage linear infinite; user-select: none; }
     .event-particle.sparkle { animation-name: plTwinkle; animation-timing-function: ease-in-out; }
     .pl-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .pl-reveal.in { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
-      body[data-anim] .hero-float-accent, body[data-anim] .theme-topbar, body[data-anim] .theme-banner, .event-particle { animation: none !important; display: none; }
+      body[data-anim] .hero-float-accent, body[data-anim] .theme-topbar, body[data-anim] .theme-banner, body[data-anim] .theme-cta-bg, body[data-anim] #fabCallBtn, .event-particle { animation: none !important; display: none; }
       .pl-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body class="bg-white text-slate-900 antialiased overflow-x-hidden selection:bg-brand-100 selection:text-brand-900" data-theme="default" data-anim="subtle">
+
+  <!-- Full-Website Event / Festival Particle Overlay -->
+  <div id="eventParticles" class="hidden" aria-hidden="true"></div>
 
   <!-- Top Announcement Bar -->
   <div class="theme-topbar text-white text-xs sm:text-sm py-2 px-4">
@@ -199,7 +268,6 @@
 
     <!-- Hero Section -->
     <section class="relative theme-hero-bg border-b border-slate-200 overflow-hidden">
-      <div id="eventParticles" class="pointer-events-none absolute inset-x-0 top-0 h-32 overflow-hidden hidden" aria-hidden="true"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 bg-white border border-brand-200 text-brand-800 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm">
@@ -407,7 +475,7 @@
             </div>
 
             <!-- Live Summary Panel -->
-            <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div class="lg:col-span-5 theme-summary-card bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
               <div class="space-y-4">
                 <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-3">
                   <div class="font-bold text-base leading-tight" data-i18n="sumTitle">Repair Request Summary</div>
@@ -579,7 +647,7 @@
     </section>
 
     <!-- Why Choose Phone Lab -->
-    <section class="py-14 sm:py-16 bg-gradient-to-br from-brand-900 to-slate-900 text-white">
+    <section id="why-phone-lab" class="py-14 sm:py-16 bg-gradient-to-br from-brand-900 to-slate-900 text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-5">
           <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/15">
@@ -1414,18 +1482,18 @@
       const pWrap = document.getElementById('eventParticles');
       if (pWrap) {
         const glyphs = Array.isArray(activeTokens.particleGlyphs) && activeTokens.particleGlyphs.length ? activeTokens.particleGlyphs : ['✨'];
-        const count = Math.min(24, Math.max(4, Number(activeTokens.particleCount) || 10));
+        const count = Math.min(28, Math.max(4, Number(activeTokens.particleCount) || 10));
         const baseDur = Math.max(3, Number(activeTokens.particleSpeed) || 7);
         if (animMode === 'festive' || animMode === 'confetti' || animMode === 'sparkles') {
           pWrap.classList.remove('hidden');
           const cls = animMode === 'sparkles' ? 'event-particle sparkle' : 'event-particle';
           pWrap.innerHTML = Array.from({ length: count }, (_, idx) => {
             const g = glyphs[idx % glyphs.length];
-            const left = Math.round(((idx + 0.5) / count) * 96);
-            const top = animMode === 'sparkles' ? (idx * 17) % 85 : 0;
-            const dur = (baseDur + (idx % 4) * 1.1).toFixed(1);
-            const delay = ((idx % 5) * 0.7).toFixed(1);
-            return `<span class="${cls}" style="left:${left}%;top:${top}px;animation-duration:${dur}s;animation-delay:${delay}s">${escapeHtml(g)}</span>`;
+            const left = Math.round(((idx + 0.4) / count) * 96);
+            const top = animMode === 'sparkles' ? `${(idx * 23 + 7) % 92}vh` : '0';
+            const dur = (baseDur + (idx % 5) * 1.15).toFixed(1);
+            const delay = animMode === 'sparkles' ? `${((idx % 6) * 0.5).toFixed(1)}s` : `-${((idx % 7) * 1.2).toFixed(1)}s`;
+            return `<span class="${cls}" style="left:${left}%;top:${top};animation-duration:${dur}s;animation-delay:${delay}">${escapeHtml(g)}</span>`;
           }).join('');
         } else {
           pWrap.classList.add('hidden');
