@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Lab — Your Perfect Mobile Care Partner | Doorstep &amp; Live Mobile Repair</title>
+  <meta name="description" content="Trusted mobile and laptop repair in Alappuzha, Kerala. Live display and battery replacement, free doorstep pickup &amp; delivery, accessories, and SIM services at Kumarakodi (Pallana), Panoor Pallimukku, and KV Jetty." />
+  <meta name="keywords" content="Phone Lab, mobile repair Alappuzha, phone repair Pallana, doorstep mobile repair, live screen replacement, battery replacement, laptop repair Alappuzha, mobile accessories, Panoor Pallimukku, KV Jetty" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Phone Lab — Live Mobile &amp; Laptop Repair in Alappuzha" />
+  <meta property="og:description" content="Live display &amp; battery replacement, free doorstep pickup &amp; delivery, mobile accessories &amp; SIM services across 3 branches in Alappuzha." />
+  <meta property="og:image" content="assets/hero-workbench.jpg" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Phone Lab — Live Mobile &amp; Laptop Repair in Alappuzha" />
+  <meta name="twitter:description" content="Live display &amp; battery replacement, free doorstep pickup &amp; delivery, accessories &amp; SIM services across 3 branches in Alappuzha." />
+  <meta name="twitter:image" content="assets/hero-workbench.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/store.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Noto Sans Malayalam', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif; }
+    .brand-card { transition: all 0.18s ease; }
+    .brand-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(29, 78, 216, 0.28); }
+    .issue-pill.active { background-color: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .mode-card.active { border-color: #1d4ed8; background-color: #eff6ff; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18); }
+    .lang-btn.active { background-color: #1d4ed8; color: #ffffff; }
+    .acc-filter.active { background-color: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .acc-card { transition: all 0.18s ease; }
+    .acc-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -12px rgba(29, 78, 216, 0.25); }
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-900 text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-sky-300 shrink-0"></i>
+        <a href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-200 transition" data-i18n-html="announceOffer">Follow <strong>@phone_lab_00</strong> on Instagram &amp; get <strong>5% OFF</strong> on repairs!</a>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-4 text-sky-100">
+        <span class="hidden md:inline-flex items-center gap-1"><i data-lucide="truck" class="w-3.5 h-3.5"></i> <span data-i18n="announcePickup">Free Doorstep Pickup &amp; Delivery</span></span>
+        <a href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="inline-flex items-center gap-1 text-pink-200 hover:text-white transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span class="hidden sm:inline font-medium">Instagram</span>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61581004570133" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="inline-flex items-center gap-1 text-sky-200 hover:text-white transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <span class="hidden sm:inline font-medium">Facebook</span>
+        </a>
+        <a href="tel:+919744110848" class="inline-flex items-center gap-1 font-semibold text-white hover:text-sky-200 transition">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i> 9744110848
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="smartphone" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-lg tracking-tight text-slate-900">Phone <span class="text-brand-700">Lab</span></div>
+          <div class="text-[10px] font-medium text-slate-500 hidden 2xl:block" data-i18n="tagline">Your Perfect Mobile Care Partner</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-3.5 2xl:gap-5 text-[13px] 2xl:text-sm font-medium text-slate-600">
+        <a href="#brands" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navBrands">Brands</a>
+        <a href="#book" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navBook">Book Repair</a>
+        <a href="#services" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navServices">Services</a>
+        <a href="#accessories" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navAccessories">Accessories</a>
+        <a href="#how-it-works" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navHow">How It Works</a>
+        <a href="#branches" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navBranches">Branches</a>
+        <a href="#faq" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Switcher -->
+        <div class="inline-flex items-center bg-slate-100 border border-slate-200 rounded-xl p-0.5 text-xs font-bold" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="en" class="lang-btn active px-2.5 py-1 rounded-lg transition">EN</button>
+          <button type="button" data-lang="ml" class="lang-btn px-2.5 py-1 rounded-lg transition text-slate-700">മല</button>
+        </div>
+
+        <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%2C%20I%20would%20like%20to%20enquire%20about%20a%20repair." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-track-type="nav_whatsapp"
+           class="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#brands" class="block py-1.5 hover:text-brand-700" data-i18n="navBrands">Brands</a>
+      <a href="#book" class="block py-1.5 hover:text-brand-700" data-i18n="navBook">Book Repair</a>
+      <a href="#services" class="block py-1.5 hover:text-brand-700" data-i18n="navServices">Services</a>
+      <a href="#accessories" class="block py-1.5 hover:text-brand-700" data-i18n="navAccessories">Accessories</a>
+      <a href="#how-it-works" class="block py-1.5 hover:text-brand-700" data-i18n="navHow">How It Works</a>
+      <a href="#branches" class="block py-1.5 hover:text-brand-700" data-i18n="navBranches">Branches</a>
+      <a href="#faq" class="block py-1.5 hover:text-brand-700" data-i18n="navFaq">FAQ</a>
+      <div class="pt-2 border-t border-slate-100 flex items-center gap-3">
+        <a href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-600 hover:text-pink-700">
+          <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61581004570133" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700">
+          <i data-lucide="facebook" class="w-4 h-4"></i> Facebook
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-brand-50 via-white to-sky-50 border-b border-slate-200 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white border border-brand-200 text-brand-800 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span data-i18n="heroBadge">Live Repair &amp; Free Doorstep Pickup in Alappuzha</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.16]" data-i18n-html="heroTitle">
+            Trusted Mobile &amp; Laptop Repair <span class="text-brand-700">Right at Your Doorstep</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl" data-i18n-html="heroSubtitle">
+            From cracked displays and battery drains to charging ports, software fixes, and laptops — get <strong>live spare replacements</strong> right in front of you or book <strong>free doorstep pickup &amp; delivery</strong> across Kumarakodi (Pallana - Main Branch), Panoor Pallimukku, and KV Jetty, Pallana.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#book" class="inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-brand-700/20 transition">
+              <i data-lucide="wrench" class="w-4 h-4"></i>
+              <span data-i18n="heroCtaBook">Book Your Repair</span>
+            </a>
+            <a href="tel:+919744110848" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold px-6 py-3 rounded-xl transition">
+              <i data-lucide="phone-call" class="w-4 h-4 text-brand-700"></i>
+              <span data-i18n="heroCtaCall">Call 9744110848</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-2 max-w-lg">
+            <div class="bg-white/90 border border-slate-200 rounded-xl p-2.5 sm:p-3 min-w-0">
+              <i data-lucide="eye" class="w-5 h-5 text-brand-700 mb-1"></i>
+              <div class="text-xs font-bold text-slate-900 leading-tight" data-i18n="trust1Title">Live Repair</div>
+              <div class="text-[11px] text-slate-500 leading-snug break-words" data-i18n="trust1Sub">Fixed in front of you</div>
+            </div>
+            <div class="bg-white/90 border border-slate-200 rounded-xl p-2.5 sm:p-3 min-w-0">
+              <i data-lucide="truck" class="w-5 h-5 text-brand-700 mb-1"></i>
+              <div class="text-xs font-bold text-slate-900 leading-tight" data-i18n="trust2Title">Free Pickup</div>
+              <div class="text-[11px] text-slate-500 leading-snug break-words" data-i18n="trust2Sub">&amp; Doorstep Delivery</div>
+            </div>
+            <div class="bg-white/90 border border-slate-200 rounded-xl p-2.5 sm:p-3 min-w-0">
+              <i data-lucide="badge-percent" class="w-5 h-5 text-green-600 mb-1"></i>
+              <div class="text-xs font-bold text-slate-900 leading-tight" data-i18n="trust3Title">5% Off</div>
+              <div class="text-[11px] text-slate-500 leading-snug break-words" data-i18n="trust3Sub">Instagram followers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
+            <img src="assets/hero-workbench.jpg" width="1280" height="720" fetchpriority="high"
+                 alt="Phone Lab clean smartphone and laptop repair studio workbench"
+                 class="w-full h-auto max-w-full object-cover aspect-video" />
+            <div class="sm:absolute sm:bottom-4 sm:left-4 sm:right-auto bg-white sm:bg-white/95 sm:backdrop-blur border-t sm:border border-slate-200 sm:rounded-xl px-4 py-3 sm:py-2.5 sm:shadow-lg flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900" data-i18n="heroCardTitle">Quality Display &amp; Battery Spares</div>
+                <div class="text-[11px] text-slate-600" data-i18n="heroCardSub">Mobile &amp; Laptop Care Since 2018</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Select Brand Section -->
+    <section id="brands" class="py-14 sm:py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="brandsEyebrow">Step 1 · Choose Device</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="brandsTitle">Select Your Brand</h2>
+            <p class="text-sm text-slate-600 mt-1" data-i18n="brandsSub">Tap your smartphone or laptop brand below to jump straight to booking.</p>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="brandSearch" type="text" placeholder="Search brand (e.g. Samsung)..."
+                   class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          </div>
+        </div>
+
+        <div id="brandGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5"></div>
+        <p id="noBrandMsg" class="hidden text-center text-sm text-slate-500 py-8" data-i18n="noBrandMsg">No matching brand found. You can still type any model in the booking form below!</p>
+      </div>
+    </section>
+
+    <!-- Interactive Booking Section -->
+    <section id="book" class="py-14 sm:py-16 bg-slate-50 border-y border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="bookEyebrow">Instant WhatsApp Estimate</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="bookTitle">Book Your Repair Online</h2>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="bookSub">Select your device details and issue. We’ll prepare your booking message so you can confirm the exact quote directly on WhatsApp.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+          <div class="p-5 sm:p-8 grid lg:grid-cols-12 gap-8">
+            <!-- Form Controls -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="selectedBrand" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblBrand">Brand / Device</label>
+                  <select id="selectedBrand" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+                    <option value="">Select Brand</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="modelInput" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblModel">Model Name</label>
+                  <input id="modelInput" type="text" placeholder="e.g. iPhone 15, Redmi Note 13"
+                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-bold uppercase tracking-wide text-slate-600" data-i18n="lblIssue">What Needs Fixing? (Select one or more)</label>
+                  <span id="issueCount" class="text-[11px] font-semibold text-brand-700">0 selected</span>
+                </div>
+                <div id="issueGrid" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-2" data-i18n="lblMode">Preferred Service Option</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="serviceModes">
+                  <button type="button" data-mode-id="pickup" class="mode-card active text-left p-3 rounded-xl border border-slate-200 transition">
+                    <i data-lucide="truck" class="w-4 h-4 text-brand-700 mb-1"></i>
+                    <div class="text-xs font-bold text-slate-900" data-i18n="modePickupTitle">Free Pickup &amp; Delivery</div>
+                    <div class="text-[11px] text-slate-500" data-i18n="modePickupSub">Doorstep service</div>
+                  </button>
+                  <button type="button" data-mode-id="pallana" class="mode-card text-left p-3 rounded-xl border border-slate-200 transition">
+                    <i data-lucide="store" class="w-4 h-4 text-brand-700 mb-1"></i>
+                    <div class="text-xs font-bold text-slate-900" data-i18n="modePallanaTitle">Kumarakodi Jn</div>
+                    <div class="text-[11px] text-slate-500" data-i18n="modePallanaSub">Main branch</div>
+                  </button>
+                  <button type="button" data-mode-id="panoor" class="mode-card text-left p-3 rounded-xl border border-slate-200 transition">
+                    <i data-lucide="store" class="w-4 h-4 text-brand-700 mb-1"></i>
+                    <div class="text-xs font-bold text-slate-900" data-i18n="modePanoorTitle">Panoor Pallimukku</div>
+                    <div class="text-[11px] text-slate-500" data-i18n="modePanoorSub">Live at shop</div>
+                  </button>
+                  <button type="button" data-mode-id="kvjetty" class="mode-card text-left p-3 rounded-xl border border-slate-200 transition">
+                    <i data-lucide="store" class="w-4 h-4 text-brand-700 mb-1"></i>
+                    <div class="text-xs font-bold text-slate-900" data-i18n="modeKvJettyTitle">KV Jetty, Pallana</div>
+                    <div class="text-[11px] text-slate-500" data-i18n="modeKvJettySub">Branch 3</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="customerName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblName">Your Name (Optional)</label>
+                  <input id="customerName" type="text" placeholder="Enter your name"
+                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+                </div>
+                <div>
+                  <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblPhone">Phone Number (Optional)</label>
+                  <input id="customerPhone" type="tel" inputmode="tel" placeholder="e.g. 9876543210"
+                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+                </div>
+                <div>
+                  <label for="customerPlace" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5" data-i18n="lblPlace">Area / Landmark (Optional)</label>
+                  <input id="customerPlace" type="text" placeholder="e.g. Pallana, Haripad"
+                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+                </div>
+              </div>
+
+              <label class="flex items-start gap-3 bg-gradient-to-r from-brand-50 to-sky-50 border border-brand-200 rounded-xl p-3.5 cursor-pointer">
+                <input id="instaDiscount" type="checkbox" class="mt-0.5 w-4 h-4 rounded text-brand-700 focus:ring-brand-600" />
+                <span class="text-xs sm:text-sm text-slate-800 leading-snug" data-i18n-html="instaCheck">
+                  I follow <strong>@phone_lab_00</strong> on Instagram — include my <strong>5% follower discount</strong> request!
+                </span>
+              </label>
+            </div>
+
+            <!-- Live Summary Panel -->
+            <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-700 pb-3">
+                  <div class="font-bold text-base leading-tight" data-i18n="sumTitle">Repair Request Summary</div>
+                  <span class="text-[11px] bg-brand-700/80 text-sky-100 px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap shrink-0" data-i18n="sumBadge">Quote on WhatsApp</span>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-400" data-i18n="sumLblBrand">Brand</span>
+                    <span id="sumBrand" class="font-semibold text-right">Not selected</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-400" data-i18n="sumLblModel">Model</span>
+                    <span id="sumModel" class="font-semibold text-right">—</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-400" data-i18n="sumLblIssues">Issue(s)</span>
+                    <span id="sumIssues" class="font-semibold text-right text-sky-300">Select an issue</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-400" data-i18n="sumLblMode">Service</span>
+                    <span id="sumMode" class="font-semibold text-right">Free Doorstep Pickup &amp; Delivery</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-400" data-i18n="sumLblInsta">Instagram Offer</span>
+                    <span id="sumDiscount" class="font-semibold text-right text-slate-300">Not applied</span>
+                  </div>
+                </div>
+
+                <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 text-xs text-slate-300 leading-relaxed" data-i18n="sumNote">
+                  Exact repair cost depends on model and spare type (OEM / quality alternative). Tap below to get a quick, honest quote on WhatsApp before any repair begins.
+                </div>
+              </div>
+
+              <div class="space-y-2.5 mt-6">
+                <a id="waSubmitBtn" href="https://wa.me/919645650560" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl transition shadow-md">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span data-i18n="btnSendWa">Send Request on WhatsApp</span>
+                </a>
+                <button id="copySummaryBtn" type="button"
+                        class="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold py-2.5 px-4 rounded-xl text-xs transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="btnCopy">Copy Message Text</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-14 sm:py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="svcEyebrow">Complete Device Care</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="svcTitle">Mobile, Laptop &amp; SIM Services</h2>
+          <p class="text-sm text-slate-600 mt-1.5" data-i18n="svcSub">Everything you need for your phone and laptop under one roof at Phone Lab.</p>
+        </div>
+
+        <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Mobile Accessories Section -->
+    <section id="accessories" class="py-14 sm:py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="accEyebrow">In-Stock Essentials</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="accTitle">Mobile Accessories</h2>
+            <p class="text-sm text-slate-600 mt-1.5" data-i18n="accSub">Chargers, headphones, cables, Bluetooth speakers, Bluetooth headsets &amp; more — order directly on WhatsApp across all three branches.</p>
+          </div>
+          <div id="accAdminControls" class="hidden flex-wrap items-center gap-2 shrink-0">
+            <a href="admin.html" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+              <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+              <span>Admin Dashboard</span>
+            </a>
+            <button id="toggleManageAccBtn" type="button"
+              class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+              <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+              <span data-i18n="accManageBtn">Manage Items</span>
+            </button>
+            <button id="openAddAccBtn" type="button"
+              class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span data-i18n="accAddBtn">Add Accessory</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="accFilterBar" class="flex flex-wrap gap-2 mb-6"></div>
+
+        <!-- Accessories Grid -->
+        <div id="accGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div id="accEmptyState" class="hidden text-center bg-white border border-dashed border-slate-300 rounded-2xl py-10 px-4">
+          <i data-lucide="package-open" class="w-8 h-8 text-slate-400 mx-auto mb-2"></i>
+          <p class="text-sm text-slate-600 font-medium" data-i18n="accEmpty">No accessories in this category yet. Tap "Add Accessory" to add one.</p>
+        </div>
+
+        <div id="accManageHint" class="hidden mt-5 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span data-i18n="accManageNote">Manage mode is on: changes you make (add, edit, delete) are saved locally in this browser.</span>
+          <button id="resetAccBtn" type="button" class="font-bold underline hover:text-amber-950" data-i18n="accResetBtn">Reset Default List</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Phone Lab -->
+    <section class="py-14 sm:py-16 bg-gradient-to-br from-brand-900 to-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/15">
+            <img src="assets/live-repair.jpg" width="1024" height="768" loading="lazy"
+                 alt="Technician replacing smartphone screen live on anti-static mat"
+                 class="w-full h-auto max-w-full object-cover aspect-[4/3]" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-1" data-i18n="whyEyebrow">Why Phone Lab</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="whyTitle">Transparent Repairs You Can Watch Live</h2>
+            <p class="text-sm sm:text-base text-slate-300 mt-2" data-i18n="whySub">Your device never leaves your sight when it doesn't have to. We focus on honest advice, clean workmanship, and quick turnaround across Alappuzha.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl p-4">
+              <div class="flex items-center gap-2 font-bold text-sm mb-1">
+                <i data-lucide="eye" class="w-4 h-4 text-sky-300"></i> <span data-i18n="why1Title">Live Display &amp; Battery Service</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="why1Sub">Common spare replacements are carried out right in front of you for complete peace of mind.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl p-4">
+              <div class="flex items-center gap-2 font-bold text-sm mb-1">
+                <i data-lucide="truck" class="w-4 h-4 text-sky-300"></i> <span data-i18n="why2Title">Free Doorstep Pickup &amp; Delivery</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="why2Sub">Busy at home or work? We pick up your phone or laptop and deliver it back after repair at zero extra fee.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl p-4">
+              <div class="flex items-center gap-2 font-bold text-sm mb-1">
+                <i data-lucide="message-square" class="w-4 h-4 text-sky-300"></i> <span data-i18n="why3Title">Direct Quote Before Work</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="why3Sub">We share clear spare options and repair costs on WhatsApp before replacing any component.</p>
+            </div>
+            <a href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer" class="block bg-white/10 hover:bg-white/15 backdrop-blur border border-white/10 hover:border-pink-300/40 rounded-xl p-4 transition">
+              <div class="flex items-center gap-2 font-bold text-sm mb-1">
+                <i data-lucide="instagram" class="w-4 h-4 text-pink-300"></i> <span data-i18n="why4Title">5% Off for Followers</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n-html="why4Sub">Follow <strong>@phone_lab_00</strong> on Instagram and show it while booking to claim your discount.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Step Process -->
+    <section id="how-it-works" class="py-14 sm:py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="howEyebrow">Simple Process</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="howTitle">How Phone Lab Repair Works</h2>
+        </div>
+
+        <div id="stepsGrid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Three Branches in Alappuzha -->
+    <section id="branches" class="py-14 sm:py-16 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="brEyebrow">Our Locations</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="brTitle">Serving Alappuzha from Three Branches</h2>
+          <p class="text-sm text-slate-600 mt-1.5" data-i18n="brSub">Walk in for live spare replacement or call us for free doorstep pickup &amp; delivery.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div data-branch-card="pallana" class="border-2 border-brand-600 rounded-2xl p-6 bg-gradient-to-br from-brand-50/70 to-white shadow-md flex flex-col gap-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-brand-700 px-3 py-1 rounded-full mb-3">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span data-i18n="br1Badge">Main Branch</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900" data-br-field="titleEn" data-i18n="br1Title">Phone Lab — Kumarakodi, Pallana</h3>
+              <p class="text-sm text-slate-600 mt-1" data-br-field="addrEn" data-i18n="br1Addr">Kumarakodi Junction, Pallana, Alappuzha District, Kerala</p>
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br1Pt1">Live display &amp; battery replacement</span></li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br1Pt2">Mobile &amp; laptop repairs, accessories &amp; All SIMs (Vi, Airtel, BSNL, Jio)</span></li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br1Pt3">Free doorstep pickup &amp; delivery service</span></li>
+                <li class="flex items-center gap-2 text-slate-600 pt-1"><i data-lucide="clock" class="w-4 h-4 text-brand-700 shrink-0"></i> <span data-br-field="hours" data-i18n="brHours">Timings: Call or WhatsApp to confirm</span></li>
+              </ul>
+            </div>
+            <div class="mt-auto grid grid-cols-2 gap-2">
+              <a href="tel:+919744110848" data-track-type="call_click" data-branch-id="pallana" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span data-i18n="brCall">Call 9744110848</span>
+              </a>
+              <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%20(Kumarakodi%20Pallana%20-%20Main%20Branch)%2C%20I%20need%20help%20with%20a%20repair." target="_blank" rel="noopener noreferrer" data-track-type="branch_whatsapp" data-branch-id="pallana"
+                 class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span data-i18n="brWa">WhatsApp</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Kumarakodi+Junction+Pallana+Alappuzha+Kerala" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="pallana" data-br-map="pallana"
+                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span data-i18n="brMap">Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <div data-branch-card="panoor" class="border border-slate-200 rounded-2xl p-6 bg-gradient-to-br from-white to-brand-50/50 shadow-sm flex flex-col gap-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-100 px-3 py-1 rounded-full mb-3">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span data-i18n="br2Badge">Branch 2</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900" data-br-field="titleEn" data-i18n="br2Title">Phone Lab — Panoor Pallimukku</h3>
+              <p class="text-sm text-slate-600 mt-1" data-br-field="addrEn" data-i18n="br2Addr">Karthikappally Taluk, Alappuzha District, Kerala</p>
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br2Pt1">Live display &amp; battery replacement</span></li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br2Pt2">Mobile &amp; laptop repairs, accessories &amp; All SIMs (Vi, Airtel, BSNL, Jio)</span></li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br2Pt3">Free doorstep pickup &amp; delivery nearby</span></li>
+                <li class="flex items-center gap-2 text-slate-600 pt-1"><i data-lucide="clock" class="w-4 h-4 text-brand-700 shrink-0"></i> <span data-br-field="hours" data-i18n="brHours">Timings: Call or WhatsApp to confirm</span></li>
+              </ul>
+            </div>
+            <div class="mt-auto grid grid-cols-2 gap-2">
+              <a href="tel:+919744110848" data-track-type="call_click" data-branch-id="panoor" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span data-i18n="brCall">Call 9744110848</span>
+              </a>
+              <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%20(Panoor%20Pallimukku)%2C%20I%20need%20help%20with%20a%20repair." target="_blank" rel="noopener noreferrer" data-track-type="branch_whatsapp" data-branch-id="panoor"
+                 class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span data-i18n="brWa">WhatsApp</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Panoor+Pallimukku+Karthikappally+Alappuzha+Kerala" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="panoor" data-br-map="panoor"
+                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span data-i18n="brMap">Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <div data-branch-card="kvjetty" class="border border-slate-200 rounded-2xl p-6 bg-gradient-to-br from-white to-brand-50/50 shadow-sm flex flex-col gap-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 bg-brand-100 px-3 py-1 rounded-full mb-3">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span data-i18n="br3Badge">Branch 3</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900" data-br-field="titleEn" data-i18n="br3Title">Phone Lab — KV Jetty, Pallana</h3>
+              <p class="text-sm text-slate-600 mt-1" data-br-field="addrEn" data-i18n="br3Addr">KV Jetty, Pallana, Alappuzha District, Kerala</p>
+              <ul class="mt-4 space-y-2 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br3Pt1">Live screen &amp; battery replacement</span></li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br3Pt2">Mobile accessories, laptop service &amp; All SIMs (Vi, Airtel, BSNL, Jio)</span></li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-600 shrink-0"></i> <span data-i18n="br3Pt3">Free doorstep pickup &amp; delivery nearby</span></li>
+                <li class="flex items-center gap-2 text-slate-600 pt-1"><i data-lucide="clock" class="w-4 h-4 text-brand-700 shrink-0"></i> <span data-br-field="hours" data-i18n="brHours">Timings: Call or WhatsApp to confirm</span></li>
+              </ul>
+            </div>
+            <div class="mt-auto grid grid-cols-2 gap-2">
+              <a href="tel:+919744110848" data-track-type="call_click" data-branch-id="kvjetty" class="col-span-2 inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span data-i18n="brCall">Call 9744110848</span>
+              </a>
+              <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%20(KV%20Jetty%2C%20Pallana)%2C%20I%20need%20help%20with%20a%20repair." target="_blank" rel="noopener noreferrer" data-track-type="branch_whatsapp" data-branch-id="kvjetty"
+                 class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span data-i18n="brWa">WhatsApp</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=KV+Jetty+Pallana+Alappuzha+Kerala" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="kvjetty" data-br-map="kvjetty"
+                 class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span data-i18n="brMap">Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-14 sm:py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="faqEyebrow">Got Questions?</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="faqTitle">Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="py-12 bg-brand-700 text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div>
+          <h2 class="text-2xl font-extrabold" data-i18n="ctaTitle">Broken Screen or Battery Problem?</h2>
+          <p class="text-sky-100 text-sm mt-1" data-i18n="ctaSub">Message us on WhatsApp or call now for an honest quote and free pickup in Alappuzha.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 shrink-0">
+          <a href="https://wa.me/919645650560?text=Hi%20Phone%20Lab%2C%20I%20need%20a%20repair%20quote." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-white font-bold px-5 py-3 rounded-xl transition shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp 9645650560
+          </a>
+          <a href="tel:+919744110848" class="inline-flex items-center gap-2 bg-white text-brand-800 hover:bg-sky-50 font-bold px-5 py-3 rounded-xl transition shadow-md">
+            <i data-lucide="phone" class="w-4 h-4"></i> <span data-i18n="heroCtaCall">Call 9744110848</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-sm py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2 text-white font-extrabold text-lg">
+          <i data-lucide="smartphone" class="w-5 h-5 text-sky-400"></i> Phone Lab
+        </div>
+        <p class="text-xs leading-relaxed" data-i18n="footerDesc">Your Perfect Mobile Care Partner. Mobile &amp; laptop sales, live repairs, accessories, SIM cards, and free doorstep pickup &amp; delivery in Alappuzha, Kerala.</p>
+        <div class="text-xs text-slate-300 font-medium">phoneslabsince2018.com</div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <a href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+             class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-pink-600 text-slate-200 hover:text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61581004570133" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+             class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white flex items-center justify-center transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3" data-i18n="footerLinks">Quick Links</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#brands" class="hover:text-white transition" data-i18n="brandsTitle">Select Your Brand</a></li>
+          <li><a href="#book" class="hover:text-white transition" data-i18n="navBook">Book Repair</a></li>
+          <li><a href="#services" class="hover:text-white transition" data-i18n="navServices">Services</a></li>
+          <li><a href="#accessories" class="hover:text-white transition" data-i18n="navAccessories">Accessories</a></li>
+          <li><a href="#branches" class="hover:text-white transition" data-i18n="navBranches">Branches</a></li>
+          <li><a href="#faq" class="hover:text-white transition" data-i18n="navFaq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3" data-i18n="navBranches">Branches</h4>
+        <ul class="space-y-2 text-xs">
+          <li data-i18n="footerBr1">Kumarakodi, Pallana (Main Branch), Alappuzha</li>
+          <li data-i18n="footerBr2">Panoor Pallimukku, Karthikappally, Alappuzha</li>
+          <li data-i18n="footerBr3">KV Jetty, Pallana, Alappuzha</li>
+          <li class="pt-1 text-sky-300" data-i18n="announcePickup">Free Doorstep Pickup &amp; Delivery</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3" data-i18n="footerConnect">Connect With Us</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="tel:+919744110848" data-track-type="call_click" class="hover:text-white transition" id="footerCallLink">Call: +91 9744110848</a></li>
+          <li><a href="https://wa.me/919645650560" target="_blank" rel="noopener noreferrer" data-track-type="nav_whatsapp" class="hover:text-white transition" id="footerWaLink">WhatsApp: +91 9645650560</a></li>
+          <li><a href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer" data-track-type="social_click" class="hover:text-white transition" id="footerIgLink">Instagram: @phone_lab_00 (5% Off)</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61581004570133" target="_blank" rel="noopener noreferrer" data-track-type="social_click" class="hover:text-white transition" id="footerFbLink">Facebook: Phone Lab</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span data-i18n="footerCopy">© 2026 Phone Lab. All rights reserved.</span>
+      <div class="flex items-center gap-3">
+        <span data-i18n="footerSub">Mobile &amp; Laptop Care · Alappuzha, Kerala</span>
+        <span class="text-slate-700">·</span>
+        <a href="admin.html" class="text-slate-600 hover:text-slate-300 transition">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Add / Edit Accessory Modal -->
+  <div id="accModal" role="dialog" aria-modal="true" aria-labelledby="accModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="accModalTitle" class="font-extrabold text-base text-slate-900" data-i18n="accModalAdd">Add New Accessory</h3>
+        <button id="closeAccModalBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="accForm" class="p-5 space-y-4">
+        <input type="hidden" id="accEditId" value="" />
+        <div>
+          <label for="accNameInput" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="accLblName">Accessory Name *</label>
+          <input id="accNameInput" type="text" required placeholder="e.g. 20W Fast Charger"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="accCatInput" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="accLblCat">Category</label>
+            <select id="accCatInput"
+              class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+              <option value="charger">Charger</option>
+              <option value="headphone">Headphone</option>
+              <option value="cable">Cable</option>
+              <option value="bt-speaker">Bluetooth Speaker</option>
+              <option value="bt-headset">Bluetooth Headset</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="accPriceInput" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="accLblPrice">Price ₹ (Optional)</label>
+            <input id="accPriceInput" type="number" min="0" step="1" placeholder="e.g. 350"
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          </div>
+        </div>
+        <div>
+          <label for="accDescInput" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="accLblDesc">Brand / Details (Optional)</label>
+          <textarea id="accDescInput" rows="2" placeholder="e.g. Type-C fast charging, 6 months warranty"
+            class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600 resize-none"></textarea>
+        </div>
+        <div>
+          <label for="accStockInput" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="accLblStock">Availability</label>
+          <select id="accStockInput"
+            class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+            <option value="in">In Stock</option>
+            <option value="out">Out of Stock</option>
+          </select>
+        </div>
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button id="cancelAccBtn" type="button" class="px-4 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition" data-i18n="accCancelBtn">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 text-xs font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl shadow-sm transition" data-i18n="accSaveBtn">Save Accessory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        announceOffer: 'Follow <strong>@phone_lab_00</strong> on Instagram &amp; get <strong>5% OFF</strong> on repairs!',
+        announcePickup: 'Free Doorstep Pickup & Delivery',
+        tagline: 'Your Perfect Mobile Care Partner',
+        navBrands: 'Brands',
+        navBook: 'Book Repair',
+        navServices: 'Services',
+        navAccessories: 'Accessories',
+        navHow: 'How It Works',
+        navBranches: 'Branches',
+        navFaq: 'FAQ',
+        heroBadge: 'Live Repair & Free Doorstep Pickup in Alappuzha',
+        heroTitle: 'Trusted Mobile &amp; Laptop Repair <span class="text-brand-700">Right at Your Doorstep</span>',
+        heroSubtitle: 'From cracked displays and battery drains to charging ports, software fixes, and laptops — get <strong>live spare replacements</strong> right in front of you or book <strong>free doorstep pickup &amp; delivery</strong> across Kumarakodi (Pallana - Main Branch), Panoor Pallimukku, and KV Jetty, Pallana.',
+        heroCtaBook: 'Book Your Repair',
+        heroCtaCall: 'Call 9744110848',
+        trust1Title: 'Live Repair',
+        trust1Sub: 'Fixed in front of you',
+        trust2Title: 'Free Pickup',
+        trust2Sub: '& Doorstep Delivery',
+        trust3Title: '5% Off',
+        trust3Sub: 'Instagram followers',
+        heroCardTitle: 'Quality Display & Battery Spares',
+        heroCardSub: 'Mobile & Laptop Care Since 2018',
+        brandsEyebrow: 'Step 1 · Choose Device',
+        brandsTitle: 'Select Your Brand',
+        brandsSub: 'Tap your smartphone or laptop brand below to jump straight to booking.',
+        brandSearchPh: 'Search brand (e.g. Samsung)...',
+        noBrandMsg: 'No matching brand found. You can still type any model in the booking form below!',
+        bookEyebrow: 'Instant WhatsApp Estimate',
+        bookTitle: 'Book Your Repair Online',
+        bookSub: 'Select your device details and issue. We’ll prepare your booking message so you can confirm the exact quote directly on WhatsApp.',
+        lblBrand: 'Brand / Device',
+        selectBrandOpt: 'Select Brand',
+        otherBrandOpt: 'Other Brand',
+        lblModel: 'Model Name',
+        modelPh: 'e.g. iPhone 15, Redmi Note 13',
+        lblIssue: 'What Needs Fixing? (Select one or more)',
+        selectedCount: (n) => `${n} selected`,
+        lblMode: 'Preferred Service Option',
+        modePickupTitle: 'Free Pickup & Delivery',
+        modePickupSub: 'Doorstep service',
+        modePallanaTitle: 'Kumarakodi Jn',
+        modePallanaSub: 'Main branch',
+        modePanoorTitle: 'Panoor Pallimukku',
+        modePanoorSub: 'Live at shop',
+        modeKvJettyTitle: 'KV Jetty, Pallana',
+        modeKvJettySub: 'Branch 3',
+        lblName: 'Your Name (Optional)',
+        namePh: 'Enter your name',
+        lblPhone: 'Phone Number (Optional)',
+        phonePh: 'e.g. 9876543210',
+        lblPlace: 'Area / Landmark (Optional)',
+        placePh: 'e.g. Pallana, Haripad',
+        instaCheck: 'I follow <strong>@phone_lab_00</strong> on Instagram — include my <strong>5% follower discount</strong> request!',
+        sumTitle: 'Repair Request Summary',
+        sumBadge: 'Quote on WhatsApp',
+        sumLblBrand: 'Brand',
+        sumLblModel: 'Model',
+        sumLblIssues: 'Issue(s)',
+        sumLblMode: 'Service',
+        sumLblInsta: 'Instagram Offer',
+        notSelected: 'Not selected',
+        selectIssue: 'Select an issue',
+        notApplied: 'Not applied',
+        appliedDiscount: '5% OFF (@phone_lab_00)',
+        sumNote: 'Exact repair cost depends on model and spare type (OEM / quality alternative). Tap below to get a quick, honest quote on WhatsApp before any repair begins.',
+        btnSendWa: 'Send Request on WhatsApp',
+        btnCopy: 'Copy Message Text',
+        copiedToast: 'Booking message copied!',
+        copyFailToast: 'Could not copy message',
+        svcEyebrow: 'Complete Device Care',
+        svcTitle: 'Mobile, Laptop & SIM Services',
+        svcSub: 'Everything you need for your phone and laptop under one roof at Phone Lab.',
+        whyEyebrow: 'Why Phone Lab',
+        whyTitle: 'Transparent Repairs You Can Watch Live',
+        whySub: "Your device never leaves your sight when it doesn't have to. We focus on honest advice, clean workmanship, and quick turnaround across Alappuzha.",
+        why1Title: 'Live Display & Battery Service',
+        why1Sub: 'Common spare replacements are carried out right in front of you for complete peace of mind.',
+        why2Title: 'Free Doorstep Pickup & Delivery',
+        why2Sub: 'Busy at home or work? We pick up your phone or laptop and deliver it back after repair at zero extra fee.',
+        why3Title: 'Direct Quote Before Work',
+        why3Sub: 'We share clear spare options and repair costs on WhatsApp before replacing any component.',
+        why4Title: '5% Off for Followers',
+        why4Sub: 'Follow <strong>@phone_lab_00</strong> on Instagram and show it while booking to claim your discount.',
+        howEyebrow: 'Simple Process',
+        howTitle: 'How Phone Lab Repair Works',
+        brEyebrow: 'Our Locations',
+        brTitle: 'Serving Alappuzha from Three Branches',
+        brSub: 'Walk in for live spare replacement or call us for free doorstep pickup & delivery.',
+        br1Badge: 'Main Branch',
+        br1Title: 'Phone Lab — Kumarakodi, Pallana',
+        br1Addr: 'Kumarakodi Junction, Pallana, Alappuzha District, Kerala',
+        br1Pt1: 'Live display & battery replacement',
+        br1Pt2: 'Mobile & laptop repairs, accessories & All SIMs (Vi, Airtel, BSNL, Jio)',
+        br1Pt3: 'Free doorstep pickup & delivery service',
+        br2Badge: 'Branch 2',
+        br2Title: 'Phone Lab — Panoor Pallimukku',
+        br2Addr: 'Karthikappally Taluk, Alappuzha District, Kerala',
+        br2Pt1: 'Live display & battery replacement',
+        br2Pt2: 'Mobile & laptop repairs, accessories & All SIMs (Vi, Airtel, BSNL, Jio)',
+        br2Pt3: 'Free doorstep pickup & delivery nearby',
+        br3Badge: 'Branch 3',
+        br3Title: 'Phone Lab — KV Jetty, Pallana',
+        br3Addr: 'KV Jetty, Pallana, Alappuzha District, Kerala',
+        br3Pt1: 'Live screen & battery replacement',
+        br3Pt2: 'Mobile accessories, laptop service & All SIMs (Vi, Airtel, BSNL, Jio)',
+        br3Pt3: 'Free doorstep pickup & delivery nearby',
+        brCall: 'Call 9744110848',
+        brWa: 'WhatsApp Branch',
+        brMap: 'Google Maps',
+        brHours: 'Timings: Call or WhatsApp to confirm',
+        faqEyebrow: 'Got Questions?',
+        faqTitle: 'Frequently Asked Questions',
+        ctaTitle: 'Broken Screen or Battery Problem?',
+        ctaSub: 'Message us on WhatsApp or call now for an honest quote and free pickup in Alappuzha.',
+        footerDesc: 'Your Perfect Mobile Care Partner. Mobile & laptop sales, live repairs, accessories, SIM cards, and free doorstep pickup & delivery in Alappuzha, Kerala.',
+        footerLinks: 'Quick Links',
+        footerBr1: 'Kumarakodi, Pallana (Main Branch), Alappuzha',
+        footerBr2: 'Panoor Pallimukku, Karthikappally, Alappuzha',
+        footerBr3: 'KV Jetty, Pallana, Alappuzha',
+        footerConnect: 'Connect With Us',
+        footerCopy: '© 2026 Phone Lab. All rights reserved.',
+        footerSub: 'Mobile & Laptop Care · Alappuzha, Kerala',
+        accEyebrow: 'In-Stock Essentials',
+        accTitle: 'Mobile Accessories',
+        accSub: 'Chargers, headphones, cables, Bluetooth speakers, Bluetooth headsets & more — order directly on WhatsApp across all three branches.',
+        accManageBtn: 'Manage Items',
+        accManageDoneBtn: 'Done Managing',
+        accAddBtn: 'Add Accessory',
+        accEmpty: 'No accessories in this category yet.',
+        accEmptyAdmin: 'No accessories in this category yet. Tap "Add Accessory" to add one.',
+        accManageNote: 'Local preview mode is on: changes you make (add, edit, delete) are saved only in this browser.',
+        accResetBtn: 'Reset Default List',
+        accConfirmDelete: (name) => `Remove "${name}" from this browser's list?`,
+        accConfirmReset: 'Reset the accessories list back to the default items?',
+        accAdminUnlockedToast: 'Local accessory editor enabled for this session',
+        accAskPrice: 'Ask on WhatsApp',
+        accInStock: 'In Stock',
+        accOutStock: 'Out of Stock',
+        accOrderWa: 'Enquire / Order on WhatsApp',
+        accEdit: 'Edit',
+        accDelete: 'Delete',
+        accModalAdd: 'Add New Accessory',
+        accModalEdit: 'Edit Accessory',
+        accLblName: 'Accessory Name *',
+        accNamePh: 'e.g. 20W Fast Charger',
+        accLblCat: 'Category',
+        accLblPrice: 'Price ₹ (Optional)',
+        accPricePh: 'e.g. 350',
+        accLblDesc: 'Brand / Details (Optional)',
+        accDescPh: 'e.g. Type-C fast charging, warranty details',
+        accLblStock: 'Availability',
+        accCancelBtn: 'Cancel',
+        accSaveBtn: 'Save Accessory',
+        accAddedToast: 'Accessory added!',
+        accUpdatedToast: 'Accessory updated!',
+        accDeletedToast: 'Accessory removed',
+        accResetToast: 'Default accessories restored'
+      },
+      ml: {
+        announceOffer: 'Instagram-ൽ <strong>@phone_lab_00</strong> ഫോളോ ചെയ്യൂ, റിപ്പയറുകൾക്ക് <strong>5% OFF</strong> നേടൂ!',
+        announcePickup: 'സൗജന്യ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി',
+        tagline: 'നിങ്ങളുടെ മികച്ച മൊബൈൽ കെയർ പാർട്ണർ',
+        navBrands: 'ബ്രാൻഡുകൾ',
+        navBook: 'ബുക്ക് ചെയ്യൂ',
+        navServices: 'സേവനങ്ങൾ',
+        navAccessories: 'ആക്സസറികൾ',
+        navHow: 'പ്രവർത്തന രീതി',
+        navBranches: 'ബ്രാഞ്ചുകൾ',
+        navFaq: 'FAQ',
+        heroBadge: 'ആലപ്പുഴയിൽ തത്സമയ റിപ്പയർ & ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ്',
+        heroTitle: 'വിശ്വസനീയമായ മൊബൈൽ &amp; ലാപ്‌ടോപ്പ് റിപ്പയർ <span class="text-brand-700">നിങ്ങളുടെ വീട്ടുമുറ്റത്ത്</span>',
+        heroSubtitle: 'പൊട്ടിയ ഡിസ്‌പ്ലേ, ബാറ്ററി പ്രശ്നങ്ങൾ, ചാർജിംഗ് പോർട്ട്, സോഫ്റ്റ്‌വെയർ, ലാപ്‌ടോപ്പ് റിപ്പയറുകൾ — നിങ്ങളുടെ കൺമുന്നിൽ തന്നെ <strong>ലൈവ് സ്പെയർ മാറ്റി നൽകും</strong> അല്ലെങ്കിൽ കുമരകോടി പല്ലന (പ്രധാന ബ്രാഞ്ച്), പനൂർ പള്ളിമുക്ക്, KV ജെട്ടി (പല്ലന) എന്നിവിടങ്ങളിൽ <strong>ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് &amp; ഡെലിവറി</strong> ബുക്ക് ചെയ്യാം.',
+        heroCtaBook: 'റിപ്പയർ ബുക്ക് ചെയ്യൂ',
+        heroCtaCall: 'വിളിക്കൂ: 9744110848',
+        trust1Title: 'ലൈവ് റിപ്പയർ',
+        trust1Sub: 'കൺമുന്നിൽ തന്നെ മാറ്റം',
+        trust2Title: 'ഫ്രീ പിക്കപ്പ്',
+        trust2Sub: '& ഡോർസ്റ്റെപ്പ് ഡെലിവറി',
+        trust3Title: '5% ഇളവ്',
+        trust3Sub: 'Instagram വഴി',
+        heroCardTitle: 'ക്വാളിറ്റി ഡിസ്‌പ്ലേ & ബാറ്ററി സ്പെയറുകൾ',
+        heroCardSub: 'മൊബൈൽ & ലാപ്‌ടോപ്പ് കെയർ · 2018 മുതൽ',
+        brandsEyebrow: 'ഘട്ടം 1 · ഫോൺ തിരഞ്ഞെടുക്കൂ',
+        brandsTitle: 'നിങ്ങളുടെ ബ്രാൻഡ് തിരഞ്ഞെടുക്കൂ',
+        brandsSub: 'ബുക്കിംഗിലേക്ക് നേരിട്ട് പോകാൻ താഴെ കാണുന്ന ബ്രാൻഡിൽ ടാപ്പ് ചെയ്യൂ.',
+        brandSearchPh: 'ബ്രാൻഡ് തിരയൂ (ഉദാ: Samsung)...',
+        noBrandMsg: 'ഈ ബ്രാൻഡ് ലിസ്റ്റിൽ ഇല്ല. താഴെയുള്ള ഫോമിൽ മോഡലിന്റെ പേര് ടൈപ്പ് ചെയ്ത് ബുക്ക് ചെയ്യാം!',
+        bookEyebrow: 'വാട്സ്ആപ്പ് ക്വോട്ട്',
+        bookTitle: 'ഓൺലൈനായി റിപ്പയർ ബുക്ക് ചെയ്യൂ',
+        bookSub: 'ഫോണിന്റെ വിവരങ്ങളും പ്രശ്നവും തിരഞ്ഞെടുക്കൂ. കൃത്യമായ തുക അറിയാനും ബുക്ക് ചെയ്യാനും വാട്സ്ആപ്പ് മെസ്സേജ് തയ്യാറാകും.',
+        lblBrand: 'ബ്രാൻഡ് / ഡിവൈസ്',
+        selectBrandOpt: 'ബ്രാൻഡ് തിരഞ്ഞെടുക്കൂ',
+        otherBrandOpt: 'മറ്റു ബ്രാൻഡ്',
+        lblModel: 'മോഡലിന്റെ പേര്',
+        modelPh: 'ഉദാ: iPhone 15, Redmi Note 13',
+        lblIssue: 'എന്താണ് പ്രശ്നം? (ഒന്നോ അതിലധികമോ തിരഞ്ഞെടുക്കാം)',
+        selectedCount: (n) => `${n} തിരഞ്ഞെടുത്തു`,
+        lblMode: 'സേവന രീതി തിരഞ്ഞെടുക്കൂ',
+        modePickupTitle: 'ഫ്രീ പിക്കപ്പ് & ഡെലിവറി',
+        modePickupSub: 'ഡോർസ്റ്റെപ്പ് സേവനം',
+        modePallanaTitle: 'കുമരകോടി ജംഗ്ഷൻ',
+        modePallanaSub: 'പ്രധാന ബ്രാഞ്ച്',
+        modePanoorTitle: 'പനൂർ പള്ളിമുക്ക്',
+        modePanoorSub: 'ഷോപ്പിൽ ലൈവ് റിപ്പയർ',
+        modeKvJettyTitle: 'KV ജെട്ടി, പല്ലന',
+        modeKvJettySub: 'ബ്രാഞ്ച് 3',
+        lblName: 'നിങ്ങളുടെ പേര് (ഐച്ഛികം)',
+        namePh: 'പേര് നൽകൂ',
+        lblPhone: 'ഫോൺ നമ്പർ (ഐച്ഛികം)',
+        phonePh: 'ഉദാ: 9876543210',
+        lblPlace: 'സ്ഥലം / ലാൻഡ്‌മാർക്ക് (ഐച്ഛികം)',
+        placePh: 'ഉദാ: പല്ലന, ഹരിപ്പാട്',
+        instaCheck: 'ഞാൻ Instagram-ൽ <strong>@phone_lab_00</strong> ഫോളോ ചെയ്യുന്നു — <strong>5% ഡിസ്കൗണ്ട്</strong> ഉൾപ്പെടുത്തൂ!',
+        sumTitle: 'റിപ്പയർ ബുക്കിംഗ് വിവരങ്ങൾ',
+        sumBadge: 'വാട്സ്ആപ്പ് ക്വോട്ട്',
+        sumLblBrand: 'ബ്രാൻഡ്',
+        sumLblModel: 'മോഡൽ',
+        sumLblIssues: 'പ്രശ്നം',
+        sumLblMode: 'സേവനം',
+        sumLblInsta: 'Instagram ഓഫർ',
+        notSelected: 'തിരഞ്ഞെടുത്തിട്ടില്ല',
+        selectIssue: 'പ്രശ്നം തിരഞ്ഞെടുക്കൂ',
+        notApplied: 'ഉപയോഗിച്ചിട്ടില്ല',
+        appliedDiscount: '5% OFF (@phone_lab_00)',
+        sumNote: 'കൃത്യമായ തുക ഫോണിന്റെ മോഡലും സ്പെയർ ക്വാളിറ്റിയും അനുസരിച്ചായിരിക്കും. റിപ്പയർ തുടങ്ങുന്നതിന് മുമ്പ് വാട്സ്ആപ്പിൽ ക്വോട്ട് അറിയിക്കുന്നതാണ്.',
+        btnSendWa: 'വാട്സ്ആപ്പിൽ അയക്കൂ',
+        btnCopy: 'മെസ്സേജ് കോപ്പി ചെയ്യൂ',
+        copiedToast: 'ബുക്കിംഗ് മെസ്സേജ് കോപ്പി ചെയ്തു!',
+        copyFailToast: 'കോപ്പി ചെയ്യാനായില്ല',
+        svcEyebrow: 'സമ്പൂർണ്ണ ഡിവൈസ് കെയർ',
+        svcTitle: 'മൊബൈൽ, ലാപ്‌ടോപ്പ് & സിം സേവനങ്ങൾ',
+        svcSub: 'നിങ്ങളുടെ ഫോണിനും ലാപ്‌ടോപ്പിനും വേണ്ട എല്ലാ സേവനങ്ങളും ഒരേ മേൽക്കൂരയ്ക്ക് കീഴിൽ.',
+        whyEyebrow: 'എന്തുകൊണ്ട് Phone Lab',
+        whyTitle: 'കൺമുന്നിൽ കാണാവുന്ന വിശ്വസനീയ റിപ്പയറുകൾ',
+        whySub: 'സുതാര്യമായ സേവനം, ക്വാളിറ്റി സ്പെയറുകൾ, വേഗത്തിലുള്ള റിപ്പയർ — ആലപ്പുഴയിൽ നിങ്ങളുടെ വിശ്വസ്ത മൊബൈൽ കെയർ.',
+        why1Title: 'ലൈവ് ഡിസ്‌പ്ലേ & ബാറ്ററി മാറ്റം',
+        why1Sub: 'സാധാരണ ഡിസ്‌പ്ലേ, ബാറ്ററി മാറ്റങ്ങൾ നിങ്ങളുടെ കൺമുന്നിൽ തന്നെ ചെയ്തു നൽകുന്നു.',
+        why2Title: 'സൗജന്യ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി',
+        why2Sub: 'വീട്ടിലോ ഓഫീസിലോ തിരക്കിലാണോ? അധിക ഫീസില്ലാതെ ഫോൺ പിക്ക് ചെയ്ത് റിപ്പയർ കഴിഞ്ഞ് തിരികെ എത്തിക്കും.',
+        why3Title: 'പണി തുടങ്ങും മുമ്പ് വ്യക്തമായ ക്വോട്ട്',
+        why3Sub: 'എന്തെങ്കിലും മാറ്റുന്നതിന് മുമ്പ് സ്പെയർ ഓപ്ഷനുകളും ചെലവും വാട്സ്ആപ്പിൽ വ്യക്തമായി അറിയിക്കും.',
+        why4Title: 'ഫോളോവേഴ്സിന് 5% ഓഫർ',
+        why4Sub: 'Instagram-ൽ <strong>@phone_lab_00</strong> ഫോളോ ചെയ്ത് ബുക്ക് ചെയ്യുമ്പോൾ 5% ഇളവ് നേടൂ.',
+        howEyebrow: 'ലളിതമായ രീതി',
+        howTitle: 'Phone Lab റിപ്പയർ എങ്ങനെയാണ് പ്രവർത്തിക്കുന്നത്?',
+        brEyebrow: 'ഞങ്ങളുടെ ബ്രാഞ്ചുകൾ',
+        brTitle: 'ആലപ്പുഴയിൽ മൂന്ന് ബ്രാഞ്ചുകളിൽ സേവനം',
+        brSub: 'ലൈവ് സ്പെയർ മാറ്റത്തിനായി നേരിട്ട് വരികയോ ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പിനായി വിളിക്കുകയോ ചെയ്യാം.',
+        br1Badge: 'പ്രധാന ബ്രാഞ്ച്',
+        br1Title: 'Phone Lab — കുമരകോടി, പല്ലന',
+        br1Addr: 'കുമരകോടി ജംഗ്ഷൻ, പല്ലന, ആലപ്പുഴ ജില്ല, കേരളം',
+        br1Pt1: 'ലൈവ് ഡിസ്‌പ്ലേ & ബാറ്ററി മാറ്റി നൽകൽ',
+        br1Pt2: 'മൊബൈൽ, ലാപ്‌ടോപ്പ് റിപ്പയർ, ആക്സസറികൾ & എല്ലാ സിമ്മുകളും (Vi, Airtel, BSNL, Jio)',
+        br1Pt3: 'സൗജന്യ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി സേവനം',
+        br2Badge: 'ബ്രാഞ്ച് 2',
+        br2Title: 'Phone Lab — പനൂർ പള്ളിമുക്ക്',
+        br2Addr: 'കാർത്തികപ്പള്ളി താലൂക്ക്, ആലപ്പുഴ ജില്ല, കേരളം',
+        br2Pt1: 'ലൈവ് ഡിസ്‌പ്ലേ & ബാറ്ററി മാറ്റി നൽകൽ',
+        br2Pt2: 'മൊബൈൽ, ലാപ്‌ടോപ്പ് റിപ്പയർ, ആക്സസറികൾ & എല്ലാ സിമ്മുകളും (Vi, Airtel, BSNL, Jio)',
+        br2Pt3: 'സമീപ പ്രദേശങ്ങളിൽ ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി',
+        br3Badge: 'ബ്രാഞ്ച് 3',
+        br3Title: 'Phone Lab — KV ജെട്ടി, പല്ലന',
+        br3Addr: 'KV ജെട്ടി, പല്ലന, ആലപ്പുഴ ജില്ല, കേരളം',
+        br3Pt1: 'ലൈവ് സ്ക്രീൻ & ബാറ്ററി മാറ്റി നൽകൽ',
+        br3Pt2: 'മൊബൈൽ ആക്സസറികൾ, ലാപ്‌ടോപ്പ് സർവീസ് & എല്ലാ സിമ്മുകളും (Vi, Airtel, BSNL, Jio)',
+        br3Pt3: 'സമീപ പ്രദേശങ്ങളിൽ ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി',
+        brCall: 'വിളിക്കൂ: 9744110848',
+        brWa: 'വാട്സ്ആപ്പ് ചെയ്യൂ',
+        brMap: 'ഗൂഗിൾ മാപ്പ്',
+        brHours: 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
+        faqEyebrow: 'സംശയങ്ങളുണ്ടോ?',
+        faqTitle: 'പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ (FAQ)',
+        ctaTitle: 'ഡിസ്‌പ്ലേ പൊട്ടിയോ? ബാറ്ററി പ്രശ്നമുണ്ടോ?',
+        ctaSub: 'കൃത്യമായ ക്വോട്ടിനും ആലപ്പുഴയിൽ ഫ്രീ പിക്കപ്പിനുമായി ഇപ്പോൾ തന്നെ വാട്സ്ആപ്പിൽ മെസ്സേജ് ചെയ്യൂ.',
+        footerDesc: 'നിങ്ങളുടെ മികച്ച മൊബൈൽ കെയർ പാർട്ണർ. ആലപ്പുഴയിൽ മൊബൈൽ & ലാപ്‌ടോപ്പ് റിപ്പയർ, ലൈവ് സർവീസ്, ആക്സസറികൾ, സിം കാർഡുകൾ, ഫ്രീ പിക്കപ്പ് & ഡെലിവറി.',
+        footerLinks: 'ലിങ്കുകൾ',
+        footerBr1: 'കുമരകോടി, പല്ലന (പ്രധാന ബ്രാഞ്ച്), ആലപ്പുഴ',
+        footerBr2: 'പനൂർ പള്ളിമുക്ക്, കാർത്തികപ്പള്ളി, ആലപ്പുഴ',
+        footerBr3: 'KV ജെട്ടി, പല്ലന, ആലപ്പുഴ',
+        footerConnect: 'ബന്ധപ്പെടാം',
+        footerCopy: '© 2026 Phone Lab. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.',
+        footerSub: 'മൊബൈൽ & ലാപ്‌ടോപ്പ് കെയർ · ആലപ്പുഴ, കേരളം',
+        accEyebrow: 'കയ്യിലുള്ള ആക്സസറികൾ',
+        accTitle: 'മൊബൈൽ ആക്സസറികൾ',
+        accSub: 'ചാർജർ, ഹെഡ്‍ഫോൺ, കേബിൾ, ബ്ലൂടൂത്ത് സ്പീക്കർ, ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റ് തുടങ്ങിയവ — മൂന്ന് ബ്രാഞ്ചിലും ലഭ്യം, വാട്സ്ആപ്പിൽ നേരിട്ട് ഓർഡർ ചെയ്യാം.',
+        accManageBtn: 'മാറ്റം വരുത്തൂ',
+        accManageDoneBtn: 'പൂർത്തിയായി',
+        accAddBtn: 'ആക്സസറി ചേർക്കൂ',
+        accEmpty: 'ഈ വിഭാഗത്തിൽ ആക്സസറികൾ ഒന്നുമില്ല.',
+        accEmptyAdmin: 'ഈ വിഭാഗത്തിൽ ആക്സസറികൾ ഒന്നുമില്ല. "ആക്സസറി ചേർക്കൂ" ബട്ടൺ ഉപയോഗിച്ച് പുതിയവ ചേർക്കാം.',
+        accManageNote: 'ലോക്കൽ എഡിറ്റ് മോഡ് ഓണാണ്: മാറ്റങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രമേ സേവ് ആകൂ.',
+        accResetBtn: 'ആദ്യത്തെ ലിസ്റ്റ് തിരികെ കൊണ്ടുവരൂ',
+        accConfirmDelete: (name) => `"${name}" ഈ ലിസ്റ്റിൽ നിന്ന് നീക്കം ചെയ്യണോ?`,
+        accConfirmReset: 'ആക്സസറി ലിസ്റ്റ് ആദ്യത്തെ നിലയിലേക്ക് മാറ്റണോ?',
+        accAdminUnlockedToast: 'ലോക്കൽ ആക്സസറി എഡിറ്റർ ഓണാക്കി',
+        accAskPrice: 'വില വാട്സ്ആപ്പിൽ ചോദിക്കാം',
+        accInStock: 'ലഭ്യമാണ്',
+        accOutStock: 'സ്റ്റോക്കില്ല',
+        accOrderWa: 'വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യൂ',
+        accEdit: 'എഡിറ്റ്',
+        accDelete: 'നീക്കം ചെയ്യൂ',
+        accModalAdd: 'പുതിയ ആക്സസറി ചേർക്കൂ',
+        accModalEdit: 'ആക്സസറി എഡിറ്റ് ചെയ്യൂ',
+        accLblName: 'ആക്സസറിയുടെ പേര് *',
+        accNamePh: 'ഉദാ: 20W ഫാസ്റ്റ് ചാർജർ',
+        accLblCat: 'വിഭാഗം',
+        accLblPrice: 'വില ₹ (നിർബന്ധമില്ല)',
+        accPricePh: 'ഉദാ: 350',
+        accLblDesc: 'ബ്രാൻഡ് / വിവരങ്ങൾ (നിർബന്ധമില്ല)',
+        accDescPh: 'ഉദാ: Type-C ഫാസ്റ്റ് ചാർജിംഗ്, വാറന്റി വിവരങ്ങൾ',
+        accLblStock: 'ലഭ്യത',
+        accCancelBtn: 'റദ്ദാക്കൂ',
+        accSaveBtn: 'സേവ് ചെയ്യൂ',
+        accAddedToast: 'ആക്സസറി ചേർത്തു!',
+        accUpdatedToast: 'വിവരങ്ങൾ അപ്ഡേറ്റ് ചെയ്തു!',
+        accDeletedToast: 'ആക്സസറി നീക്കം ചെയ്തു',
+        accResetToast: 'ആദ്യത്തെ ലിസ്റ്റ് തിരികെ കൊണ്ടുവന്നു'
+      }
+    };
+
+    const SERVICE_MODES = {
+      pickup: { en: 'Free Doorstep Pickup & Delivery', ml: 'ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി' },
+      pallana: { en: 'Live Repair — Kumarakodi, Pallana (Main Branch)', ml: 'ലൈവ് റിപ്പയർ — കുമരകോടി, പല്ലന (പ്രധാന ബ്രാഞ്ച്)' },
+      panoor: { en: 'Live Repair — Panoor Pallimukku', ml: 'ലൈവ് റിപ്പയർ — പനൂർ പള്ളിമുക്ക്' },
+      kvjetty: { en: 'Live Repair — KV Jetty, Pallana', ml: 'ലൈവ് റിപ്പയർ — KV ജെട്ടി, പല്ലന' }
+    };
+
+    const BRANDS = [
+      { name: 'Apple', tag: 'iPhone', color: 'from-slate-800 to-slate-950' },
+      { name: 'Samsung', tag: 'Galaxy', color: 'from-blue-600 to-blue-800' },
+      { name: 'Xiaomi / Redmi', tag: 'Mi & Note', color: 'from-orange-500 to-orange-600' },
+      { name: 'OnePlus', tag: 'Nord & R', color: 'from-red-600 to-red-700' },
+      { name: 'Vivo', tag: 'V, Y & X', color: 'from-sky-500 to-blue-700' },
+      { name: 'Oppo', tag: 'Reno & A', color: 'from-emerald-600 to-teal-700' },
+      { name: 'Realme', tag: 'Narzo & GT', color: 'from-amber-500 to-yellow-600' },
+      { name: 'Google Pixel', tag: 'Pixel', color: 'from-indigo-500 to-blue-600' },
+      { name: 'Motorola', tag: 'Edge & G', color: 'from-slate-700 to-blue-900' },
+      { name: 'Poco', tag: 'X, F & M', color: 'from-yellow-500 to-amber-600' },
+      { name: 'iQOO', tag: 'Neo & Z', color: 'from-amber-600 to-slate-900' },
+      { name: 'Nothing', tag: 'Phone', color: 'from-zinc-700 to-zinc-900' },
+      { name: 'Tecno', tag: 'Spark & Camon', color: 'from-blue-500 to-indigo-700' },
+      { name: 'Nokia', tag: 'Classic & G', color: 'from-blue-700 to-sky-800' },
+      { name: 'Honor', tag: 'Magic & X', color: 'from-cyan-600 to-blue-700' },
+      { name: 'Asus', tag: 'ROG & Zen', color: 'from-slate-800 to-indigo-900' },
+      { name: 'Huawei', tag: 'P & Nova', color: 'from-rose-600 to-red-800' },
+      { name: 'Laptop', tag: 'All Brands', color: 'from-brand-700 to-brand-900' }
+    ];
+
+    const ISSUES = [
+      { id: 'display', en: 'Screen / Display', ml: 'ഡിസ്‌പ്ലേ / സ്ക്രീൻ' },
+      { id: 'battery', en: 'Battery Replacement', ml: 'ബാറ്ററി മാറ്റം' },
+      { id: 'charging', en: 'Charging Port', ml: 'ചാർജിംഗ് പോർട്ട്' },
+      { id: 'backglass', en: 'Back Glass', ml: 'ബാക്ക് ഗ്ലാസ്' },
+      { id: 'water', en: 'Water Damage', ml: 'വെള്ളം കയറിയത്' },
+      { id: 'camera', en: 'Camera Issue', ml: 'ക്യാമറ പ്രശ്നം' },
+      { id: 'speaker', en: 'Speaker / Mic', ml: 'സ്പീക്കർ / മൈക്ക്' },
+      { id: 'board', en: 'Motherboard / Power', ml: 'മദർബോർഡ് / പവർ' },
+      { id: 'software', en: 'Software / OS Fix', ml: 'സോഫ്റ്റ്‌വെയർ / OS' },
+      { id: 'laptop', en: 'Laptop Service', ml: 'ലാപ്‌ടോപ്പ് സർവീസ്' },
+      { id: 'sim', en: 'Accessories / SIM', ml: 'ആക്സസറികൾ / SIM' }
+    ];
+
+    const SERVICES = [
+      { icon: 'smartphone-nfc', enT: 'Display / Screen Replacement', mlT: 'ഡിസ്‌പ്ലേ / സ്ക്രീൻ മാറ്റം',
+        enD: 'Cracked glass, dead touch, or blank screen? Get clean live display replacement right in front of you.',
+        mlD: 'പൊട്ടിയ ഗ്ലാസ്, ടച്ച് പ്രശ്നം, അല്ലെങ്കിൽ സ്ക്രീൻ വർക്ക് ചെയ്യാതിരിക്കുകയാണോ? കൺമുന്നിൽ തന്നെ ലൈവായി മാറ്റി നൽകും.' },
+      { icon: 'battery-charging', enT: 'Battery Replacement', mlT: 'ബാറ്ററി മാറ്റം',
+        enD: 'Fast battery drain, swelling, or random shutdowns? Replaced live with quality-tested batteries for reliable backup.',
+        mlD: 'ബാറ്ററി വേഗം തീരുക, വീർക്കുക, ഫോൺ ഓഫ് ആകുക — ക്വാളിറ്റി ബാറ്ററികൾ ലൈവായി മാറ്റി നൽകും.' },
+      { icon: 'plug-zap', enT: 'Charging Port & Power Fix', mlT: 'ചാർജിംഗ് പോർട്ട് & പവർ',
+        enD: 'Loose USB-C / Lightning port, slow charging, or device not powering on — diagnosed and fixed accurately.',
+        mlD: 'ചാർജിംഗ് സ്ലോ, ലൂസ് പോർട്ട്, അല്ലെങ്കിൽ ഫോൺ ഓൺ ആകാത്ത പ്രശ്നങ്ങൾ കൃത്യമായി പരിഹരിക്കും.' },
+      { icon: 'droplets', enT: 'Water Damage Recovery', mlT: 'വാട്ടർ ഡാമേജ് സർവീസ്',
+        enD: 'Dropped your phone in water? Switch it off and avoid charging — bring it or request pickup for safe cleaning & diagnosis.',
+        mlD: 'ഫോൺ വെള്ളത്തിൽ വീണാൽ ഉടൻ ഓഫ് ചെയ്ത് ചാർജ് ചെയ്യാതെ ഞങ്ങളെ അറിയിക്കൂ — സുരക്ഷിതമായി ക്ലീൻ ചെയ്ത് പരിശോധിക്കാം.' },
+      { icon: 'laptop', enT: 'Laptop Hardware & Software', mlT: 'ലാപ്‌ടോപ്പ് ഹാർഡ്‌വെയർ & സോഫ്റ്റ്‌വെയർ',
+        enD: 'OS installation, speed upgrades, display, keyboard, battery, and motherboard repairs for all major laptop brands.',
+        mlD: 'OS ഇൻസ്റ്റലേഷൻ, സ്പീഡ് അപ്ഗ്രേഡ്, ഡിസ്‌പ്ലേ, കീബോർഡ്, ബാറ്ററി, മദർബോർഡ് റിപ്പയറുകൾ.' },
+      { icon: 'camera', enT: 'Camera, Speaker & Back Glass', mlT: 'ക്യാമറ, സ്പീക്കർ & ബാക്ക് ഗ്ലാസ്',
+        enD: 'Blurry cameras, low speaker volume, mic issues, or shattered rear glass panels restored neatly.',
+        mlD: 'ക്യാമറ മങ്ങൽ, സ്പീക്കർ/മൈക്ക് ശബ്ദക്കുറവ്, പൊട്ടിയ ബാക്ക് ഗ്ലാസ് എന്നിവ വൃത്തിയായി മാറ്റി നൽകും.' },
+      { icon: 'cpu', enT: 'Motherboard & Software Care', mlT: 'മദർബോർഡ് & സോഫ്റ്റ്‌വെയർ കെയർ',
+        enD: 'Chip-level hardware checks, boot loops, hanging, flashing, and data-safe software troubleshooting.',
+        mlD: 'ചിപ്പ്-ലെവൽ ഹാർഡ്‌വെയർ പരിശോധന, ഹാംഗിംഗ്, ഫ്ലാഷിംഗ്, സുരക്ഷിത സോഫ്റ്റ്‌വെയർ പരിഹാരങ്ങൾ.' },
+      { icon: 'headphones', enT: 'Mobile Accessories', mlT: 'മൊബൈൽ ആക്സസറികൾ',
+        enD: 'Chargers, headphones, cables, Bluetooth speakers, Bluetooth headsets, tempered glass, back covers & more.',
+        mlD: 'ചാർജറുകൾ, ഹെഡ്‍ഫോണുകൾ, കേബിളുകൾ, ബ്ലൂടൂത്ത് സ്പീക്കറുകൾ, ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റുകൾ, ടെമ്പേർഡ് ഗ്ലാസ്, ബാക്ക് കവറുകൾ തുടങ്ങിയവ.' },
+      { icon: 'signal', enT: 'All SIM Services (Vi, Airtel, BSNL & Jio)', mlT: 'എല്ലാ SIM സേവനങ്ങളും (Vi, Airtel, BSNL & Jio)',
+        enD: 'New Vi, Airtel, BSNL & Jio SIM cards, activations, recharge, and porting support at all three branches.',
+        mlD: 'പുതിയ Vi, Airtel, BSNL, Jio സിമ്മുകൾ, ആക്ടിവേഷൻ, പോർട്ടിംഗ് സൗകര്യങ്ങൾ, റീചാർജ് ഓഫറുകൾ മൂന്ന് ബ്രാഞ്ചിലും ലഭ്യമാണ്.' }
+    ];
+
+    const STEPS = [
+      { n: 1, enT: 'Select Brand & Model', mlT: 'ബ്രാൻഡും മോഡലും തിരഞ്ഞെടുക്കൂ', enD: 'Pick your phone or laptop brand and type the model name.', mlD: 'ഫോണിന്റെയോ ലാപ്‌ടോപ്പിന്റെയോ ബ്രാൻഡും മോഡലും നൽകൂ.' },
+      { n: 2, enT: 'Choose Issue', mlT: 'പ്രശ്നം രേഖപ്പെടുത്തൂ', enD: 'Select display, battery, charging, water damage, or software help.', mlD: 'ഡിസ്‌പ്ലേ, ബാറ്ററി, ചാർജിംഗ് തുടങ്ങിയ പ്രശ്നം തിരഞ്ഞെടുക്കൂ.' },
+      { n: 3, enT: 'Confirm on WhatsApp', mlT: 'വാട്സ്ആപ്പിൽ ഉറപ്പാക്കൂ', enD: 'Receive your honest quote and choose live shop visit or free pickup.', mlD: 'ക്വോട്ട് ലഭിച്ചശേഷം ലൈവ് റിപ്പയറോ ഫ്രീ പിക്കപ്പോ തിരഞ്ഞെടുക്കൂ.' },
+      { n: 4, enT: 'Repair & Live Service', mlT: 'റിപ്പയർ & ലൈവ് സർവീസ്', enD: 'Expert technicians fix your device with quality-checked spares.', mlD: 'ക്വാളിറ്റി സ്പെയറുകൾ ഉപയോഗിച്ച് വിദഗ്ധ ടെക്നീഷ്യന്മാർ ശരിയാക്കും.' },
+      { n: 5, enT: 'Check & Pay', mlT: 'പരിശോധിച്ച ശേഷം പണമടയ്ക്കൂ', enD: 'Test your repaired device thoroughly and complete payment smoothly.', mlD: 'റിപ്പയർ ചെയ്ത ഡിവൈസ് പരിശോധിച്ച ശേഷം തുക നൽകാം.', green: true }
+    ];
+
+    const FAQS = [
+      {
+        enQ: 'How much does a mobile repair cost at Phone Lab?',
+        mlQ: 'Phone Lab-ൽ മൊബൈൽ റിപ്പയർ ചെലവ് എത്രയാണ്?',
+        enA: 'Exact pricing depends on your phone or laptop brand, model, and the spare quality you choose. Select your brand and issue above to send a quick WhatsApp request for an honest quote before any repair begins.',
+        mlA: 'കൃത്യമായ ചെലവ് ഫോണിന്റെയോ ലാപ്‌ടോപ്പിന്റെയോ ബ്രാൻഡും മോഡലും സ്പെയർ ക്വാളിറ്റിയും അനുസരിച്ചാണ്. മുകളിൽ നിന്ന് മോഡലും പ്രശ്നവും തിരഞ്ഞെടുത്ത് വാട്സ്ആപ്പിൽ മെസ്സേജ് അയച്ചാൽ ഉടൻ ക്വോട്ട് അറിയിക്കുന്നതാണ്.'
+      },
+      {
+        enQ: 'Do you offer free doorstep pickup and delivery?',
+        mlQ: 'സൗജന്യ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി ഉണ്ടോ?',
+        enA: 'Yes! Phone Lab provides free doorstep pickup and delivery for repairs around our Kumarakodi Pallana (Main Branch), Panoor Pallimukku, and KV Jetty, Pallana service areas in Alappuzha.',
+        mlA: 'ഉണ്ട്! ആലപ്പുഴയിലെ കുമരകോടി പല്ലന (പ്രധാന ബ്രാഞ്ച്), പനൂർ പള്ളിമുക്ക്, KV ജെട്ടി (പല്ലന) പ്രദേശങ്ങളിൽ സൗജന്യ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി സൗകര്യം ലഭ്യമാണ്.'
+      },
+      {
+        enQ: 'Can I watch my display or battery get replaced live?',
+        mlQ: 'ഡിസ്‌പ്ലേയും ബാറ്ററിയും കൺമുന്നിൽ ലൈവായി മാറ്റി തരുമോ?',
+        enA: 'Yes, common display and battery spare replacements are done live right in front of you at all three Phone Lab branches.',
+        mlA: 'അതെ, Phone Lab-ന്റെ മൂന്ന് ബ്രാഞ്ചുകളിലും ഡിസ്‌പ്ലേ, ബാറ്ററി തുടങ്ങിയ സാധാരണ സ്പെയറുകൾ നിങ്ങളുടെ കൺമുന്നിൽ തന്നെ ലൈവായി മാറ്റി നൽകും.'
+      },
+      {
+        enQ: 'How do I claim the 5% Instagram follower discount?',
+        mlQ: '5% Instagram ഫോളോവർ ഡിസ്കൗണ്ട് എങ്ങനെയാണ് ലഭിക്കുക?',
+        enA: 'Simply follow @phone_lab_00 on Instagram, tick the discount checkbox in the booking form above (or show your follow status at the shop), and we will apply 5% off on eligible repairs.',
+        mlA: 'Instagram-ൽ @phone_lab_00 ഫോളോ ചെയ്തശേഷം മുകളിലെ ഫോമിൽ ഡിസ്കൗണ്ട് ടിക്‌ബോക്സ് തിരഞ്ഞെടുക്കുകയോ ഷോപ്പിൽ കാണിക്കുകയോ ചെയ്താൽ 5% ഓഫർ ലഭിക്കും.'
+      },
+      {
+        enQ: 'Which brands and devices do you repair?',
+        mlQ: 'ഏതൊക്കെ ബ്രാൻഡുകളാണ് റിപ്പയർ ചെയ്യുന്നത്?',
+        enA: 'We repair Apple iPhone, Samsung, Xiaomi/Redmi, OnePlus, Vivo, Oppo, Realme, Google Pixel, Motorola, Poco, iQOO, Nothing, Tecno, Nokia, Honor, Asus, Huawei, plus laptops of all major brands.',
+        mlA: 'Apple iPhone, Samsung, Xiaomi/Redmi, OnePlus, Vivo, Oppo, Realme, Google Pixel, Motorola, Poco, iQOO, Nothing, Tecno, Nokia, Honor, Asus, Huawei എന്നിവയും എല്ലാ പ്രധാന ലാപ്‌ടോപ്പ് ബ്രാൻഡുകളും റിപ്പയർ ചെയ്യുന്നു.'
+      },
+      {
+        enQ: 'Do you also sell SIM cards and mobile accessories?',
+        mlQ: 'സിം കാർഡുകളും മൊബൈൽ ആക്സസറികളും ലഭ്യമാണോ?',
+        enA: 'Yes, all three branches offer mobile accessories (chargers, cables, tempered glass, cases) as well as Vi, Airtel, BSNL & Jio SIM cards, activations, and porting support.',
+        mlA: 'അതെ, ചാർജർ, കേബിൾ, ടെമ്പേർഡ് ഗ്ലാസ്, കവറുകൾ തുടങ്ങിയ ആക്സസറികളും Vi, Airtel, BSNL, Jio സിമ്മുകളും പോർട്ടിംഗ് സേവനങ്ങളും മൂന്ന് ബ്രാഞ്ചിലും ലഭ്യമാണ്.'
+      }
+    ];
+
+
+    const STORE = window.PhoneLabStore;
+    const ACC_CATEGORIES = STORE.ACC_CATEGORIES;
+    const DEFAULT_ACCESSORIES = STORE.DEFAULT_ACCESSORIES;
+
+    function loadAccessories() {
+      return STORE.getAccessories();
+    }
+
+    function saveAccessories() {
+      STORE.saveAccessories(state.accessories);
+    }
+
+    function escapeHtml(str) {
+      return STORE.escapeHtml(str);
+    }
+
+    const state = {
+      lang: 'en',
+      brand: '',
+      model: '',
+      issues: new Set(),
+      modeId: 'pickup',
+      name: '',
+      phone: '',
+      place: '',
+      instaDiscount: false,
+      accCategory: 'all',
+      accAdminEnabled: false,
+      accManageMode: false,
+      lastAccFocus: null,
+      settings: STORE.getSettings(),
+      accessories: loadAccessories()
+    };
+
+    function getWaNumber() {
+      return STORE.sanitizeDigits(state.settings.whatsappNumber) || '919645650560';
+    }
+
+    function getCallNumber() {
+      return STORE.sanitizeDigits(state.settings.callNumber) || '9744110848';
+    }
+
+    function applySiteSettings() {
+      state.settings = STORE.getSettings();
+      const s = state.settings;
+      const callNum = getCallNumber();
+      const waNum = getWaNumber();
+      const waDisplay = s.whatsappDisplay || waNum.replace(/^91/, '');
+
+      // Update tel: links & displayed phone numbers
+      document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+        a.href = `tel:+91${callNum}`;
+        if (a.id === 'footerCallLink') {
+          a.textContent = (state.lang === 'ml' ? 'വിളിക്കൂ: ' : 'Call: ') + `+91 ${callNum}`;
+        } else if (!a.hasAttribute('data-i18n') && !a.querySelector('[data-i18n]') && /\d{8,}/.test(a.textContent)) {
+          const icon = a.querySelector('svg, i');
+          a.innerHTML = (icon ? icon.outerHTML + ' ' : '') + callNum;
+        }
+      });
+
+      // Update footer contact labels
+      const fWa = document.getElementById('footerWaLink');
+      if (fWa) {
+        fWa.href = `https://wa.me/${waNum}`;
+        fWa.textContent = (state.lang === 'ml' ? 'വാട്സ്ആപ്പ്: ' : 'WhatsApp: ') + `+91 ${waDisplay}`;
+      }
+      const fIg = document.getElementById('footerIgLink');
+      if (fIg) {
+        fIg.href = s.instagramUrl;
+        fIg.textContent = (state.lang === 'ml' ? 'ഇൻസ്റ്റാഗ്രാം: ' : 'Instagram: ') + `@${s.instagramHandle} (${s.discountPercent}% Off)`;
+      }
+      const fFb = document.getElementById('footerFbLink');
+      if (fFb) {
+        fFb.href = s.facebookUrl;
+        fFb.textContent = (state.lang === 'ml' ? 'ഫേസ്ബുക്ക്: ' : 'Facebook: ') + s.brandName;
+      }
+
+      // Hero badge live override
+      const heroBadgeEl = document.querySelector('[data-i18n="heroBadge"]');
+      if (heroBadgeEl) {
+        heroBadgeEl.textContent = state.lang === 'ml' ? (s.heroBadgeMl || t('heroBadge')) : (s.heroBadgeEn || t('heroBadge'));
+      }
+
+      // Call button label overrides
+      document.querySelectorAll('[data-i18n="heroCtaCall"], [data-i18n="brCall"]').forEach(el => {
+        el.textContent = (state.lang === 'ml' ? 'വിളിക്കൂ: ' : 'Call ') + callNum;
+      });
+
+      // Branch live overrides (title, address, timings, Google Maps URL)
+      (s.branches || []).forEach(b => {
+        const card = document.querySelector(`[data-branch-card="${b.id}"]`);
+        if (!card) return;
+        const titleEl = card.querySelector('[data-br-field="titleEn"]');
+        const addrEl = card.querySelector('[data-br-field="addrEn"]');
+        const hoursEl = card.querySelector('[data-br-field="hours"]');
+        const mapEl = card.querySelector('[data-br-map]');
+        if (titleEl) titleEl.textContent = state.lang === 'ml' ? b.titleMl : b.titleEn;
+        if (addrEl) addrEl.textContent = state.lang === 'ml' ? b.addrMl : b.addrEn;
+        if (hoursEl) hoursEl.textContent = state.lang === 'ml' ? b.hoursMl : b.hoursEn;
+        if (mapEl && b.mapUrl) mapEl.href = b.mapUrl;
+      });
+
+      // Website domain text in footer
+      document.querySelectorAll('.text-xs.text-slate-300.font-medium').forEach(el => {
+        if (el.textContent.includes('.com') || el.textContent === s.websiteDisplay) {
+          el.textContent = s.websiteDisplay;
+        }
+      });
+
+      // Update generic WhatsApp links (nav/CTA/branch) to live number
+      document.querySelectorAll('a[data-track-type="nav_whatsapp"], a[data-track-type="branch_whatsapp"]').forEach(a => {
+        try {
+          const url = new URL(a.href);
+          url.pathname = '/' + waNum;
+          a.href = url.toString();
+        } catch (e) {}
+      });
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        el.innerHTML = t(key);
+      });
+      document.getElementById('brandSearch').placeholder = t('brandSearchPh');
+      document.getElementById('modelInput').placeholder = t('modelPh');
+      document.getElementById('customerName').placeholder = t('namePh');
+      document.getElementById('customerPhone').placeholder = t('phonePh');
+      document.getElementById('customerPlace').placeholder = t('placePh');
+      document.getElementById('accNameInput').placeholder = t('accNamePh');
+      document.getElementById('accPriceInput').placeholder = t('accPricePh');
+      document.getElementById('accDescInput').placeholder = t('accDescPh');
+      const catSel = document.getElementById('accCatInput');
+      if (catSel) {
+        catSel.innerHTML = ACC_CATEGORIES.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c[state.lang]}</option>`).join('');
+      }
+      const stockSel = document.getElementById('accStockInput');
+      if (stockSel) {
+        stockSel.options[0].textContent = t('accInStock');
+        stockSel.options[1].textContent = t('accOutStock');
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-lang') === state.lang;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('text-slate-700', !isActive);
+      });
+    }
+
+    function renderBrands(filter = '') {
+      const grid = document.getElementById('brandGrid');
+      const noMsg = document.getElementById('noBrandMsg');
+      const q = filter.trim().toLowerCase();
+      const filtered = BRANDS.filter(b => b.name.toLowerCase().includes(q) || b.tag.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        noMsg.classList.remove('hidden');
+        return;
+      }
+      noMsg.classList.add('hidden');
+      grid.innerHTML = filtered.map(b => {
+        const active = state.brand === b.name;
+        return `
+          <button type="button" data-brand="${b.name}"
+            class="brand-card flex flex-col items-center justify-center p-4 rounded-2xl border text-center bg-white ${active ? 'border-brand-700 ring-2 ring-brand-600/25 bg-brand-50/40' : 'border-slate-200 hover:border-brand-300'}">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${b.color} text-white font-extrabold text-sm flex items-center justify-center mb-2 shadow-sm">
+              ${b.name.slice(0, 2).toUpperCase()}
+            </div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900 leading-tight">${b.name}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${b.tag}</div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-brand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.brand = btn.getAttribute('data-brand');
+          document.getElementById('selectedBrand').value = state.brand;
+          renderBrands(document.getElementById('brandSearch').value);
+          updateSummary();
+          document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('modelInput').focus();
+        });
+      });
+    }
+
+    function populateBrandSelect() {
+      const sel = document.getElementById('selectedBrand');
+      const current = state.brand;
+      sel.innerHTML = `<option value="">${t('selectBrandOpt')}</option>` +
+        BRANDS.map(b => `<option value="${b.name}">${b.name}</option>`).join('') +
+        `<option value="Other Brand">${t('otherBrandOpt')}</option>`;
+      sel.value = current;
+    }
+
+    function renderIssues() {
+      const grid = document.getElementById('issueGrid');
+      grid.innerHTML = ISSUES.map(issue => {
+        const active = state.issues.has(issue.id);
+        return `
+          <button type="button" data-issue-id="${issue.id}"
+            class="issue-pill ${active ? 'active' : 'bg-slate-50 text-slate-700 border-slate-300 hover:border-brand-400'} border text-xs font-semibold px-3 py-2 rounded-xl transition">
+            ${issue[state.lang]}
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-issue-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-issue-id');
+          if (state.issues.has(id)) state.issues.delete(id);
+          else state.issues.add(id);
+          renderIssues();
+          updateSummary();
+        });
+      });
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = SERVICES.map(s => `
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-brand-300 hover:bg-brand-50/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+            <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">${state.lang === 'ml' ? s.mlT : s.enT}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${state.lang === 'ml' ? s.mlD : s.enD}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSteps() {
+      const grid = document.getElementById('stepsGrid');
+      grid.innerHTML = STEPS.map(st => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-5">
+          <div class="w-8 h-8 rounded-full ${st.green ? 'bg-green-600' : 'bg-brand-700'} text-white font-bold text-sm flex items-center justify-center mb-3">${st.n}</div>
+          <h3 class="font-bold text-sm text-slate-900 mb-1">${state.lang === 'ml' ? st.mlT : st.enT}</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">${state.lang === 'ml' ? st.mlD : st.enD}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = FAQS.map((f, idx) => {
+        const isOpen = idx === 0;
+        const bodyId = `faq-panel-${idx}`;
+        return `
+        <div class="faq-item ${isOpen ? 'open' : ''} bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <button type="button" aria-expanded="${isOpen}" aria-controls="${bodyId}" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-4 text-left font-bold text-sm text-slate-900 hover:bg-slate-50 transition">
+            <span>${state.lang === 'ml' ? f.mlQ : f.enQ}</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-500 shrink-0"></i>
+          </button>
+          <div id="${bodyId}" class="faq-body">
+            <div class="faq-inner">
+              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">${state.lang === 'ml' ? f.mlA : f.enA}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      list.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const open = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      });
+    }
+
+    function getSelectedIssueLabels() {
+      return ISSUES.filter(i => state.issues.has(i.id)).map(i => i[state.lang]);
+    }
+
+    function buildWhatsAppMessage() {
+      const modeLabel = SERVICE_MODES[state.modeId][state.lang];
+      const issueLabels = getSelectedIssueLabels();
+      if (state.lang === 'ml') {
+        const lines = ['നമസ്കാരം Phone Lab, എനിക്കൊരു റിപ്പയർ ക്വോട്ട് / ബുക്കിംഗ് വേണം:'];
+        if (state.brand) lines.push(`• ബ്രാൻഡ്: ${state.brand}`);
+        if (state.model) lines.push(`• മോഡൽ: ${state.model}`);
+        if (issueLabels.length) lines.push(`• പ്രശ്നം: ${issueLabels.join(', ')}`);
+        lines.push(`• സേവനം: ${modeLabel}`);
+        if (state.name) lines.push(`• പേര്: ${state.name}`);
+        if (state.phone) lines.push(`• ഫോൺ: ${state.phone}`);
+        if (state.place) lines.push(`• സ്ഥലം: ${state.place}`);
+        if (state.instaDiscount) lines.push(`• ഓഫർ: Instagram @${state.settings.instagramHandle} ഫോളോ ചെയ്യുന്നു (${state.settings.discountPercent}% OFF)`);
+        return lines.join('\n');
+      }
+      const lines = ['Hi Phone Lab, I would like to book a repair / get a quote:'];
+      if (state.brand) lines.push(`• Brand: ${state.brand}`);
+      if (state.model) lines.push(`• Model: ${state.model}`);
+      if (issueLabels.length) lines.push(`• Issue(s): ${issueLabels.join(', ')}`);
+      lines.push(`• Service: ${modeLabel}`);
+      if (state.name) lines.push(`• Name: ${state.name}`);
+      if (state.phone) lines.push(`• Phone: ${state.phone}`);
+      if (state.place) lines.push(`• Location: ${state.place}`);
+      if (state.instaDiscount) lines.push(`• Offer: Following @${state.settings.instagramHandle} on Instagram (${state.settings.discountPercent}% OFF request)`);
+      return lines.join('\n');
+    }
+
+    function updateSummary() {
+      const issueLabels = getSelectedIssueLabels();
+      document.getElementById('sumBrand').textContent = state.brand || t('notSelected');
+      document.getElementById('sumModel').textContent = state.model || '—';
+      document.getElementById('sumIssues').textContent = issueLabels.length ? issueLabels.join(', ') : t('selectIssue');
+      document.getElementById('sumMode').textContent = SERVICE_MODES[state.modeId][state.lang];
+      document.getElementById('sumDiscount').textContent = state.instaDiscount ? t('appliedDiscount') : t('notApplied');
+      document.getElementById('sumDiscount').className = state.instaDiscount ? 'font-semibold text-right text-green-400' : 'font-semibold text-right text-slate-400';
+      document.getElementById('issueCount').textContent = I18N[state.lang].selectedCount(state.issues.size);
+
+      const msg = buildWhatsAppMessage();
+      document.getElementById('waSubmitBtn').href = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
+    }
+
+
+    function getAccCategoryMeta(catId) {
+      return ACC_CATEGORIES.find(c => c.id === catId) || ACC_CATEGORIES[ACC_CATEGORIES.length - 1];
+    }
+
+    function renderAccessoryFilters() {
+      const bar = document.getElementById('accFilterBar');
+      bar.innerHTML = ACC_CATEGORIES.map(c => {
+        const active = state.accCategory === c.id;
+        return `
+          <button type="button" data-acc-cat="${c.id}"
+            class="acc-filter ${active ? 'active' : 'bg-white text-slate-700 border-slate-300 hover:border-brand-400'} border text-xs font-semibold px-3.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition">
+            <i data-lucide="${c.icon}" class="w-3.5 h-3.5"></i>
+            <span>${c[state.lang]}</span>
+          </button>
+        `;
+      }).join('');
+      bar.querySelectorAll('button[data-acc-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.accCategory = btn.getAttribute('data-acc-cat');
+          renderAccessoryFilters();
+          renderAccessories();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    function renderAccessories() {
+      const grid = document.getElementById('accGrid');
+      const empty = document.getElementById('accEmptyState');
+      const hint = document.getElementById('accManageHint');
+      const manageBtn = document.getElementById('toggleManageAccBtn');
+
+      const adminBar = document.getElementById('accAdminControls');
+      if (adminBar) {
+        adminBar.classList.toggle('hidden', !state.accAdminEnabled);
+        adminBar.classList.toggle('flex', state.accAdminEnabled);
+      }
+      hint.classList.toggle('hidden', !(state.accAdminEnabled && state.accManageMode));
+      if (manageBtn) {
+        const span = manageBtn.querySelector('span');
+        if (span) span.textContent = state.accManageMode ? t('accManageDoneBtn') : t('accManageBtn');
+        manageBtn.classList.toggle('border-brand-700', state.accManageMode);
+        manageBtn.classList.toggle('text-brand-700', state.accManageMode);
+        manageBtn.classList.toggle('bg-brand-50', state.accManageMode);
+      }
+
+      const filtered = state.accCategory === 'all'
+        ? state.accessories
+        : state.accessories.filter(item => item.category === state.accCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        const emptyText = empty.querySelector('p');
+        if (emptyText) emptyText.textContent = state.accAdminEnabled ? t('accEmptyAdmin') : t('accEmpty');
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const cat = getAccCategoryMeta(item.category);
+        const itemTitle = (state.lang === 'ml' && item.nameMl) ? item.nameMl : item.name;
+        const itemDesc = (state.lang === 'ml' && item.descriptionMl) ? item.descriptionMl : item.description;
+        const priceText = (item.price !== '' && item.price !== null && item.price !== undefined)
+          ? `₹${escapeHtml(item.price)}`
+          : t('accAskPrice');
+        const stockBadge = item.inStock !== false
+          ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">${t('accInStock')}</span>`
+          : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">${t('accOutStock')}</span>`;
+        const waMsg = state.lang === 'ml'
+          ? `നമസ്കാരം Phone Lab, എനിക്ക് "${itemTitle}" (${cat.ml}) എന്ന ആക്സസറിയെ കുറിച്ച് അറിയണം / ഓർഡർ ചെയ്യണം.`
+          : `Hi Phone Lab, I would like to check availability / order: ${item.name} (${cat.en}).`;
+        const waHref = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(waMsg)}`;
+        const manageControls = (state.accAdminEnabled && state.accManageMode) ? `
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100 mt-3">
+            <button type="button" data-acc-edit="${escapeHtml(item.id)}"
+              class="flex-1 inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 px-2.5 py-1.5 rounded-lg transition">
+              <i data-lucide="pencil" class="w-3 h-3"></i> ${t('accEdit')}
+            </button>
+            <button type="button" data-acc-del="${escapeHtml(item.id)}"
+              class="flex-1 inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg transition">
+              <i data-lucide="trash-2" class="w-3 h-3"></i> ${t('accDelete')}
+            </button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="acc-card bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+                </div>
+                ${stockBadge}
+              </div>
+              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-0.5">${cat[state.lang]}</div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(itemTitle)}</h3>
+              ${itemDesc ? `<p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(itemDesc)}</p>` : ''}
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-sm font-extrabold ${item.price ? 'text-slate-900' : 'text-brand-700 text-xs'}">${priceText}</span>
+              </div>
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-acc-order-name="${escapeHtml(item.name)}"
+                class="w-full inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${t('accOrderWa')}
+              </a>
+              ${manageControls}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('a[data-acc-order-name]').forEach(a => {
+        a.addEventListener('click', () => {
+          STORE.recordEnquiry({
+            type: 'accessory_order',
+            lang: state.lang,
+            accessoryName: a.getAttribute('data-acc-order-name'),
+            targetNumber: getWaNumber()
+          });
+        });
+      });
+
+      if (state.accAdminEnabled && state.accManageMode) {
+        grid.querySelectorAll('button[data-acc-edit]').forEach(btn => {
+          btn.addEventListener('click', () => openAccModal(btn.getAttribute('data-acc-edit')));
+        });
+        grid.querySelectorAll('button[data-acc-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-acc-del');
+            const target = state.accessories.find(a => a.id === id);
+            if (!target || !window.confirm(I18N[state.lang].accConfirmDelete(target.name))) return;
+            state.accessories = state.accessories.filter(a => a.id !== id);
+            saveAccessories();
+            STORE.logAdminAction('accessory_delete', `Deleted accessory "${target.name}" from quick editor`, 'Accessories');
+            renderAccessories();
+            if (window.lucide) lucide.createIcons();
+            showToast(t('accDeletedToast'));
+          });
+        });
+      }
+    }
+
+    function openAccModal(editId = '') {
+      const modal = document.getElementById('accModal');
+      const title = document.getElementById('accModalTitle');
+      const editField = document.getElementById('accEditId');
+      const nameInput = document.getElementById('accNameInput');
+      const catInput = document.getElementById('accCatInput');
+      const priceInput = document.getElementById('accPriceInput');
+      const descInput = document.getElementById('accDescInput');
+      const stockInput = document.getElementById('accStockInput');
+
+      if (editId) {
+        const item = state.accessories.find(a => a.id === editId);
+        if (!item) return;
+        title.textContent = t('accModalEdit');
+        editField.value = item.id;
+        nameInput.value = item.name || '';
+        catInput.value = item.category || 'other';
+        priceInput.value = item.price !== undefined && item.price !== null ? item.price : '';
+        descInput.value = item.description || '';
+        stockInput.value = item.inStock !== false ? 'in' : 'out';
+      } else {
+        title.textContent = t('accModalAdd');
+        editField.value = '';
+        nameInput.value = '';
+        catInput.value = state.accCategory !== 'all' ? state.accCategory : 'charger';
+        priceInput.value = '';
+        descInput.value = '';
+        stockInput.value = 'in';
+      }
+
+      state.lastAccFocus = document.activeElement;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      nameInput.focus();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAccModal() {
+      const modal = document.getElementById('accModal');
+      if (modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      if (state.lastAccFocus && typeof state.lastAccFocus.focus === 'function') {
+        state.lastAccFocus.focus();
+      }
+      state.lastAccFocus = null;
+    }
+
+    function renderAll() {
+      applyStaticI18n();
+      applySiteSettings();
+      populateBrandSelect();
+      renderBrands(document.getElementById('brandSearch').value);
+      renderIssues();
+      renderServices();
+      renderAccessoryFilters();
+      renderAccessories();
+      renderSteps();
+      renderFaqs();
+      updateSummary();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event bindings
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.getAttribute('data-lang');
+        if (nextLang !== state.lang) {
+          state.lang = nextLang;
+          try { localStorage.setItem('phoneLabLang', nextLang); } catch (e) {}
+          renderAll();
+        }
+      });
+    });
+
+    document.getElementById('brandSearch').addEventListener('input', e => renderBrands(e.target.value));
+    document.getElementById('selectedBrand').addEventListener('change', e => {
+      state.brand = e.target.value;
+      renderBrands(document.getElementById('brandSearch').value);
+      updateSummary();
+    });
+    document.getElementById('modelInput').addEventListener('input', e => { state.model = e.target.value.trim(); updateSummary(); });
+    document.getElementById('customerName').addEventListener('input', e => { state.name = e.target.value.trim(); updateSummary(); });
+    document.getElementById('customerPhone').addEventListener('input', e => { state.phone = e.target.value.trim(); updateSummary(); });
+    document.getElementById('customerPlace').addEventListener('input', e => { state.place = e.target.value.trim(); updateSummary(); });
+    document.getElementById('instaDiscount').addEventListener('change', e => { state.instaDiscount = e.target.checked; updateSummary(); });
+
+    // Track enquiry submissions & clicks into shared local store for admin.html
+    document.getElementById('waSubmitBtn').addEventListener('click', () => {
+      STORE.recordEnquiry({
+        type: 'repair_whatsapp',
+        lang: state.lang,
+        brand: state.brand,
+        model: state.model,
+        issues: getSelectedIssueLabels(),
+        serviceMode: SERVICE_MODES[state.modeId][state.lang],
+        branchId: state.modeId,
+        customerName: state.name,
+        customerPhone: state.phone,
+        place: state.place,
+        instaDiscount: state.instaDiscount,
+        targetNumber: getWaNumber()
+      });
+    });
+
+    document.querySelectorAll('[data-track-type]').forEach(el => {
+      el.addEventListener('click', () => {
+        const type = el.getAttribute('data-track-type');
+        STORE.recordEnquiry({
+          type,
+          lang: state.lang,
+          branchId: el.getAttribute('data-branch-id') || '',
+          targetNumber: type === 'call_click' ? getCallNumber() : (type === 'maps_click' || type === 'social_click' ? '' : getWaNumber())
+        });
+      });
+    });
+
+    // Also track any untagged Call links (top bar, hero CTA, bottom CTA)
+    document.querySelectorAll('a[href^="tel:"]:not([data-track-type])').forEach(a => {
+      a.addEventListener('click', () => {
+        STORE.recordEnquiry({
+          type: 'call_click',
+          lang: state.lang,
+          targetNumber: getCallNumber()
+        });
+      });
+    });
+
+    document.querySelectorAll('#serviceModes .mode-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#serviceModes .mode-card').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.modeId = btn.getAttribute('data-mode-id');
+        updateSummary();
+      });
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const msg = buildWhatsAppMessage();
+      STORE.recordEnquiry({
+        type: 'repair_copy',
+        lang: state.lang,
+        brand: state.brand,
+        model: state.model,
+        issues: getSelectedIssueLabels(),
+        serviceMode: SERVICE_MODES[state.modeId][state.lang],
+        branchId: state.modeId,
+        customerName: state.name,
+        customerPhone: state.phone,
+        place: state.place,
+        instaDiscount: state.instaDiscount
+      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => showToast(t('copiedToast'))).catch(() => fallbackCopy(msg));
+      } else {
+        fallbackCopy(msg);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(t('copiedToast'));
+      } catch (e) {
+        showToast(t('copyFailToast'));
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('openAddAccBtn').addEventListener('click', () => openAccModal(''));
+    document.getElementById('closeAccModalBtn').addEventListener('click', closeAccModal);
+    document.getElementById('cancelAccBtn').addEventListener('click', closeAccModal);
+    document.getElementById('accModal').addEventListener('click', e => {
+      if (e.target.id === 'accModal') closeAccModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeAccModal();
+        const menu = document.getElementById('mobileMenu');
+        if (!menu.classList.contains('hidden')) {
+          menu.classList.add('hidden');
+          document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    document.getElementById('toggleManageAccBtn').addEventListener('click', () => {
+      if (!state.accAdminEnabled) return;
+      state.accManageMode = !state.accManageMode;
+      renderAccessories();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('resetAccBtn').addEventListener('click', () => {
+      if (!window.confirm(t('accConfirmReset'))) return;
+      state.accessories = DEFAULT_ACCESSORIES.map(item => ({ ...item }));
+      saveAccessories();
+      STORE.logAdminAction('accessory_reset', 'Reset accessories catalog from quick editor', 'Accessories');
+      renderAccessories();
+      if (window.lucide) lucide.createIcons();
+      showToast(t('accResetToast'));
+    });
+
+    document.getElementById('accForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('accEditId').value.trim();
+      const name = document.getElementById('accNameInput').value.trim();
+      if (!name) return;
+      const category = document.getElementById('accCatInput').value;
+      const price = document.getElementById('accPriceInput').value.trim();
+      const description = document.getElementById('accDescInput').value.trim();
+      const inStock = document.getElementById('accStockInput').value === 'in';
+
+      if (editId) {
+        const idx = state.accessories.findIndex(a => a.id === editId);
+        if (idx >= 0) {
+          state.accessories[idx] = { ...state.accessories[idx], name, category, price, description, inStock };
+        }
+        STORE.logAdminAction('accessory_edit', `Edited accessory "${name}" from quick editor`, 'Accessories');
+        showToast(t('accUpdatedToast'));
+      } else {
+        state.accessories.unshift({
+          id: 'acc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name,
+          category,
+          price,
+          description,
+          inStock
+        });
+        STORE.logAdminAction('accessory_add', `Added accessory "${name}" from quick editor`, 'Accessories');
+        showToast(t('accAddedToast'));
+      }
+
+      saveAccessories();
+      closeAccModal();
+      renderAccessories();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      const isHidden = menu.classList.toggle('hidden');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+        document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Live cross-tab update when admin.html saves settings or accessories
+    window.addEventListener('storage', () => {
+      state.accessories = loadAccessories();
+      renderAll();
+    });
+
+    // Init
+    try {
+      const savedLang = localStorage.getItem('phoneLabLang');
+      if (savedLang === 'ml' || savedLang === 'en') state.lang = savedLang;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1' || params.get('manage') === '1') {
+        state.accAdminEnabled = true;
+      }
+    } catch (e) {}
+    renderAll();
+    if (state.accAdminEnabled) {
+      showToast(t('accAdminUnlockedToast'));
+    }
+  </script>
+</body>
+</html>

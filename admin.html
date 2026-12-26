@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Lab — Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="assets/store.js"></script>
+  <script src="assets/auth.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Noto Sans Malayalam', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif; }
+    .tab-btn.active,
+    .tab-btn.active:hover { background-color: #1d4ed8; color: #ffffff; box-shadow: 0 4px 12px -4px rgba(29, 78, 216, 0.45); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased min-h-screen">
+
+  <!-- Auth Gate (First-Time Setup / Email + Password Sign In / Google Authenticator 2FA) -->
+  <div id="authGate" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 sm:p-7 space-y-5 my-auto">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 id="authHeading" class="font-extrabold text-base text-slate-900">Phone Lab Admin</h1>
+            <p id="authSubheading" class="text-xs text-slate-500">Secure sign in</p>
+          </div>
+        </div>
+        <a href="index.html" class="text-[11px] font-semibold text-slate-500 hover:text-brand-700 whitespace-nowrap">← Website</a>
+      </div>
+
+      <!-- View 1: First-Time Account Setup -->
+      <form id="authSetupForm" class="hidden space-y-3.5 text-xs">
+        <div class="bg-brand-50 border border-brand-200 text-brand-950 rounded-xl p-3 leading-relaxed">
+          Create your local admin email &amp; password. Next step lets you link <strong>Google Authenticator</strong> (2FA).
+        </div>
+        <div>
+          <label for="setupEmail" class="block font-bold text-slate-700 mb-1">Admin Email</label>
+          <input id="setupEmail" type="email" required autocomplete="username" placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        </div>
+        <div>
+          <label for="setupPassword" class="block font-bold text-slate-700 mb-1">Password (min 8 characters)</label>
+          <input id="setupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Create a strong password"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        </div>
+        <div>
+          <label for="setupPasswordConfirm" class="block font-bold text-slate-700 mb-1">Confirm Password</label>
+          <input id="setupPasswordConfirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Repeat password"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        </div>
+        <p id="setupErr" class="hidden text-xs font-semibold text-rose-600"></p>
+        <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold py-2.5 rounded-xl transition">Create Admin Account</button>
+      </form>
+
+      <!-- View 2: Sign In (Step 1 — Email & Password) -->
+      <form id="authLoginForm" class="hidden space-y-3.5 text-xs">
+        <div>
+          <label for="loginEmail" class="block font-bold text-slate-700 mb-1">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="username" placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block font-bold text-slate-700 mb-1">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        </div>
+        <p id="loginErr" class="hidden text-xs font-semibold text-rose-600"></p>
+        <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold py-2.5 rounded-xl transition">Continue</button>
+      </form>
+
+      <!-- View 3: Sign In (Step 2 — Google Authenticator Code / Recovery Code) -->
+      <form id="authTotpForm" class="hidden space-y-3.5 text-xs">
+        <div id="totpHelperText" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 leading-relaxed">
+          Open <strong>Google Authenticator</strong> and enter the 6-digit code for <strong id="totpLoginEmail"></strong>.
+        </div>
+        <div>
+          <label for="totpLoginInput" class="block font-bold text-slate-700 mb-1" id="totpLoginLabel">6-Digit Authenticator Code</label>
+          <input id="totpLoginInput" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000"
+            class="w-full px-3.5 py-2.5 text-center text-lg font-mono tracking-[0.25em] border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        </div>
+        <p id="totpLoginErr" class="hidden text-xs font-semibold text-rose-600"></p>
+        <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold py-2.5 rounded-xl transition">Verify &amp; Sign In</button>
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" id="totpBackBtn" class="text-slate-500 hover:text-slate-800 font-semibold">← Back</button>
+          <button type="button" id="toggleRecoveryModeBtn" class="text-brand-700 hover:underline font-semibold">Use recovery code</button>
+        </div>
+      </form>
+
+      <!-- View 4: Enroll Google Authenticator (Shared right after setup) -->
+      <div id="authEnrollView" class="hidden space-y-3.5 text-xs">
+        <div class="bg-green-50 border border-green-200 text-green-900 rounded-xl p-3 leading-relaxed">
+          Account created! Now scan this QR code in <strong>Google Authenticator</strong> (or Authy / Microsoft Authenticator).
+        </div>
+        <div class="flex justify-center">
+          <div id="gateQrBox" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm inline-flex items-center justify-center min-w-[180px] min-h-[180px]"></div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Manual Setup Key</div>
+          <div class="flex items-center justify-between gap-2">
+            <code id="gateSecretText" class="text-[11px] font-mono font-bold text-slate-900 break-all"></code>
+            <button type="button" id="gateCopySecretBtn" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[10px] shrink-0">Copy</button>
+          </div>
+        </div>
+        <form id="gateEnrollForm" class="space-y-3">
+          <div>
+            <label for="gateEnrollCode" class="block font-bold text-slate-700 mb-1">Enter 6-Digit Code to Activate</label>
+            <input id="gateEnrollCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000"
+              class="w-full px-3.5 py-2 text-center text-base font-mono tracking-[0.25em] border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          </div>
+          <p id="gateEnrollErr" class="hidden text-xs font-semibold text-rose-600"></p>
+          <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2.5 rounded-xl transition">Enable Google Authenticator</button>
+        </form>
+        <button type="button" id="gateSkip2faBtn" class="w-full text-slate-500 hover:text-slate-800 font-semibold py-1">Skip for now (enable later in Backup &amp; Security)</button>
+      </div>
+
+      <!-- View 5: One-time Recovery Codes Display -->
+      <div id="authRecoveryView" class="hidden space-y-3.5 text-xs">
+        <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-xl p-3 leading-relaxed">
+          <strong>Save these 6 one-time recovery codes!</strong> If you ever lose access to Google Authenticator, use one to sign in.
+        </div>
+        <div id="gateRecoveryGrid" class="grid grid-cols-2 gap-2 font-mono font-bold text-center text-xs bg-slate-50 border border-slate-200 rounded-xl p-3"></div>
+        <div class="flex gap-2">
+          <button type="button" id="gateCopyRecoveryBtn" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2 rounded-xl">Copy Codes</button>
+          <button type="button" id="gateContinueAppBtn" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white font-bold py-2 rounded-xl">Open Dashboard</button>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-100 pt-3">
+        <strong>Notice:</strong> Local browser auth (PBKDF2-SHA256 + RFC 6238 TOTP). QR codes are generated locally — your 2FA secret never leaves this device. For server-enforced multi-device login, connect <strong>Supabase Auth</strong> or <strong>Firebase Auth</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div id="adminApp" class="hidden">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight truncate">
+          <div class="font-extrabold text-base sm:text-lg text-slate-900 truncate">Phone <span class="text-brand-700">Lab</span> <span class="text-slate-400 font-semibold text-sm">Admin</span></div>
+          <div class="text-[11px] text-slate-500 hidden sm:block">Enquiry Tracker · Catalog · Site Settings · Audit Log</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerAdminEmail" class="hidden md:inline-block text-[11px] font-semibold text-slate-500 max-w-[180px] truncate"></span>
+        <a href="index.html" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3 py-2 rounded-xl transition whitespace-nowrap">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span>View Site</span>
+        </a>
+        <button id="headerRefreshBtn" type="button" title="Refresh data" aria-label="Refresh data"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+        <button id="logoutBtn" type="button" title="Sign out" aria-label="Sign out"
+          class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition whitespace-nowrap">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- Local Mode Transparency Banner -->
+    <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="database" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+        <p class="leading-relaxed">
+          <strong>Local Browser Mode:</strong> Updates, enquiry tracking, and admin logs are saved in this browser's <code>localStorage</code> and instantly reflect on <strong>index.html</strong> on this device. Use <strong>Backup &amp; Settings</strong> to export/import JSON or CSV across devices.
+        </p>
+      </div>
+      <span id="lastUpdatedBadge" class="text-[11px] font-semibold text-amber-800 shrink-0 whitespace-nowrap">Synced locally</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Admin sections" class="flex flex-wrap gap-2 bg-white border border-slate-200 rounded-2xl p-2 shadow-sm">
+      <button type="button" data-tab="overview" class="tab-btn active inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+      </button>
+      <button type="button" data-tab="enquiries" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+        <i data-lucide="phone-incoming" class="w-4 h-4"></i> Enquiries &amp; Numbers <span id="tabEnqCount" class="ml-0.5 bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+      </button>
+      <button type="button" data-tab="accessories" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+        <i data-lucide="package" class="w-4 h-4"></i> Accessories
+      </button>
+      <button type="button" data-tab="settings" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+        <i data-lucide="store" class="w-4 h-4"></i> Site &amp; Branches
+      </button>
+      <button type="button" data-tab="logs" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+        <i data-lucide="history" class="w-4 h-4"></i> Admin Log <span id="tabLogCount" class="ml-0.5 bg-slate-200 text-slate-800 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+      </button>
+      <button type="button" data-tab="backup" class="tab-btn inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">
+        <i data-lucide="settings" class="w-4 h-4"></i> Backup &amp; Security
+      </button>
+    </nav>
+
+    <!-- TAB: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-6 gap-3.5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Total Enquiries</div>
+          <div id="kpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">All tracked actions</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Today</div>
+          <div id="kpiToday" class="text-2xl font-extrabold text-brand-700 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Logged today</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Repair Requests</div>
+          <div id="kpiRepairs" class="text-2xl font-extrabold text-green-700 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Form &amp; walk-in</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Call Clicks</div>
+          <div id="kpiCalls" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Phone taps</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Accessory Orders</div>
+          <div id="kpiOrders" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">WhatsApp enquiries</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Unique Numbers</div>
+          <div id="kpiPhones" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Saved customer phones</div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <h2 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-brand-700"></i> Breakdown by Action Type</h2>
+          <div id="chartTypes" class="space-y-2.5 text-xs"></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <h2 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2"><i data-lucide="smartphone" class="w-4 h-4 text-brand-700"></i> Top Brands Requested</h2>
+          <div id="chartBrands" class="space-y-2.5 text-xs"></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <h2 class="font-bold text-sm text-slate-900 mb-3 flex items-center gap-2"><i data-lucide="wrench" class="w-4 h-4 text-brand-700"></i> Top Issues Reported</h2>
+          <div id="chartIssues" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-sm text-slate-900">Recent Enquiries</h2>
+            <button type="button" data-goto-tab="enquiries" class="text-xs font-semibold text-brand-700 hover:underline">View all</button>
+          </div>
+          <div id="recentEnquiries" class="divide-y divide-slate-100 text-xs"></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-sm text-slate-900">Recent Admin Activity</h2>
+            <button type="button" data-goto-tab="logs" class="text-xs font-semibold text-brand-700 hover:underline">View all</button>
+          </div>
+          <div id="recentLogs" class="divide-y divide-slate-100 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: ENQUIRIES & NUMBERS -->
+    <section id="tab-enquiries" class="tab-panel space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-extrabold text-base text-slate-900">Enquiry &amp; Phone Number Tracker</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Automatically logs WhatsApp, Call, Maps, and Accessory clicks from the website — plus manual walk-in / call entries.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button id="openAddEnqBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Log Enquiry / Phone
+          </button>
+          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+          <button id="clearEnqBtn" type="button" class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear All
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm grid sm:grid-cols-4 gap-3">
+        <input id="enqSearch" type="text" placeholder="Search phone, name, brand, model..."
+          class="sm:col-span-2 px-3.5 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+        <select id="enqFilterType" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+          <option value="all">All Types</option>
+          <option value="repair_whatsapp">Repair Form (WhatsApp)</option>
+          <option value="repair_copy">Repair Form (Copied)</option>
+          <option value="branch_whatsapp">Branch WhatsApp</option>
+          <option value="accessory_order">Accessory Order</option>
+          <option value="call_click">Phone Call Click</option>
+          <option value="maps_click">Google Maps Click</option>
+          <option value="nav_whatsapp">Header/CTA WhatsApp</option>
+          <option value="walkin">Manual Walk-in / Call</option>
+        </select>
+        <select id="enqFilterStatus" class="px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white">
+          <option value="all">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Quoted">Quoted</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wide text-slate-500">
+              <tr>
+                <th class="px-4 py-3 font-bold">Date / Time</th>
+                <th class="px-4 py-3 font-bold">Type</th>
+                <th class="px-4 py-3 font-bold">Customer &amp; Phone</th>
+                <th class="px-4 py-3 font-bold">Device / Item Details</th>
+                <th class="px-4 py-3 font-bold">Amount</th>
+                <th class="px-4 py-3 font-bold">Status</th>
+                <th class="px-4 py-3 font-bold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="enqTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="enqEmpty" class="hidden py-12 text-center text-xs text-slate-500">
+          No enquiries recorded yet. Interactions on <strong>index.html</strong> (WhatsApp, Call, Maps, Repair form) will appear here automatically.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: ACCESSORIES -->
+    <section id="tab-accessories" class="tab-panel space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-extrabold text-base text-slate-900">Mobile Accessories Catalog</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Add, edit, translate (English + Malayalam), update pricing, or toggle stock status.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="resetAccDefaultsBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Defaults
+          </button>
+          <button id="openAddAccBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Accessory
+          </button>
+        </div>
+      </div>
+
+      <div id="adminAccGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB: SITE & BRANCHES -->
+    <section id="tab-settings" class="tab-panel space-y-5">
+      <form id="settingsForm" class="space-y-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="font-extrabold text-base text-slate-900">Business Contact &amp; Offers</h2>
+              <p class="text-xs text-slate-500">Changes saved here update phone numbers, WhatsApp links, social links, and hero text on <strong>index.html</strong>.</p>
+            </div>
+            <button type="submit" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i> Save All Changes
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+            <div>
+              <label for="setCallNumber" class="block font-bold text-slate-700 mb-1">Call Number (digits only)</label>
+              <input id="setCallNumber" type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="setWaNumber" class="block font-bold text-slate-700 mb-1">WhatsApp Number (with country code)</label>
+              <input id="setWaNumber" type="text" required placeholder="e.g. 919645650560" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="setWaDisplay" class="block font-bold text-slate-700 mb-1">WhatsApp Display Number</label>
+              <input id="setWaDisplay" type="text" required placeholder="e.g. 9645650560" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="setInstaHandle" class="block font-bold text-slate-700 mb-1">Instagram Handle (no @)</label>
+              <input id="setInstaHandle" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="setInstaUrl" class="block font-bold text-slate-700 mb-1">Instagram URL</label>
+              <input id="setInstaUrl" type="url" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="setFbUrl" class="block font-bold text-slate-700 mb-1">Facebook URL</label>
+              <input id="setFbUrl" type="url" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="setDiscount" class="block font-bold text-slate-700 mb-1">Instagram Discount %</label>
+              <input id="setDiscount" type="number" min="0" max="50" step="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="setWebsiteDisplay" class="block font-bold text-slate-700 mb-1">Website Domain Text (Footer)</label>
+              <input id="setWebsiteDisplay" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-1">
+              <label for="setHeroBadgeEn" class="block font-bold text-slate-700 mb-1">Hero Badge (English)</label>
+              <input id="setHeroBadgeEn" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="setHeroBadgeMl" class="block font-bold text-slate-700 mb-1">Hero Badge (Malayalam)</label>
+              <input id="setHeroBadgeMl" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+        </div>
+
+        <div id="branchEditors" class="grid lg:grid-cols-3 gap-4"></div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-5 py-3 rounded-xl shadow-sm transition">
+            <i data-lucide="save" class="w-4 h-4"></i> Save Site &amp; Branch Settings
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB: ADMIN LOG -->
+    <section id="tab-logs" class="tab-panel space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-extrabold text-base text-slate-900">Admin Activity &amp; Change Log</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Timestamped audit trail of edits, additions, deletes, settings saves, status updates, and backups.</p>
+        </div>
+        <button id="clearLogBtn" type="button" class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear Log
+        </button>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wide text-slate-500">
+              <tr>
+                <th class="px-4 py-3 font-bold">Date / Time</th>
+                <th class="px-4 py-3 font-bold">Section</th>
+                <th class="px-4 py-3 font-bold">Action</th>
+                <th class="px-4 py-3 font-bold">Details</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="logEmpty" class="hidden py-10 text-center text-xs text-slate-500">No admin changes logged yet.</div>
+      </div>
+    </section>
+
+    <!-- TAB: BACKUP & SECURITY -->
+    <section id="tab-backup" class="tab-panel space-y-5">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="hard-drive-download" class="w-4 h-4 text-brand-700"></i> Backup &amp; Restore Data</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">Export all settings, accessories, enquiry history, and admin logs as a JSON backup file. Import it on another phone/PC anytime.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportJsonBtn" type="button" class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON Backup
+            </button>
+            <label class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON Backup
+              <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+          </div>
+          <div class="pt-3 border-t border-slate-100">
+            <button id="resetAllBtn" type="button" class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-4 py-2 rounded-xl transition">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Reset All Local Data
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <h2 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-brand-700"></i> Admin Account &amp; Google Authenticator</h2>
+            <span id="sec2faBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 shrink-0">Not Enabled</span>
+          </div>
+          <div class="text-xs text-slate-600 space-y-1">
+            <div>Signed in as: <strong id="secAdminEmail" class="text-slate-900">—</strong></div>
+            <div id="secRecoveryInfo" class="text-[11px] text-slate-500"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="open2faSetupBtn" type="button" class="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> <span id="open2faSetupLabel">Enable Google Authenticator</span>
+            </button>
+            <button id="regenRecoveryBtn" type="button" class="hidden inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i> New Recovery Codes
+            </button>
+            <button id="disable2faBtn" type="button" class="hidden inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              Disable 2FA
+            </button>
+          </div>
+
+          <form id="changeCredsForm" class="pt-3 border-t border-slate-100 space-y-2.5 text-xs">
+            <div class="font-bold text-slate-800">Change Email / Password</div>
+            <input id="chgCurrentPass" type="password" required placeholder="Current password *" autocomplete="current-password"
+              class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            <div class="grid sm:grid-cols-2 gap-2">
+              <input id="chgNewEmail" type="email" placeholder="New email (optional)" autocomplete="username"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+              <input id="chgNewPass" type="password" minlength="8" placeholder="New password (min 8 chars)" autocomplete="new-password"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Update Credentials</button>
+              <button id="resetAuthBtn" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline">Reset local account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="bg-brand-50 border border-brand-200 rounded-2xl p-5 text-xs text-brand-950 space-y-1.5">
+        <h3 class="font-extrabold text-sm">Want Server-Enforced Login, 2FA &amp; Multi-Device Sync?</h3>
+        <p class="leading-relaxed">Because this site is currently static HTML on GitHub Pages, each visitor's browser stores its own <code>localStorage</code>. For production-grade security across all staff phones, connect <strong>Supabase Auth</strong> (built-in Email/Password + Google Authenticator TOTP MFA on the free tier) or <strong>Firebase Auth</strong> in <code>assets/auth.js</code> and <code>assets/store.js</code>.</p>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <!-- Modal: Configure Google Authenticator from inside dashboard -->
+  <div id="twoFaModal" role="dialog" aria-modal="true" aria-labelledby="twoFaModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0">
+        <h3 id="twoFaModalTitle" class="font-extrabold text-base text-slate-900">Set Up Google Authenticator</h3>
+        <button type="button" data-close-modal="twoFaModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalEnrollStep" class="p-5 space-y-3.5 text-xs">
+        <p class="text-slate-600 leading-relaxed">Scan this QR code with <strong>Google Authenticator</strong>, then enter the 6-digit code shown in the app to activate 2FA.</p>
+        <div class="flex justify-center">
+          <div id="modalQrBox" class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm inline-flex items-center justify-center min-w-[180px] min-h-[180px]"></div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">Manual Setup Key</div>
+          <div class="flex items-center justify-between gap-2">
+            <code id="modalSecretText" class="text-[11px] font-mono font-bold text-slate-900 break-all"></code>
+            <button type="button" id="modalCopySecretBtn" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[10px] shrink-0">Copy</button>
+          </div>
+        </div>
+        <form id="modalEnrollForm" class="space-y-3">
+          <input id="modalEnrollCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000"
+            class="w-full px-3.5 py-2 text-center text-base font-mono tracking-[0.25em] border border-slate-300 rounded-xl" />
+          <p id="modalEnrollErr" class="hidden text-xs font-semibold text-rose-600"></p>
+          <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2.5 rounded-xl transition">Verify &amp; Enable 2FA</button>
+        </form>
+      </div>
+      <div id="modalRecoveryStep" class="hidden p-5 space-y-3.5 text-xs">
+        <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-xl p-3 leading-relaxed">
+          <strong>Save these 6 one-time recovery codes!</strong> Each code works once if you lose your authenticator app.
+        </div>
+        <div id="modalRecoveryGrid" class="grid grid-cols-2 gap-2 font-mono font-bold text-center bg-slate-50 border border-slate-200 rounded-xl p-3"></div>
+        <div class="flex gap-2">
+          <button type="button" id="modalCopyRecoveryBtn" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2 rounded-xl">Copy Codes</button>
+          <button type="button" data-close-modal="twoFaModal" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white font-bold py-2 rounded-xl">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Accessory (Bilingual) -->
+  <div id="accModal" role="dialog" aria-modal="true" aria-labelledby="accModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0">
+        <h3 id="accModalTitle" class="font-extrabold text-base text-slate-900">Add Accessory</h3>
+        <button type="button" data-close-modal="accModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="accForm" class="p-5 space-y-3.5 text-xs">
+        <input type="hidden" id="accEditId" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accNameEn" class="block font-bold text-slate-700 mb-1">Name (English) *</label>
+            <input id="accNameEn" type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="accNameMl" class="block font-bold text-slate-700 mb-1">Name (Malayalam)</label>
+            <input id="accNameMl" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label for="accCat" class="block font-bold text-slate-700 mb-1">Category</label>
+            <select id="accCat" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"></select>
+          </div>
+          <div>
+            <label for="accPrice" class="block font-bold text-slate-700 mb-1">Price ₹ (Optional)</label>
+            <input id="accPrice" type="number" min="0" step="1" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="accStock" class="block font-bold text-slate-700 mb-1">Availability</label>
+            <select id="accStock" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <option value="in">In Stock</option>
+              <option value="out">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="accDescEn" class="block font-bold text-slate-700 mb-1">Description (English)</label>
+          <textarea id="accDescEn" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl resize-none"></textarea>
+        </div>
+        <div>
+          <label for="accDescMl" class="block font-bold text-slate-700 mb-1">Description (Malayalam)</label>
+          <textarea id="accDescMl" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl resize-none"></textarea>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="accModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Accessory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Manual Enquiry / Phone Log -->
+  <div id="enqModal" role="dialog" aria-modal="true" aria-labelledby="enqModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0">
+        <h3 id="enqModalTitle" class="font-extrabold text-base text-slate-900">Log Walk-in / Phone Enquiry</h3>
+        <button type="button" data-close-modal="enqModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="enqForm" class="p-5 space-y-3.5 text-xs">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="enqCustName" class="block font-bold text-slate-700 mb-1">Customer Name</label>
+            <input id="enqCustName" type="text" placeholder="e.g. Rahul" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="enqCustPhone" class="block font-bold text-slate-700 mb-1">Customer Phone *</label>
+            <input id="enqCustPhone" type="tel" required placeholder="e.g. 9876543210" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="enqBrand" class="block font-bold text-slate-700 mb-1">Brand</label>
+            <input id="enqBrand" type="text" placeholder="e.g. Apple, Samsung" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="enqModel" class="block font-bold text-slate-700 mb-1">Model</label>
+            <input id="enqModel" type="text" placeholder="e.g. iPhone 13" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="enqIssues" class="block font-bold text-slate-700 mb-1">Issue / Request</label>
+            <input id="enqIssues" type="text" placeholder="e.g. Display replacement" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="enqPlace" class="block font-bold text-slate-700 mb-1">Area / Branch</label>
+            <input id="enqPlace" type="text" placeholder="e.g. Kumarakodi, Pallana" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label for="enqAmount" class="block font-bold text-slate-700 mb-1">Quoted / Final ₹</label>
+            <input id="enqAmount" type="number" min="0" step="1" placeholder="e.g. 2500" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label for="enqStatus" class="block font-bold text-slate-700 mb-1">Status</label>
+            <select id="enqStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <option value="New">New</option>
+              <option value="Quoted">Quoted</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="enqNotes" class="block font-bold text-slate-700 mb-1">Notes</label>
+          <textarea id="enqNotes" rows="2" placeholder="Optional repair notes or follow-up details" class="w-full px-3 py-2 border border-slate-300 rounded-xl resize-none"></textarea>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="enqModal" class="px-4 py-2 font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2 font-bold text-white bg-brand-700 hover:bg-brand-800 rounded-xl">Save Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+    <span id="toastText">Saved!</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const S = window.PhoneLabStore;
+      const esc = S.escapeHtml;
+
+      const TYPE_LABELS = {
+        repair_whatsapp: 'Repair Form (WA)',
+        repair_copy: 'Repair Form (Copy)',
+        branch_whatsapp: 'Branch WhatsApp',
+        accessory_order: 'Accessory Order',
+        call_click: 'Phone Call Click',
+        maps_click: 'Google Maps Click',
+        nav_whatsapp: 'Header / CTA WA',
+        social_click: 'Social Click',
+        walkin: 'Walk-in / Manual'
+      };
+
+      const STATUS_OPTIONS = ['New', 'Quoted', 'In Progress', 'Completed', 'Cancelled'];
+      const STATUS_STYLES = {
+        New: 'bg-sky-50 text-sky-700 border-sky-200',
+        Quoted: 'bg-amber-50 text-amber-800 border-amber-200',
+        'In Progress': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        Completed: 'bg-green-50 text-green-700 border-green-200',
+        Cancelled: 'bg-rose-50 text-rose-700 border-rose-200'
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__admToast);
+        window.__admToast = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function fmtDate(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          return iso || '';
+        }
+      }
+
+      function isToday(iso) {
+        const d = new Date(iso);
+        const now = new Date();
+        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (!m || m.classList.contains('hidden')) return;
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function renderBarList(elId, entries, emptyText) {
+        const el = document.getElementById(elId);
+        if (!entries.length) {
+          el.innerHTML = `<p class="text-slate-400 py-4 text-center">${esc(emptyText)}</p>`;
+          return;
+        }
+        const max = entries[0][1] || 1;
+        el.innerHTML = entries.slice(0, 6).map(([label, count]) => {
+          const pct = Math.max(8, Math.round((count / max) * 100));
+          return `
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium text-slate-700 truncate pr-2">${esc(label)}</span>
+                <span class="font-bold text-slate-900 shrink-0">${count}</span>
+              </div>
+              <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function tally(list, keyFn) {
+        const map = {};
+        list.forEach(item => {
+          const vals = keyFn(item);
+          const arr = Array.isArray(vals) ? vals : [vals];
+          arr.forEach(v => {
+            const clean = String(v || '').trim();
+            if (!clean) return;
+            map[clean] = (map[clean] || 0) + 1;
+          });
+        });
+        return Object.entries(map).sort((a, b) => b[1] - a[1]);
+      }
+
+      function renderOverview() {
+        const enquiries = S.getEnquiries();
+        const logs = S.getAdminLog();
+
+        document.getElementById('tabEnqCount').textContent = enquiries.length;
+        document.getElementById('tabLogCount').textContent = logs.length;
+
+        const todayCount = enquiries.filter(e => isToday(e.timestamp)).length;
+        const repairCount = enquiries.filter(e => ['repair_whatsapp', 'repair_copy', 'walkin'].includes(e.type)).length;
+        const callCount = enquiries.filter(e => e.type === 'call_click').length;
+        const orderCount = enquiries.filter(e => e.type === 'accessory_order').length;
+        const uniquePhones = new Set(
+          enquiries.map(e => S.sanitizeDigits(e.customerPhone)).filter(p => p.length >= 6)
+        ).size;
+
+        document.getElementById('kpiTotal').textContent = enquiries.length;
+        document.getElementById('kpiToday').textContent = todayCount;
+        document.getElementById('kpiRepairs').textContent = repairCount;
+        document.getElementById('kpiCalls').textContent = callCount;
+        document.getElementById('kpiOrders').textContent = orderCount;
+        document.getElementById('kpiPhones').textContent = uniquePhones;
+
+        renderBarList('chartTypes', tally(enquiries, e => TYPE_LABELS[e.type] || e.type), 'No tracked actions yet');
+        renderBarList('chartBrands', tally(enquiries, e => e.brand), 'No brand requests yet');
+        renderBarList('chartIssues', tally(enquiries, e => e.issues), 'No issues reported yet');
+
+        const recentEnq = document.getElementById('recentEnquiries');
+        if (!enquiries.length) {
+          recentEnq.innerHTML = '<p class="text-slate-400 py-6 text-center">No enquiries logged yet.</p>';
+        } else {
+          recentEnq.innerHTML = enquiries.slice(0, 5).map(e => `
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-800 truncate">${esc(TYPE_LABELS[e.type] || e.type)}${e.brand || e.accessoryName ? ' · ' + esc(e.accessoryName || (e.brand + (e.model ? ' ' + e.model : ''))) : ''}</div>
+                <div class="text-[11px] text-slate-500 truncate">${esc(e.customerPhone || e.customerName || e.place || e.targetNumber || 'Anonymous click')} · ${fmtDate(e.timestamp)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${STATUS_STYLES[e.status] || 'bg-slate-100 text-slate-700 border-slate-200'}">${esc(e.status)}</span>
+            </div>
+          `).join('');
+        }
+
+        const recentLog = document.getElementById('recentLogs');
+        if (!logs.length) {
+          recentLog.innerHTML = '<p class="text-slate-400 py-6 text-center">No admin activity yet.</p>';
+        } else {
+          recentLog.innerHTML = logs.slice(0, 5).map(l => `
+            <div class="py-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-800">${esc(l.section)}</span>
+                <span class="text-[11px] text-slate-400">${fmtDate(l.timestamp)}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${esc(l.details)}</div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderEnquiries() {
+        const all = S.getEnquiries();
+        const q = document.getElementById('enqSearch').value.trim().toLowerCase();
+        const typeF = document.getElementById('enqFilterType').value;
+        const statusF = document.getElementById('enqFilterStatus').value;
+
+        const filtered = all.filter(e => {
+          if (typeF !== 'all' && e.type !== typeF) return false;
+          if (statusF !== 'all' && e.status !== statusF) return false;
+          if (q) {
+            const hay = [
+              e.customerName, e.customerPhone, e.place, e.brand, e.model,
+              (e.issues || []).join(' '), e.accessoryName, e.notes, e.targetNumber, TYPE_LABELS[e.type]
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('enqTableBody');
+        const empty = document.getElementById('enqEmpty');
+
+        if (!filtered.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = filtered.map(e => {
+          const detailParts = [];
+          if (e.brand || e.model) detailParts.push(`<strong>${esc([e.brand, e.model].filter(Boolean).join(' '))}</strong>`);
+          if (e.issues && e.issues.length) detailParts.push(esc(e.issues.join(', ')));
+          if (e.accessoryName) detailParts.push(`Item: <strong>${esc(e.accessoryName)}</strong>`);
+          if (e.serviceMode) detailParts.push(esc(e.serviceMode));
+          if (e.instaDiscount) detailParts.push('<span class="text-green-700 font-semibold">5% IG Offer</span>');
+          if (e.notes) detailParts.push(`<span class="text-slate-500">Note: ${esc(e.notes)}</span>`);
+
+          const custLine = e.customerPhone
+            ? `<a href="tel:${esc(e.customerPhone)}" class="font-bold text-brand-700 hover:underline">${esc(e.customerPhone)}</a>`
+            : `<span class="text-slate-400">No phone entered</span>`;
+
+          const statusSel = STATUS_OPTIONS.map(st => `<option value="${st}" ${e.status === st ? 'selected' : ''}>${st}</option>`).join('');
+
+          return `
+            <tr class="hover:bg-slate-50/70">
+              <td class="px-4 py-3 whitespace-nowrap text-slate-600">${fmtDate(e.timestamp)}<div class="text-[10px] text-slate-400 uppercase">${esc(e.source)} · ${esc(e.lang)}</div></td>
+              <td class="px-4 py-3 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-lg bg-slate-100 text-slate-800 font-semibold text-[11px]">${esc(TYPE_LABELS[e.type] || e.type)}</span>${e.targetNumber ? `<div class="text-[10px] text-slate-400 mt-0.5">To: ${esc(e.targetNumber)}</div>` : ''}</td>
+              <td class="px-4 py-3"><div class="font-semibold text-slate-900">${esc(e.customerName || '—')}</div><div>${custLine}</div>${e.place ? `<div class="text-[11px] text-slate-500">${esc(e.place)}</div>` : ''}</td>
+              <td class="px-4 py-3 max-w-xs leading-relaxed text-slate-700">${detailParts.join('<br/>') || '<span class="text-slate-400">—</span>'}</td>
+              <td class="px-4 py-3 whitespace-nowrap font-bold text-slate-900">${e.estimatedAmount ? '₹' + esc(e.estimatedAmount) : '—'}</td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <select data-enq-status="${esc(e.id)}" class="px-2 py-1 rounded-lg border text-[11px] font-bold ${STATUS_STYLES[e.status] || 'bg-white border-slate-300'}">${statusSel}</select>
+              </td>
+              <td class="px-4 py-3 text-right whitespace-nowrap">
+                <button type="button" data-enq-del="${esc(e.id)}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Delete enquiry" aria-label="Delete enquiry">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('select[data-enq-status]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const id = sel.dataset.enqStatus;
+            const nextStatus = sel.value;
+            const updated = S.updateEnquiry(id, { status: nextStatus });
+            if (updated) {
+              S.logAdminAction('enquiry_status', `Updated status to "${nextStatus}" for ${updated.customerPhone || updated.customerName || updated.type}`, 'Enquiries');
+              renderAll();
+              showToast('Status updated');
+            }
+          });
+        });
+
+        tbody.querySelectorAll('button[data-enq-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!window.confirm('Delete this enquiry record?')) return;
+            S.deleteEnquiry(btn.dataset.enqDel);
+            renderAll();
+            showToast('Enquiry deleted');
+          });
+        });
+      }
+
+      function renderAccessories() {
+        const list = S.getAccessories();
+        const grid = document.getElementById('adminAccGrid');
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-xs text-slate-500">No accessories added yet.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(item => {
+          const cat = S.ACC_CATEGORIES.find(c => c.id === item.category) || S.ACC_CATEGORIES[S.ACC_CATEGORIES.length - 1];
+          const inStock = item.inStock !== false;
+          return `
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">${esc(cat.en)}</span>
+                  <button type="button" data-acc-stock="${esc(item.id)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${inStock ? 'bg-green-50 text-green-700 border-green-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
+                    ${inStock ? 'In Stock' : 'Out of Stock'}
+                  </button>
+                </div>
+                <div class="font-bold text-sm text-slate-900">${esc(item.name)}</div>
+                ${item.nameMl ? `<div class="text-xs text-slate-600 mt-0.5">${esc(item.nameMl)}</div>` : ''}
+                ${item.description ? `<p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">${esc(item.description)}</p>` : ''}
+                <div class="text-sm font-extrabold text-slate-900 mt-2">${item.price ? '₹' + esc(item.price) : '<span class="text-xs font-semibold text-brand-700">Ask on WhatsApp</span>'}</div>
+              </div>
+              <div class="flex gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-acc-edit="${esc(item.id)}" class="flex-1 inline-flex items-center justify-center gap-1 bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold py-2 rounded-xl transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                </button>
+                <button type="button" data-acc-del="${esc(item.id)}" class="flex-1 inline-flex items-center justify-center gap-1 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold py-2 rounded-xl transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('button[data-acc-edit]').forEach(btn => {
+          btn.addEventListener('click', () => openAccEditor(btn.dataset.accEdit));
+        });
+        grid.querySelectorAll('button[data-acc-stock]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const items = S.getAccessories();
+            const target = items.find(i => i.id === btn.dataset.accStock);
+            if (!target) return;
+            target.inStock = target.inStock === false;
+            S.saveAccessories(items);
+            S.logAdminAction('accessory_stock', `Set "${target.name}" to ${target.inStock ? 'In Stock' : 'Out of Stock'}`, 'Accessories');
+            renderAll();
+            showToast('Stock status updated');
+          });
+        });
+        grid.querySelectorAll('button[data-acc-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const items = S.getAccessories();
+            const target = items.find(i => i.id === btn.dataset.accDel);
+            if (!target || !window.confirm(`Delete "${target.name}"?`)) return;
+            S.saveAccessories(items.filter(i => i.id !== target.id));
+            S.logAdminAction('accessory_delete', `Deleted accessory "${target.name}"`, 'Accessories');
+            renderAll();
+            showToast('Accessory deleted');
+          });
+        });
+      }
+
+      function populateAccCatSelect() {
+        const sel = document.getElementById('accCat');
+        sel.innerHTML = S.ACC_CATEGORIES.filter(c => c.id !== 'all')
+          .map(c => `<option value="${c.id}">${esc(c.en)} / ${esc(c.ml)}</option>`).join('');
+      }
+
+      function openAccEditor(editId) {
+        populateAccCatSelect();
+        document.getElementById('accEditId').value = editId || '';
+        if (editId) {
+          const item = S.getAccessories().find(a => a.id === editId);
+          if (!item) return;
+          document.getElementById('accModalTitle').textContent = 'Edit Accessory';
+          document.getElementById('accNameEn').value = item.name || '';
+          document.getElementById('accNameMl').value = item.nameMl || '';
+          document.getElementById('accCat').value = item.category || 'other';
+          document.getElementById('accPrice').value = item.price !== undefined && item.price !== null ? item.price : '';
+          document.getElementById('accStock').value = item.inStock !== false ? 'in' : 'out';
+          document.getElementById('accDescEn').value = item.description || '';
+          document.getElementById('accDescMl').value = item.descriptionMl || '';
+        } else {
+          document.getElementById('accModalTitle').textContent = 'Add Accessory';
+          document.getElementById('accForm').reset();
+          document.getElementById('accEditId').value = '';
+        }
+        openModal('accModal');
+        document.getElementById('accNameEn').focus();
+      }
+
+      function renderSettings() {
+        const st = S.getSettings();
+        document.getElementById('setCallNumber').value = st.callNumber || '';
+        document.getElementById('setWaNumber').value = st.whatsappNumber || '';
+        document.getElementById('setWaDisplay').value = st.whatsappDisplay || '';
+        document.getElementById('setInstaHandle').value = st.instagramHandle || '';
+        document.getElementById('setInstaUrl').value = st.instagramUrl || '';
+        document.getElementById('setFbUrl').value = st.facebookUrl || '';
+        document.getElementById('setDiscount').value = st.discountPercent !== undefined ? st.discountPercent : 5;
+        document.getElementById('setWebsiteDisplay').value = st.websiteDisplay || '';
+        document.getElementById('setHeroBadgeEn').value = st.heroBadgeEn || '';
+        document.getElementById('setHeroBadgeMl').value = st.heroBadgeMl || '';
+
+        const wrap = document.getElementById('branchEditors');
+        wrap.innerHTML = (st.branches || []).map((b, idx) => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5 text-xs" data-branch-id="${esc(b.id)}">
+            <div class="font-extrabold text-sm text-brand-700">Branch ${idx + 1}: ${esc(b.badgeEn)}</div>
+            <div><label class="block font-semibold text-slate-600 mb-0.5">Title (EN)</label><input data-bf="titleEn" type="text" value="${esc(b.titleEn)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+            <div><label class="block font-semibold text-slate-600 mb-0.5">Title (ML)</label><input data-bf="titleMl" type="text" value="${esc(b.titleMl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+            <div><label class="block font-semibold text-slate-600 mb-0.5">Address (EN)</label><input data-bf="addrEn" type="text" value="${esc(b.addrEn)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+            <div><label class="block font-semibold text-slate-600 mb-0.5">Address (ML)</label><input data-bf="addrMl" type="text" value="${esc(b.addrMl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+            <div><label class="block font-semibold text-slate-600 mb-0.5">Timings (EN)</label><input data-bf="hoursEn" type="text" value="${esc(b.hoursEn)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+            <div><label class="block font-semibold text-slate-600 mb-0.5">Timings (ML)</label><input data-bf="hoursMl" type="text" value="${esc(b.hoursMl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+            <div><label class="block font-semibold text-slate-600 mb-0.5">Google Maps URL</label><input data-bf="mapUrl" type="url" value="${esc(b.mapUrl)}" class="w-full px-3 py-1.5 border border-slate-300 rounded-lg" /></div>
+          </div>
+        `).join('');
+      }
+
+      function renderLogs() {
+        const logs = S.getAdminLog();
+        const tbody = document.getElementById('logTableBody');
+        const empty = document.getElementById('logEmpty');
+        if (!logs.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        tbody.innerHTML = logs.map(l => `
+          <tr class="hover:bg-slate-50/70">
+            <td class="px-4 py-3 whitespace-nowrap text-slate-600">${fmtDate(l.timestamp)}</td>
+            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-lg bg-brand-50 text-brand-700 font-bold text-[11px]">${esc(l.section)}</span></td>
+            <td class="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-slate-500">${esc(l.action)}</td>
+            <td class="px-4 py-3 text-slate-800">${esc(l.details)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderSecurityStatus() {
+        const A = window.PhoneLabAuth;
+        const info = A.getAccountInfo();
+        if (!info) return;
+        document.getElementById('headerAdminEmail').textContent = info.email;
+        document.getElementById('secAdminEmail').textContent = info.email;
+        const badge = document.getElementById('sec2faBadge');
+        const btnLabel = document.getElementById('open2faSetupLabel');
+        const regenBtn = document.getElementById('regenRecoveryBtn');
+        const disableBtn = document.getElementById('disable2faBtn');
+        const recInfo = document.getElementById('secRecoveryInfo');
+
+        if (info.totpEnabled) {
+          badge.textContent = '2FA Enabled';
+          badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200 shrink-0';
+          btnLabel.textContent = 'Re-configure Authenticator';
+          regenBtn.classList.remove('hidden');
+          disableBtn.classList.remove('hidden');
+          recInfo.textContent = `${info.remainingRecovery} unused recovery code(s) remaining.`;
+        } else {
+          badge.textContent = 'Not Enabled';
+          badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0';
+          btnLabel.textContent = 'Enable Google Authenticator';
+          regenBtn.classList.add('hidden');
+          disableBtn.classList.add('hidden');
+          recInfo.textContent = 'Recommended: enable Google Authenticator for 2-step login.';
+        }
+      }
+
+      function renderAll() {
+        renderOverview();
+        renderEnquiries();
+        renderAccessories();
+        renderLogs();
+        renderSecurityStatus();
+        document.getElementById('lastUpdatedBadge').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // Bindings
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-goto-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab));
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      ['accModal', 'enqModal', 'twoFaModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) closeModal(id);
+        });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeModal('accModal');
+          closeModal('enqModal');
+          closeModal('twoFaModal');
+        }
+      });
+
+      document.getElementById('headerRefreshBtn').addEventListener('click', () => {
+        renderSettings();
+        renderAll();
+        showToast('Refreshed');
+      });
+
+      document.getElementById('enqSearch').addEventListener('input', renderEnquiries);
+      document.getElementById('enqFilterType').addEventListener('change', renderEnquiries);
+      document.getElementById('enqFilterStatus').addEventListener('change', renderEnquiries);
+
+      document.getElementById('openAddEnqBtn').addEventListener('click', () => {
+        document.getElementById('enqForm').reset();
+        openModal('enqModal');
+        document.getElementById('enqCustPhone').focus();
+      });
+
+      document.getElementById('enqForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const phone = document.getElementById('enqCustPhone').value.trim();
+        if (!phone) return;
+        const name = document.getElementById('enqCustName').value.trim();
+        const brand = document.getElementById('enqBrand').value.trim();
+        const model = document.getElementById('enqModel').value.trim();
+        const issues = document.getElementById('enqIssues').value.trim();
+        const place = document.getElementById('enqPlace').value.trim();
+        const amount = document.getElementById('enqAmount').value.trim();
+        const status = document.getElementById('enqStatus').value;
+        const notes = document.getElementById('enqNotes').value.trim();
+
+        S.recordEnquiry({
+          source: 'manual',
+          type: 'walkin',
+          status,
+          lang: 'en',
+          customerName: name,
+          customerPhone: phone,
+          place,
+          brand,
+          model,
+          issues: issues ? issues.split(',').map(s => s.trim()).filter(Boolean) : [],
+          estimatedAmount: amount,
+          notes
+        });
+        S.logAdminAction('enquiry_add', `Logged enquiry for ${phone}${brand ? ' (' + brand + (model ? ' ' + model : '') + ')' : ''}`, 'Enquiries');
+        closeModal('enqModal');
+        renderAll();
+        showToast('Enquiry logged');
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = S.getEnquiries();
+        if (!rows.length) return showToast('No enquiries to export');
+        const csv = S.buildEnquiriesCsv(rows);
+        downloadFile('phonelab-enquiries.csv', csv, 'text/csv;charset=utf-8');
+        S.logAdminAction('export_csv', `Exported ${rows.length} enquiry record(s) to CSV`, 'Backup');
+        renderAll();
+        showToast('CSV exported');
+      });
+
+      document.getElementById('clearEnqBtn').addEventListener('click', () => {
+        if (!S.getEnquiries().length) return;
+        if (!window.confirm('Clear ALL tracked enquiries and phone logs from this browser?')) return;
+        S.clearEnquiries();
+        renderAll();
+        showToast('Enquiries cleared');
+      });
+
+      document.getElementById('openAddAccBtn').addEventListener('click', () => openAccEditor(''));
+      document.getElementById('resetAccDefaultsBtn').addEventListener('click', () => {
+        if (!window.confirm('Reset accessories back to the 5 default bilingual items?')) return;
+        S.saveAccessories(JSON.parse(JSON.stringify(S.DEFAULT_ACCESSORIES)));
+        S.logAdminAction('accessory_reset', 'Reset accessories catalog to defaults', 'Accessories');
+        renderAll();
+        showToast('Default accessories restored');
+      });
+
+      document.getElementById('accForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const editId = document.getElementById('accEditId').value.trim();
+        const name = document.getElementById('accNameEn').value.trim();
+        if (!name) return;
+        const itemData = {
+          name,
+          nameMl: document.getElementById('accNameMl').value.trim(),
+          category: document.getElementById('accCat').value,
+          price: document.getElementById('accPrice').value.trim(),
+          inStock: document.getElementById('accStock').value === 'in',
+          description: document.getElementById('accDescEn').value.trim(),
+          descriptionMl: document.getElementById('accDescMl').value.trim()
+        };
+
+        const list = S.getAccessories();
+        if (editId) {
+          const idx = list.findIndex(a => a.id === editId);
+          if (idx >= 0) list[idx] = Object.assign({}, list[idx], itemData);
+          S.saveAccessories(list);
+          S.logAdminAction('accessory_edit', `Edited accessory "${name}"`, 'Accessories');
+          showToast('Accessory updated');
+        } else {
+          list.unshift(Object.assign({ id: S.makeId('acc') }, itemData));
+          S.saveAccessories(list);
+          S.logAdminAction('accessory_add', `Added accessory "${name}"`, 'Accessories');
+          showToast('Accessory added');
+        }
+        closeModal('accModal');
+        renderAll();
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const current = S.getSettings();
+        const next = Object.assign({}, current, {
+          callNumber: S.sanitizeDigits(document.getElementById('setCallNumber').value) || current.callNumber,
+          whatsappNumber: S.sanitizeDigits(document.getElementById('setWaNumber').value) || current.whatsappNumber,
+          whatsappDisplay: S.sanitizeDigits(document.getElementById('setWaDisplay').value) || current.whatsappDisplay,
+          instagramHandle: document.getElementById('setInstaHandle').value.trim().replace(/^@/, '') || current.instagramHandle,
+          instagramUrl: document.getElementById('setInstaUrl').value.trim() || current.instagramUrl,
+          facebookUrl: document.getElementById('setFbUrl').value.trim() || current.facebookUrl,
+          discountPercent: Number(document.getElementById('setDiscount').value) || 0,
+          websiteDisplay: document.getElementById('setWebsiteDisplay').value.trim(),
+          heroBadgeEn: document.getElementById('setHeroBadgeEn').value.trim() || current.heroBadgeEn,
+          heroBadgeMl: document.getElementById('setHeroBadgeMl').value.trim() || current.heroBadgeMl
+        });
+
+        next.branches = current.branches.map(b => {
+          const card = document.querySelector(`[data-branch-id="${b.id}"]`);
+          if (!card) return b;
+          const updated = Object.assign({}, b);
+          card.querySelectorAll('[data-bf]').forEach(inp => {
+            updated[inp.dataset.bf] = inp.value.trim();
+          });
+          return updated;
+        });
+
+        S.saveSettings(next);
+        renderAll();
+        showToast('Site & branch settings saved');
+      });
+
+      document.getElementById('clearLogBtn').addEventListener('click', () => {
+        if (!window.confirm('Clear the admin activity log?')) return;
+        S.clearAdminLog();
+        renderAll();
+        showToast('Admin log cleared');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const data = S.exportAllData();
+        downloadFile('phonelab-backup.json', JSON.stringify(data, null, 2), 'application/json');
+        S.logAdminAction('backup_export', 'Exported full JSON backup', 'Backup');
+        renderAll();
+        showToast('Backup exported');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            S.importAllData(parsed);
+            renderSettings();
+            renderAll();
+            showToast('Backup imported successfully');
+          } catch (err) {
+            window.alert('Could not import backup: ' + err.message);
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        if (!window.confirm('Reset ALL settings, accessories, enquiries, and admin logs in this browser?')) return;
+        S.resetAllData();
+        renderSettings();
+        renderAll();
+        showToast('All local data reset');
+      });
+
+      // Auth: Email + Password + Google Authenticator (TOTP)
+      const A = window.PhoneLabAuth;
+      let pendingEnrollSecret = '';
+      let pendingRecoveryCodes = [];
+      let loginRecoveryMode = false;
+
+      function renderLocalQr(containerId, otpUri) {
+        const box = document.getElementById(containerId);
+        box.innerHTML = '';
+        if (typeof window.QRCode === 'function') {
+          new window.QRCode(box, {
+            text: otpUri,
+            width: 176,
+            height: 176,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel.M
+          });
+        } else {
+          box.innerHTML = '<div class="text-center text-[11px] text-slate-500 p-2">QR library offline — enter the Manual Setup Key below in Google Authenticator.</div>';
+        }
+      }
+
+      function showAuthView(viewId, heading, subheading) {
+        ['authSetupForm', 'authLoginForm', 'authTotpForm', 'authEnrollView', 'authRecoveryView'].forEach(id => {
+          document.getElementById(id).classList.toggle('hidden', id !== viewId);
+        });
+        document.getElementById('authHeading').textContent = heading || 'Phone Lab Admin';
+        document.getElementById('authSubheading').textContent = subheading || 'Secure sign in';
+        document.getElementById('authGate').classList.remove('hidden');
+        document.getElementById('authGate').classList.add('flex');
+        document.getElementById('adminApp').classList.add('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function unlockDashboard() {
+        document.getElementById('authGate').classList.add('hidden');
+        document.getElementById('authGate').classList.remove('flex');
+        document.getElementById('adminApp').classList.remove('hidden');
+        renderSettings();
+        renderAll();
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => {});
+        }
+      }
+
+      function renderRecoveryGrid(gridId, codes) {
+        document.getElementById(gridId).innerHTML = codes
+          .map(c => `<div class="bg-white border border-slate-200 rounded-lg py-1.5 px-2 text-slate-900">${esc(c)}</div>`)
+          .join('');
+      }
+
+      function initAuthGate() {
+        if (!A.isConfigured()) {
+          showAuthView('authSetupForm', 'Set Up Admin Login', 'First-time configuration');
+        } else if (A.isAuthenticated()) {
+          unlockDashboard();
+        } else {
+          showAuthView('authLoginForm', 'Phone Lab Admin', 'Sign in with email & password');
+        }
+      }
+
+      // First-time account setup
+      document.getElementById('authSetupForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = document.getElementById('setupErr');
+        err.classList.add('hidden');
+        const email = document.getElementById('setupEmail').value.trim();
+        const pass = document.getElementById('setupPassword').value;
+        const confirm = document.getElementById('setupPasswordConfirm').value;
+        if (pass !== confirm) {
+          err.textContent = 'Passwords do not match.';
+          err.classList.remove('hidden');
+          return;
+        }
+        try {
+          const info = await A.setupAccount(email, pass);
+          S.logAdminAction('auth_setup', `Configured admin account (${info.email})`, 'Security');
+          pendingEnrollSecret = A.generateTotpSecret();
+          document.getElementById('gateSecretText').textContent = A.formatSecretGroups(pendingEnrollSecret);
+          renderLocalQr('gateQrBox', A.buildOtpAuthUri(info.email, pendingEnrollSecret, 'Phone Lab Admin'));
+          showAuthView('authEnrollView', 'Link Google Authenticator', 'Step 2 of 2 · Recommended 2FA');
+        } catch (ex) {
+          err.textContent = ex.message;
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('gateCopySecretBtn').addEventListener('click', () => {
+        copyText(pendingEnrollSecret, 'Setup key copied');
+      });
+
+      document.getElementById('gateEnrollForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = document.getElementById('gateEnrollErr');
+        err.classList.add('hidden');
+        const code = document.getElementById('gateEnrollCode').value.trim();
+        try {
+          pendingRecoveryCodes = await A.enableTotp(pendingEnrollSecret, code);
+          S.logAdminAction('auth_2fa_enabled', 'Enabled Google Authenticator 2FA', 'Security');
+          renderRecoveryGrid('gateRecoveryGrid', pendingRecoveryCodes);
+          showAuthView('authRecoveryView', 'Save Recovery Codes', 'Keep these somewhere safe');
+        } catch (ex) {
+          err.textContent = ex.message;
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('gateCopyRecoveryBtn').addEventListener('click', () => {
+        copyText(pendingRecoveryCodes.join('\n'), 'Recovery codes copied');
+      });
+      document.getElementById('gateContinueAppBtn').addEventListener('click', unlockDashboard);
+      document.getElementById('gateSkip2faBtn').addEventListener('click', unlockDashboard);
+
+      // Sign in Step 1 (Email + Password)
+      document.getElementById('authLoginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = document.getElementById('loginErr');
+        err.classList.add('hidden');
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPassword').value;
+        try {
+          const res = await A.verifyCredentials(email, pass);
+          if (res.requiresTotp) {
+            loginRecoveryMode = false;
+            document.getElementById('totpLoginEmail').textContent = res.email;
+            document.getElementById('totpLoginInput').value = '';
+            document.getElementById('totpLoginErr').classList.add('hidden');
+            document.getElementById('totpLoginLabel').textContent = '6-Digit Authenticator Code';
+            document.getElementById('totpLoginInput').placeholder = '000000';
+            document.getElementById('totpLoginInput').inputMode = 'numeric';
+            document.getElementById('toggleRecoveryModeBtn').textContent = 'Use recovery code';
+            showAuthView('authTotpForm', 'Two-Step Verification', 'Google Authenticator');
+            document.getElementById('totpLoginInput').focus();
+          } else {
+            await A.finalizePasswordLogin();
+            S.logAdminAction('auth_login', `Signed in as ${res.email}`, 'Security');
+            unlockDashboard();
+          }
+        } catch (ex) {
+          S.logAdminAction('auth_login_failed', `Failed sign-in attempt for ${email}`, 'Security');
+          err.textContent = ex.message;
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('totpBackBtn').addEventListener('click', () => {
+        showAuthView('authLoginForm', 'Phone Lab Admin', 'Sign in with email & password');
+      });
+
+      document.getElementById('toggleRecoveryModeBtn').addEventListener('click', () => {
+        loginRecoveryMode = !loginRecoveryMode;
+        const lbl = document.getElementById('totpLoginLabel');
+        const inp = document.getElementById('totpLoginInput');
+        const btn = document.getElementById('toggleRecoveryModeBtn');
+        const helper = document.getElementById('totpHelperText');
+        const emailText = document.getElementById('totpLoginEmail').textContent;
+        document.getElementById('totpLoginErr').classList.add('hidden');
+        if (loginRecoveryMode) {
+          lbl.textContent = 'Single-Use Recovery Code';
+          inp.placeholder = 'XXXX-XXXX';
+          inp.inputMode = 'text';
+          btn.textContent = 'Use authenticator code';
+          helper.innerHTML = 'Enter one of your saved <strong>8-character recovery codes</strong> for <strong>' + esc(emailText) + '</strong>.';
+        } else {
+          lbl.textContent = '6-Digit Authenticator Code';
+          inp.placeholder = '000000';
+          inp.inputMode = 'numeric';
+          btn.textContent = 'Use recovery code';
+          helper.innerHTML = 'Open <strong>Google Authenticator</strong> and enter the 6-digit code for <strong id="totpLoginEmail">' + esc(emailText) + '</strong>.';
+        }
+        inp.value = '';
+        inp.focus();
+      });
+
+      // Sign in Step 2 (TOTP / Recovery Code)
+      document.getElementById('authTotpForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = document.getElementById('totpLoginErr');
+        err.classList.add('hidden');
+        const code = document.getElementById('totpLoginInput').value.trim();
+        try {
+          const res = await A.completeTotpLogin(code);
+          const info = A.getAccountInfo();
+          S.logAdminAction(
+            res.method === 'recovery' ? 'auth_recovery_used' : 'auth_login',
+            res.method === 'recovery' ? `Signed in with recovery code (${info.email})` : `Signed in with Google Authenticator (${info.email})`,
+            'Security'
+          );
+          unlockDashboard();
+          if (res.method === 'recovery') {
+            showToast('Signed in with recovery code — generate new codes soon');
+          }
+        } catch (ex) {
+          S.logAdminAction('auth_login_failed', 'Failed 2FA verification attempt', 'Security');
+          err.textContent = ex.message;
+          err.classList.remove('hidden');
+        }
+      });
+
+      // Sign out
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        const info = A.getAccountInfo();
+        A.logout();
+        if (info) S.logAdminAction('auth_logout', `Signed out (${info.email})`, 'Security');
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('totpLoginInput').value = '';
+        showAuthView('authLoginForm', 'Phone Lab Admin', 'Sign in with email & password');
+      });
+
+      // In-dashboard 2FA Setup / Re-configure
+      let modalEnrollSecret = '';
+      let modalRecoveryCodes = [];
+      document.getElementById('open2faSetupBtn').addEventListener('click', () => {
+        const info = A.getAccountInfo();
+        if (!info) return;
+        modalEnrollSecret = A.generateTotpSecret();
+        document.getElementById('modalSecretText').textContent = A.formatSecretGroups(modalEnrollSecret);
+        document.getElementById('modalEnrollCode').value = '';
+        document.getElementById('modalEnrollErr').classList.add('hidden');
+        document.getElementById('modalEnrollStep').classList.remove('hidden');
+        document.getElementById('modalRecoveryStep').classList.add('hidden');
+        renderLocalQr('modalQrBox', A.buildOtpAuthUri(info.email, modalEnrollSecret, 'Phone Lab Admin'));
+        openModal('twoFaModal');
+      });
+
+      document.getElementById('modalCopySecretBtn').addEventListener('click', () => {
+        copyText(modalEnrollSecret, 'Setup key copied');
+      });
+
+      document.getElementById('modalEnrollForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = document.getElementById('modalEnrollErr');
+        err.classList.add('hidden');
+        try {
+          modalRecoveryCodes = await A.enableTotp(modalEnrollSecret, document.getElementById('modalEnrollCode').value.trim());
+          S.logAdminAction('auth_2fa_enabled', 'Enabled / re-configured Google Authenticator 2FA', 'Security');
+          renderRecoveryGrid('modalRecoveryGrid', modalRecoveryCodes);
+          document.getElementById('modalEnrollStep').classList.add('hidden');
+          document.getElementById('modalRecoveryStep').classList.remove('hidden');
+          renderAll();
+          showToast('Google Authenticator enabled');
+        } catch (ex) {
+          err.textContent = ex.message;
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('modalCopyRecoveryBtn').addEventListener('click', () => {
+        copyText(modalRecoveryCodes.join('\n'), 'Recovery codes copied');
+      });
+
+      document.getElementById('regenRecoveryBtn').addEventListener('click', async () => {
+        const pass = window.prompt('Enter your current admin password to generate new recovery codes:');
+        if (pass === null) return;
+        try {
+          modalRecoveryCodes = await A.regenerateRecoveryCodes(pass);
+          S.logAdminAction('auth_recovery_regen', 'Regenerated 2FA recovery codes', 'Security');
+          renderRecoveryGrid('modalRecoveryGrid', modalRecoveryCodes);
+          document.getElementById('modalEnrollStep').classList.add('hidden');
+          document.getElementById('modalRecoveryStep').classList.remove('hidden');
+          openModal('twoFaModal');
+          renderAll();
+        } catch (ex) {
+          window.alert(ex.message);
+        }
+      });
+
+      document.getElementById('disable2faBtn').addEventListener('click', async () => {
+        const pass = window.prompt('Enter your current admin password to disable Google Authenticator:');
+        if (pass === null) return;
+        try {
+          await A.disableTotp(pass);
+          S.logAdminAction('auth_2fa_disabled', 'Disabled Google Authenticator 2FA', 'Security');
+          renderAll();
+          showToast('Google Authenticator disabled');
+        } catch (ex) {
+          window.alert(ex.message);
+        }
+      });
+
+      document.getElementById('changeCredsForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const cur = document.getElementById('chgCurrentPass').value;
+        const newEmail = document.getElementById('chgNewEmail').value.trim();
+        const newPass = document.getElementById('chgNewPass').value;
+        try {
+          const info = await A.changeCredentials(cur, newEmail, newPass);
+          S.logAdminAction('auth_password_change', `Updated admin credentials (${info.email})`, 'Security');
+          document.getElementById('changeCredsForm').reset();
+          renderAll();
+          showToast('Credentials updated');
+        } catch (ex) {
+          window.alert(ex.message);
+        }
+      });
+
+      document.getElementById('resetAuthBtn').addEventListener('click', () => {
+        if (!window.confirm('Reset local admin email, password, and 2FA setup on this browser? Your enquiries and settings will remain intact.')) return;
+        A.resetAuth();
+        S.logAdminAction('auth_reset', 'Reset local admin account credentials', 'Security');
+        initAuthGate();
+      });
+
+      // Live cross-tab sync when customer interacts with index.html in another tab
+      window.addEventListener('storage', () => {
+        if (A.isAuthenticated()) renderAll();
+      });
+
+      initAuthGate();
+    })();
+  </script>
+</body>
+</html>

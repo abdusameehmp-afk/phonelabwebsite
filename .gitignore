@@ -1,0 +1,15 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local IDE folders
+.vscode/
+.idea/
+
+# Backups / exported CSVs or JSON dumps containing customer numbers
+phonelab-enquiries*.csv
+phonelab-backup*.json
+*.env
+.env.*
