@@ -35,6 +35,11 @@ phonelabwebsite/
 ├── assets/
 │   ├── auth.js
 │   ├── store.js
+│   ├── supabase-config.js
+│   ├── logo.jpg
+│   ├── logo-mark.png
+│   ├── favicon.png
+│   ├── apple-touch-icon.png
 │   ├── favicon.svg
 │   ├── hero-workbench.jpg
 │   └── live-repair.jpg
