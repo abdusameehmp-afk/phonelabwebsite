@@ -77,8 +77,14 @@
             <label for="loginPassword" class="block font-bold text-slate-700">Password</label>
             <button type="button" id="forgotPassLink" class="text-[11px] font-semibold text-brand-700 hover:underline">Forgot password?</button>
           </div>
-          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password"
-            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          <div class="relative">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password"
+              class="w-full px-3.5 py-2.5 pr-10 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+            <button type="button" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false"
+              class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
         <p id="loginErr" class="hidden text-xs font-semibold text-rose-600"></p>
         <button id="loginSubmitBtn" type="submit" class="w-full bg-brand-700 hover:bg-brand-800 disabled:opacity-60 text-white text-sm font-bold py-2.5 rounded-xl transition">Sign In</button>
@@ -110,13 +116,25 @@
         </div>
         <div>
           <label for="resetNewPass" class="block font-bold text-slate-700 mb-1">New Password (min 8 chars)</label>
-          <input id="resetNewPass" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter new password"
-            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          <div class="relative">
+            <input id="resetNewPass" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter new password"
+              class="w-full px-3.5 py-2.5 pr-10 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+            <button type="button" data-toggle-password="resetNewPass" aria-label="Show password" aria-pressed="false"
+              class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
         <div>
           <label for="resetConfirmPass" class="block font-bold text-slate-700 mb-1">Confirm New Password</label>
-          <input id="resetConfirmPass" type="password" required minlength="8" autocomplete="new-password" placeholder="Repeat new password"
-            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          <div class="relative">
+            <input id="resetConfirmPass" type="password" required minlength="8" autocomplete="new-password" placeholder="Repeat new password"
+              class="w-full px-3.5 py-2.5 pr-10 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+            <button type="button" data-toggle-password="resetConfirmPass" aria-label="Show password" aria-pressed="false"
+              class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
         <p id="resetErr" class="hidden text-xs font-semibold text-rose-600"></p>
         <button id="resetSubmitBtn" type="submit" class="w-full bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm font-bold py-2.5 rounded-xl transition">Save New Password</button>
@@ -887,10 +905,22 @@
             <form id="changePassForm" class="pt-3 border-t border-slate-100 space-y-2.5 text-xs">
               <div class="font-bold text-slate-800">Change Password</div>
               <div class="grid sm:grid-cols-2 gap-2">
-                <input id="chgNewPass" type="password" required minlength="8" placeholder="New password (min 8 chars)" autocomplete="new-password"
-                  class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
-                <input id="chgConfirmPass" type="password" required minlength="8" placeholder="Confirm password" autocomplete="new-password"
-                  class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <div class="relative">
+                  <input id="chgNewPass" type="password" required minlength="8" placeholder="New password (min 8 chars)" autocomplete="new-password"
+                    class="w-full px-3 py-2 pr-9 border border-slate-300 rounded-xl" />
+                  <button type="button" data-toggle-password="chgNewPass" aria-label="Show password" aria-pressed="false"
+                    class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-slate-700 transition">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="relative">
+                  <input id="chgConfirmPass" type="password" required minlength="8" placeholder="Confirm password" autocomplete="new-password"
+                    class="w-full px-3 py-2 pr-9 border border-slate-300 rounded-xl" />
+                  <button type="button" data-toggle-password="chgConfirmPass" aria-label="Show password" aria-pressed="false"
+                    class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-slate-700 transition">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
               </div>
               <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Update Password</button>
             </form>
@@ -2791,6 +2821,20 @@
           await syncFromCloud();
           showToast('Live site & branch settings saved');
         } catch (err) { showToast(err.message, true); }
+      });
+
+      // Show/hide password eye icon toggles
+      document.querySelectorAll('[data-toggle-password]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.dataset.togglePassword);
+          if (!inp) return;
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(show));
+          btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+          btn.innerHTML = `<i data-lucide="${show ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+          if (window.lucide) lucide.createIcons();
+        });
       });
 
       // ---- Auth flows ----
