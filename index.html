@@ -24,8 +24,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=7"></script>
-  <script src="assets/store.js?v=7"></script>
+  <script src="assets/supabase-config.js?v=8"></script>
+  <script src="assets/store.js?v=8"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -105,7 +105,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden" data-theme="default" data-anim="subtle">
+<body class="bg-white text-slate-900 antialiased overflow-x-hidden selection:bg-brand-100 selection:text-brand-900" data-theme="default" data-anim="subtle">
 
   <!-- Top Announcement Bar -->
   <div class="theme-topbar text-white text-xs sm:text-sm py-2 px-4">
@@ -132,7 +132,7 @@
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_-6px_rgba(15,23,42,0.08)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-sm">
@@ -176,6 +176,7 @@
     <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
       <a href="#brands" class="block py-1.5 hover:text-brand-700" data-i18n="navBrands">Brands</a>
       <a href="#book" class="block py-1.5 hover:text-brand-700" data-i18n="navBook">Book Repair</a>
+      <a href="#track" class="block py-1.5 hover:text-brand-700 text-brand-700 font-bold">Track Repair Status</a>
       <a href="#services" class="block py-1.5 hover:text-brand-700" data-i18n="navServices">Services</a>
       <a href="#accessories" class="block py-1.5 hover:text-brand-700" data-i18n="navAccessories">Accessories</a>
       <a href="#how-it-works" class="block py-1.5 hover:text-brand-700" data-i18n="navHow">How It Works</a>
@@ -245,7 +246,7 @@
         </div>
 
         <div class="lg:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
+          <div class="relative rounded-3xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(29,78,216,0.28)] border-4 border-white ring-1 ring-slate-200/80 bg-white">
             <img src="assets/hero-workbench.jpg" width="1280" height="720" fetchpriority="high"
                  alt="Phone Lab clean smartphone and laptop repair studio workbench"
                  class="w-full h-auto max-w-full object-cover aspect-video" />
@@ -272,11 +273,21 @@
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="brandsTitle">Select Your Brand</h2>
             <p class="text-sm text-slate-600 mt-1" data-i18n="brandsSub">Tap your smartphone or laptop brand below to jump straight to booking.</p>
           </div>
-          <div class="relative w-full sm:w-64">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <div class="relative w-full sm:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input id="brandSearch" type="text" placeholder="Search brand (e.g. Samsung)..."
-                   class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+                   class="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-600/25 focus:border-brand-600" />
           </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-6 text-xs">
+          <span class="text-slate-400 font-semibold mr-1">Popular:</span>
+          <button type="button" data-quick-brand="Apple" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-semibold transition">iPhone</button>
+          <button type="button" data-quick-brand="Samsung" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-semibold transition">Samsung</button>
+          <button type="button" data-quick-brand="Xiaomi / Redmi" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-semibold transition">Redmi / Mi</button>
+          <button type="button" data-quick-brand="OnePlus" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-semibold transition">OnePlus</button>
+          <button type="button" data-quick-brand="Vivo" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-semibold transition">Vivo</button>
+          <button type="button" data-quick-brand="Laptop" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 font-semibold transition">Laptop</button>
         </div>
 
         <div id="brandGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5"></div>
@@ -467,6 +478,10 @@
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   <span data-i18n="btnCopy">Copy Message Text</span>
                 </button>
+                <button id="clearBookingBtn" type="button"
+                        class="w-full text-[11px] font-semibold text-slate-400 hover:text-white py-1 transition">
+                  Clear / Reset Form
+                </button>
               </div>
             </div>
           </div>
@@ -536,8 +551,15 @@
           </div>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div id="accFilterBar" class="flex flex-wrap gap-2 mb-3"></div>
+        <!-- Search & Category Filter Pills -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+          <div class="relative w-full sm:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="accSearch" type="text" placeholder="Search chargers, cables, earbuds..."
+                   class="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-600/25 focus:border-brand-600" />
+          </div>
+          <div id="accFilterBar" class="flex flex-wrap gap-2"></div>
+        </div>
         <!-- Sub-Catalog Filter Pills (shown when selected catalog has sub-catalogs) -->
         <div id="accSubFilterBar" class="hidden flex flex-wrap gap-2 mb-6"></div>
 
@@ -1265,6 +1287,7 @@
       instaDiscount: false,
       accCategory: 'all',
       accSubCategory: 'all',
+      accSearchQuery: '',
       accAdminEnabled: false,
       accManageMode: false,
       lastAccFocus: null,
@@ -1884,6 +1907,10 @@
       const filtered = state.accessories.filter(item => {
         if (state.accCategory !== 'all' && item.category !== state.accCategory) return false;
         if (state.accSubCategory !== 'all' && String(item.subcategoryId || '') !== state.accSubCategory) return false;
+        if (state.accSearchQuery) {
+          const hay = [item.name, item.nameMl, item.description, item.descriptionMl, item.category].join(' ').toLowerCase();
+          if (!hay.includes(state.accSearchQuery)) return false;
+        }
         return true;
       });
 
@@ -2418,6 +2445,50 @@
       const fabCall = document.getElementById('fabCallBtn');
       if (fabWa) fabWa.addEventListener('click', () => STORE.recordEnquiry({ type: 'nav_whatsapp', lang: state.lang, targetNumber: getWaNumber() }));
       if (fabCall) fabCall.addEventListener('click', () => STORE.recordEnquiry({ type: 'call_click', lang: state.lang, targetNumber: getCallNumber() }));
+
+      // Quick popular brand chips
+      document.querySelectorAll('[data-quick-brand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bName = btn.getAttribute('data-quick-brand');
+          state.brand = bName;
+          const sel = document.getElementById('selectedBrand');
+          if (sel) sel.value = bName;
+          renderBrands(document.getElementById('brandSearch').value);
+          updateSummary();
+          document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.getElementById('modelInput').focus();
+        });
+      });
+
+      // Live Accessories search
+      const accSearchEl = document.getElementById('accSearch');
+      if (accSearchEl) {
+        accSearchEl.addEventListener('input', e => {
+          state.accSearchQuery = e.target.value.trim().toLowerCase();
+          renderAccessories();
+          if (window.lucide) lucide.createIcons();
+        });
+      }
+
+      // Clear / Reset booking form
+      const clearBtn = document.getElementById('clearBookingBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.brand = ''; state.model = ''; state.issues.clear();
+          state.name = ''; state.phone = ''; state.place = '';
+          state.preferredSlot = ''; state.pickupAddress = ''; state.deviceCondition = '';
+          state.instaDiscount = false; state.lastRefCode = ''; state.lastEstimateTotal = null;
+          ['selectedBrand','modelInput','customerName','customerPhone','customerPlace','preferredSlot','pickupAddress','deviceCondition'].forEach(id => {
+            const el = document.getElementById(id); if (el) el.value = '';
+          });
+          const disc = document.getElementById('instaDiscount'); if (disc) disc.checked = false;
+          const refBox = document.getElementById('bookingRefBox'); if (refBox) refBox.classList.add('hidden');
+          renderBrands(document.getElementById('brandSearch').value);
+          renderIssues();
+          updateSummary();
+          showToast('Form cleared');
+        });
+      }
       const topBtn = document.getElementById('fabTopBtn');
       if (topBtn) {
         window.addEventListener('scroll', () => {
