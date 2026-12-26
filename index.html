@@ -114,6 +114,7 @@
     body[data-theme] #quoteEstimateBox { background-color: color-mix(in srgb, var(--theme-bar) 78%, transparent); }
     body[data-theme] .theme-summary-card { background: linear-gradient(155deg, color-mix(in srgb, var(--theme-bar) 68%, #0f172a), #0f172a); transition: background 0.35s ease; }
     body[data-theme] #book .bg-gradient-to-r.from-brand-50.to-sky-50 { background-image: linear-gradient(90deg, var(--theme-hero-a), var(--theme-hero-b)); }
+    body[data-theme] .qp-header { background: linear-gradient(135deg, var(--theme-bar), var(--theme-accent)); }
 
     /* Advanced Design Feel Controls (controlled live from Admin) */
     html[data-font-scale="large"] { font-size: 106%; }
@@ -1468,11 +1469,13 @@
 
       document.body.setAttribute('data-theme', themeName);
       document.body.setAttribute('data-anim', animMode);
-      // Sync Floating Action Dock links
+      // Sync Floating Action Dock links & popup language/setting
       const fabWa = document.getElementById('fabWaBtn');
       const fabCall = document.getElementById('fabCallBtn');
       if (fabWa) fabWa.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Hi Phone Lab, I need help with a repair.')}`;
       if (fabCall) fabCall.href = `tel:+91${callNum}`;
+      window.__plPickupPopupEnabled = activeTokens.pickupPopupEnabled !== false;
+      if (typeof updatePickupPopupLang === 'function') updatePickupPopupLang();
       const bannerEl = document.getElementById('eventBanner');
       const bannerMsg = state.lang === 'ml' ? (s.eventBannerMl || s.eventBannerEn) : (s.eventBannerEn || s.eventBannerMl);
       if (bannerEl) {
@@ -2390,6 +2393,7 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeAccModal();
+        if (typeof closePickupPopup === 'function') closePickupPopup();
         const menu = document.getElementById('mobileMenu');
         if (!menu.classList.contains('hidden')) {
           menu.classList.add('hidden');
@@ -2578,14 +2582,319 @@
           io.observe(sec);
         });
       }
+
+      // Quick Free Doorstep Pickup & Delivery Popup + Floating Button
+      initPickupPopup();
     });
+
+    const QP_SESSION_KEY = 'pl_pickup_popup_closed_session';
+    const QP_DAY_KEY = 'pl_pickup_popup_hide_day';
+    let lastPickupTrigger = null;
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function updatePickupPopupLang() {
+      const ml = state.lang === 'ml';
+      const setTxt = (id, en, mlTxt) => { const el = document.getElementById(id); if (el) el.textContent = ml ? mlTxt : en; };
+      setTxt('fabPickupLabel', 'Free Pickup', 'ഫ്രീ പിക്കപ്പ്');
+      setTxt('qpTitle', 'Free Doorstep Pickup & Delivery', 'ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി');
+      setTxt('qpSub', 'Fast mobile & laptop repair across Alappuzha — we pick up and deliver back free!', 'ആലപ്പുഴയിൽ വീട്ടിൽ നിന്നും ഫോണും ലാപ്ടോപ്പും സൗജന്യമായി പിക്കപ്പ് & ഡെലിവറി ചെയ്യാം!');
+      setTxt('qpLblPhone', 'Mobile Number *', 'മൊബൈൽ നമ്പർ *');
+      setTxt('qpLblName', 'Your Name (Optional)', 'പേര് (ഓപ്ഷണൽ)');
+      setTxt('qpLblDevice', 'Brand & Model', 'ബ്രാൻഡ് & മോഡൽ');
+      setTxt('qpLblIssue', 'Issue', 'പ്രശ്നം');
+      setTxt('qpLblAddr', 'Pickup Area / Address *', 'പിക്കപ്പ് സ്ഥലം / അഡ്രസ്സ് *');
+      setTxt('qpSubmitLabel', 'Request Free Pickup', 'ഫ്രീ പിക്കപ്പ് ബുക്ക് ചെയ്യൂ');
+      setTxt('qpWaLabel', 'Quick WhatsApp', 'വാട്സ്ആപ്പിൽ ചോദിക്കൂ');
+      setTxt('qpHideTodayLabel', "Don't show again today", 'ഇന്ന് ഇനി കാണിക്കരുത്');
+      setTxt('qpCloseTextBtn', 'Close', 'അടയ്ക്കുക');
+      const fullBtn = document.getElementById('qpFullFormLink');
+      if (fullBtn) fullBtn.textContent = ml ? 'മുഴുവൻ ഫോമിലേക്ക് →' : 'Open full booking form →';
+    }
+
+    function openPickupPopup() {
+      const modal = document.getElementById('pickupPopup');
+      if (!modal) return;
+      lastPickupTrigger = document.activeElement;
+      updatePickupPopupLang();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        const phoneInp = document.getElementById('qpPhone');
+        if (phoneInp && !document.getElementById('qpFormWrap').classList.contains('hidden')) phoneInp.focus();
+      }, 60);
+    }
+
+    function closePickupPopup() {
+      const modal = document.getElementById('pickupPopup');
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      try {
+        sessionStorage.setItem(QP_SESSION_KEY, '1');
+        const hideChk = document.getElementById('qpHideToday');
+        if (hideChk && hideChk.checked) localStorage.setItem(QP_DAY_KEY, getTodayKey());
+      } catch (e) {}
+      if (lastPickupTrigger && typeof lastPickupTrigger.focus === 'function') {
+        try { lastPickupTrigger.focus(); } catch (e) {}
+      }
+    }
+
+    function initPickupPopup() {
+      const modal = document.getElementById('pickupPopup');
+      const fabBtn = document.getElementById('fabPickupBtn');
+      const form = document.getElementById('quickPickupForm');
+      if (!modal || !fabBtn || !form) return;
+
+      fabBtn.addEventListener('click', () => {
+        document.getElementById('qpSuccessBox').classList.add('hidden');
+        document.getElementById('qpFormWrap').classList.remove('hidden');
+        openPickupPopup();
+      });
+      document.getElementById('closePickupPopupBtn').addEventListener('click', closePickupPopup);
+      document.getElementById('qpCloseTextBtn').addEventListener('click', closePickupPopup);
+      modal.addEventListener('click', e => { if (e.target === modal) closePickupPopup(); });
+      document.getElementById('qpFullFormLink').addEventListener('click', () => {
+        closePickupPopup();
+        const bookEl = document.getElementById('book');
+        if (bookEl) bookEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('qpHideToday').addEventListener('change', e => {
+        try {
+          if (e.target.checked) localStorage.setItem(QP_DAY_KEY, getTodayKey());
+          else localStorage.removeItem(QP_DAY_KEY);
+        } catch (err) {}
+      });
+
+      function buildQpWaText(refCode) {
+        const name = document.getElementById('qpName').value.trim();
+        const phone = document.getElementById('qpPhone').value.trim();
+        const device = document.getElementById('qpDevice').value.trim();
+        const issue = document.getElementById('qpIssue').value;
+        const addr = document.getElementById('qpAddr').value.trim();
+        const lines = [
+          state.lang === 'ml'
+            ? 'നമസ്കാരം Phone Lab, എനിക്ക് ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ് & ഡെലിവറി വേണം:'
+            : 'Hi Phone Lab, I would like to request Free Doorstep Pickup & Delivery:',
+          refCode ? `Ref #: ${refCode}` : '',
+          phone ? `Phone: ${phone}` : '',
+          name ? `Name: ${name}` : '',
+          device ? `Device: ${device}` : '',
+          issue ? `Issue: ${issue}` : '',
+          addr ? `Pickup Address: ${addr}` : ''
+        ].filter(Boolean);
+        return lines.join('\n');
+      }
+
+      document.getElementById('qpWaBtn').addEventListener('click', () => {
+        const phone = document.getElementById('qpPhone').value.trim();
+        const addr = document.getElementById('qpAddr').value.trim();
+        const device = document.getElementById('qpDevice').value.trim();
+        STORE.recordEnquiry({
+          type: 'repair_whatsapp',
+          lang: state.lang,
+          customerName: document.getElementById('qpName').value.trim(),
+          customerPhone: phone,
+          place: addr,
+          model: device,
+          issues: [document.getElementById('qpIssue').value].filter(Boolean),
+          serviceMode: 'Free Pickup & Delivery',
+          targetNumber: getWaNumber()
+        });
+        window.open(`https://wa.me/${getWaNumber()}?text=${encodeURIComponent(buildQpWaText(''))}`, '_blank', 'noopener,noreferrer');
+      });
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const errEl = document.getElementById('qpErr');
+        const btn = document.getElementById('qpSubmitBtn');
+        const phone = document.getElementById('qpPhone').value.trim();
+        const addr = document.getElementById('qpAddr').value.trim();
+        const device = document.getElementById('qpDevice').value.trim();
+        const issue = document.getElementById('qpIssue').value;
+        const name = document.getElementById('qpName').value.trim();
+        errEl.classList.add('hidden');
+        if (!phone || STORE.sanitizeDigits(phone).length < 6) {
+          errEl.textContent = state.lang === 'ml' ? 'ദയവായി ശരിയായ മൊബൈൽ നമ്പർ നൽകൂ.' : 'Please enter a valid mobile number.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        btn.disabled = true;
+        try {
+          const refCode = await STORE.submitWebsiteBookingCloud({
+            lang: state.lang,
+            customerName: name,
+            customerPhone: phone,
+            place: addr,
+            brand: device ? device.split(' ')[0] : '',
+            model: device,
+            issues: issue ? [issue] : ['General Checkup'],
+            serviceMode: 'Free Doorstep Pickup & Delivery',
+            branchId: 'pickup',
+            instaDiscount: false,
+            estimatedAmount: null,
+            preferredSlot: 'Pickup requested via Quick Popup',
+            pickupAddress: addr,
+            deviceCondition: ''
+          });
+          document.getElementById('qpRefCode').textContent = refCode;
+          document.getElementById('qpSuccessWaLink').href = `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(buildQpWaText(refCode))}`;
+          const trackLink = document.getElementById('qpTrackBtn');
+          trackLink.onclick = () => {
+            closePickupPopup();
+            const inp = document.getElementById('trackRefInput');
+            if (inp) inp.value = refCode;
+            const tr = document.getElementById('track');
+            if (tr) tr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          document.getElementById('qpFormWrap').classList.add('hidden');
+          document.getElementById('qpSuccessBox').classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        } catch (err) {
+          errEl.textContent = (err && err.message) ? err.message : 'Could not submit right now. Please try WhatsApp below.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Auto-open once per session unless disabled by user or admin
+      setTimeout(() => {
+        if (window.__plPickupPopupEnabled === false) return;
+        try {
+          if (localStorage.getItem(QP_DAY_KEY) === getTodayKey()) return;
+          if (sessionStorage.getItem(QP_SESSION_KEY) === '1') return;
+        } catch (e) {}
+        // Don't interrupt if another modal is already open
+        const accModal = document.getElementById('accModal');
+        if (accModal && !accModal.classList.contains('hidden')) return;
+        openPickupPopup();
+      }, 950);
+    }
   </script>
 
-  <!-- Floating Quick-Action Dock (WhatsApp, Call, Back to Top) -->
+  <!-- Quick Free Doorstep Pickup & Delivery Popup Modal -->
+  <div id="pickupPopup" role="dialog" aria-modal="true" aria-labelledby="qpTitle"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-[plReveal_0.25s_ease]">
+      <div class="qp-header text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 id="qpTitle" class="font-extrabold text-base leading-snug">Free Doorstep Pickup &amp; Delivery</h2>
+            <p id="qpSub" class="text-[11px] text-white/90 leading-relaxed mt-0.5">Fast mobile &amp; laptop repair across Alappuzha — we pick up and deliver back free!</p>
+          </div>
+        </div>
+        <button id="closePickupPopupBtn" type="button" aria-label="Close popup"
+          class="p-1.5 rounded-full bg-white/15 hover:bg-white/30 text-white transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="qpFormWrap" class="p-5 space-y-3.5 text-xs">
+        <form id="quickPickupForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label id="qpLblPhone" for="qpPhone" class="block font-bold text-slate-700 mb-1">Mobile Number *</label>
+              <input id="qpPhone" type="tel" required placeholder="e.g. 9876543210"
+                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+            </div>
+            <div>
+              <label id="qpLblName" for="qpName" class="block font-bold text-slate-700 mb-1">Your Name (Optional)</label>
+              <input id="qpName" type="text" placeholder="Your name"
+                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label id="qpLblDevice" for="qpDevice" class="block font-bold text-slate-700 mb-1">Brand &amp; Model</label>
+              <input id="qpDevice" type="text" placeholder="e.g. iPhone 13, Redmi Note"
+                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+            </div>
+            <div>
+              <label id="qpLblIssue" for="qpIssue" class="block font-bold text-slate-700 mb-1">Issue</label>
+              <select id="qpIssue" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600">
+                <option value="Screen / Display">Screen / Display</option>
+                <option value="Battery Replacement">Battery Replacement</option>
+                <option value="Charging Port">Charging Port</option>
+                <option value="Water Damage">Water Damage</option>
+                <option value="Motherboard / Power">Motherboard / Power</option>
+                <option value="Software / OS Fix">Software / OS Fix</option>
+                <option value="Laptop Service">Laptop Service</option>
+                <option value="Other Issue">Other Issue</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label id="qpLblAddr" for="qpAddr" class="block font-bold text-slate-700 mb-1">Pickup Area / Address *</label>
+            <input id="qpAddr" type="text" required placeholder="e.g. Pallana, Panoor, KV Jetty, Haripad..."
+              class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600" />
+          </div>
+          <p id="qpErr" class="hidden text-xs font-semibold text-rose-600"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button id="qpSubmitBtn" type="submit"
+              class="inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 disabled:opacity-60 text-white text-xs font-bold py-3 px-4 rounded-xl shadow-md transition">
+              <i data-lucide="truck" class="w-4 h-4"></i>
+              <span id="qpSubmitLabel">Request Free Pickup</span>
+            </button>
+            <button id="qpWaBtn" type="button"
+              class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-3 px-4 rounded-xl transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span id="qpWaLabel">Quick WhatsApp</span>
+            </button>
+          </div>
+        </form>
+        <div class="text-center">
+          <button id="qpFullFormLink" type="button" class="text-[11px] font-semibold text-brand-700 hover:underline">Open full booking form →</button>
+        </div>
+      </div>
+
+      <div id="qpSuccessBox" class="hidden p-6 text-center space-y-3 text-xs">
+        <div class="w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle" class="w-6 h-6"></i>
+        </div>
+        <div class="font-extrabold text-base text-slate-900">Pickup Request Received!</div>
+        <p class="text-slate-600">Save your live tracking Reference Number:</p>
+        <div id="qpRefCode" class="inline-block font-mono text-lg font-extrabold px-4 py-2 rounded-xl bg-brand-50 text-brand-700 border border-brand-200"></div>
+        <div class="grid sm:grid-cols-2 gap-2 pt-2">
+          <button id="qpTrackBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white font-bold py-2.5 px-4 rounded-xl transition">
+            <i data-lucide="search" class="w-4 h-4"></i> Track Status
+          </button>
+          <a id="qpSuccessWaLink" href="https://wa.me/919645650560" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-xl transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Send on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex items-center justify-between gap-2 text-xs">
+        <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+          <input id="qpHideToday" type="checkbox" class="rounded border-slate-300 text-brand-700 focus:ring-brand-600" />
+          <span id="qpHideTodayLabel">Don't show again today</span>
+        </label>
+        <button id="qpCloseTextBtn" type="button" class="font-bold text-slate-700 hover:text-slate-900 px-3 py-1 rounded-lg hover:bg-slate-200 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Quick-Action Dock (Back to Top, Free Pickup, Call, WhatsApp) -->
   <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5">
     <button id="fabTopBtn" type="button" aria-label="Back to top"
       class="hidden w-11 h-11 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white shadow-lg flex items-center justify-center transition">
       <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+    <button id="fabPickupBtn" type="button" aria-label="Free Doorstep Pickup & Delivery" title="Free Doorstep Pickup & Delivery"
+      class="inline-flex items-center gap-2 h-11 px-3.5 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-xl text-xs font-bold transition hover:scale-105 ring-2 ring-white/70">
+      <i data-lucide="truck" class="w-4 h-4 shrink-0"></i>
+      <span id="fabPickupLabel" class="hidden sm:inline whitespace-nowrap">Free Pickup</span>
     </button>
     <a id="fabCallBtn" href="tel:+919744110848" aria-label="Call Phone Lab" data-track-type="call_click"
       class="w-12 h-12 rounded-full bg-brand-700 hover:bg-brand-800 text-white shadow-xl flex items-center justify-center transition hover:scale-105">
