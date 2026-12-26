@@ -24,8 +24,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js"></script>
-  <script src="assets/store.js"></script>
+  <script src="assets/supabase-config.js?v=3"></script>
+  <script src="assets/store.js?v=3"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -1960,14 +1960,23 @@
       showToast(t('accAdminUnlockedToast'));
     }
 
-    // Sync live settings, branches & accessories from Supabase in background
-    if (STORE.syncPublicData) {
+    // Sync live settings, branches & accessories from Supabase in background + subscribe Realtime
+    let pubRtTimer = null;
+    function refreshFromCloud() {
+      if (!STORE.syncPublicData) return;
       STORE.syncPublicData().then(res => {
         if (!res) return;
         state.settings = res.settings;
         state.accessories = res.accessories;
         renderAll();
       }).catch(() => {});
+    }
+    refreshFromCloud();
+    if (STORE.subscribePublicRealtime) {
+      STORE.subscribePublicRealtime(() => {
+        clearTimeout(pubRtTimer);
+        pubRtTimer = setTimeout(refreshFromCloud, 350);
+      });
     }
   </script>
 </body>

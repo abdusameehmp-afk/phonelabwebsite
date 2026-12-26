@@ -406,3 +406,25 @@ values
    'Wireless Bluetooth headsets, neckbands & earbuds for calls and music.',
    'കോളുകൾക്കും പാട്ടിനുമായി വയർലെസ് ബ്ലൂടൂത്ത് ഹെഡ്സെറ്റ്, നെക്ക്ബാൻഡ് & ഇയർബഡ്സ്.', true, 5)
 on conflict (slug) do nothing;
+
+-- -----------------------------------------------------------------------------
+-- 9. Realtime Publication (live updates across admin & customer browsers)
+-- -----------------------------------------------------------------------------
+do $$
+declare
+  tbl text;
+begin
+  foreach tbl in array array['site_settings', 'branches', 'accessories', 'enquiries', 'admin_audit_logs']
+  loop
+    if not exists (
+      select 1
+      from pg_publication_tables
+      where pubname = 'supabase_realtime'
+        and schemaname = 'public'
+        and tablename = tbl
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', tbl);
+    end if;
+  end loop;
+end;
+$$;

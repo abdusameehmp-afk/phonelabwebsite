@@ -191,6 +191,21 @@
     } catch (e) {}
   }
 
+  async function sendPasswordReset(email) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      throw new Error('Please enter a valid email address.');
+    }
+    const redirectTo = global.location.origin + global.location.pathname;
+    const { error } = await sb().auth.resetPasswordForEmail(cleanEmail, { redirectTo });
+    if (error) throw new Error(error.message);
+    return true;
+  }
+
+  function onAuthStateChange(callback) {
+    return sb().auth.onAuthStateChange(callback);
+  }
+
   function formatSecretGroups(secret) {
     return String(secret || '').replace(/(.{4})/g, '$1 ').trim();
   }
@@ -203,6 +218,8 @@
     confirmTotpEnrollment,
     disableTotp,
     updatePassword,
+    sendPasswordReset,
+    onAuthStateChange,
     signOut,
     formatSecretGroups
   };

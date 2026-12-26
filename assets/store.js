@@ -581,6 +581,54 @@
     return lines.join('\r\n');
   }
 
+  // ---- Supabase Realtime Subscriptions (live cross-device updates) ----
+  let publicChannel = null;
+  let adminChannel = null;
+
+  function subscribePublicRealtime(onChange) {
+    const client = sb();
+    if (!client || typeof client.channel !== 'function') return null;
+    if (publicChannel) {
+      try { client.removeChannel(publicChannel); } catch (e) {}
+      publicChannel = null;
+    }
+    publicChannel = client
+      .channel('phonelab-public-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'branches' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'accessories' }, onChange)
+      .subscribe();
+    return publicChannel;
+  }
+
+  function subscribeAdminRealtime(onChange, onStatus) {
+    const client = sb();
+    if (!client || typeof client.channel !== 'function') return null;
+    if (adminChannel) {
+      try { client.removeChannel(adminChannel); } catch (e) {}
+      adminChannel = null;
+    }
+    adminChannel = client
+      .channel('phonelab-admin-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'enquiries' }, payload => onChange('enquiries', payload))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'accessories' }, payload => onChange('accessories', payload))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, payload => onChange('site_settings', payload))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'branches' }, payload => onChange('branches', payload))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_audit_logs' }, payload => onChange('admin_audit_logs', payload))
+      .subscribe(status => {
+        if (typeof onStatus === 'function') onStatus(status);
+      });
+    return adminChannel;
+  }
+
+  function unsubscribeAdminRealtime() {
+    const client = sb();
+    if (client && adminChannel) {
+      try { client.removeChannel(adminChannel); } catch (e) {}
+      adminChannel = null;
+    }
+  }
+
   global.PhoneLabStore = {
     KEYS,
     DEFAULT_SETTINGS,
@@ -607,6 +655,9 @@
     deleteAccessoryCloud,
     saveSettingsCloud,
     exportAllData,
-    buildEnquiriesCsv
+    buildEnquiriesCsv,
+    subscribePublicRealtime,
+    subscribeAdminRealtime,
+    unsubscribeAdminRealtime
   };
 })(window);
