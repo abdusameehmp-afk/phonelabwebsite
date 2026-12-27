@@ -114,7 +114,7 @@
     instagramUrl: 'https://www.instagram.com/phone_lab_00/',
     facebookUrl: 'https://www.facebook.com/profile.php?id=61581004570133',
     discountPercent: 5,
-    websiteDisplay: 'phoneslabsince2018.com',
+    websiteDisplay: 'phonelabonline.com',
     heroBadgeEn: 'Live Repair & Free Doorstep Pickup in Alappuzha',
     heroBadgeMl: 'ആലപ്പുഴയിൽ തത്സമയ റിപ്പയർ & ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ്',
     activeTheme: 'default',

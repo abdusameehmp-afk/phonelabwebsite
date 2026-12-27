@@ -3,7 +3,7 @@
 > Official mobile and laptop repair, sales, accessories, and SIM service provider in Alappuzha, Kerala (since 2018). Offers live display and battery replacement, free doorstep pickup and delivery, instant repair cost estimates, and online reference-number repair tracking in English and Malayalam.
 
 ## Contact
-- Website: https://phonelabonline.netlify.app/
+- Website: https://phonelabonline.com/
 - Call: +91 9744110848
 - WhatsApp: https://wa.me/919645650560 (+91 9645650560)
 - Instagram: https://www.instagram.com/phone_lab_00/ (@phone_lab_00 — 5% off repair requests for followers)
@@ -32,15 +32,15 @@
 Apple (iPhone), Samsung (Galaxy), Xiaomi / Redmi, OnePlus, Vivo, Oppo, Realme, Google Pixel, Motorola, Poco, iQOO, Nothing, Tecno, Nokia, Honor, Asus, Huawei, and Laptops (all brands).
 
 ## Useful Sections
-- [Home & Booking](https://phonelabonline.netlify.app/#book): Instant repair cost estimate and free doorstep pickup / branch booking form.
-- [Track Repair Status](https://phonelabonline.netlify.app/#track): Live status lookup by Reference Number (`PL-YYMM-XXXXXXXX`).
-- [Mobile Accessories](https://phonelabonline.netlify.app/#accessories): Filterable catalog with live stock & WhatsApp ordering.
-- [Instagram & Gallery](https://phonelabonline.netlify.app/#gallery): Latest posts, reels, repair photos & videos from `@phone_lab_00`.
-- [Customer Reviews](https://phonelabonline.netlify.app/#reviews): Google Maps customer reviews and direct review link.
-- [Branches](https://phonelabonline.netlify.app/#branches): Branch addresses, call/WhatsApp links, and Google Maps directions.
-- [FAQ](https://phonelabonline.netlify.app/#faq): Common questions in English and Malayalam.
-- [Full AI Context](https://phonelabonline.netlify.app/llms-full.txt): Expanded guide including FAQs and service workflow.
-- [Sitemap](https://phonelabonline.netlify.app/sitemap.xml)
+- [Home & Booking](https://phonelabonline.com/#book): Instant repair cost estimate and free doorstep pickup / branch booking form.
+- [Track Repair Status](https://phonelabonline.com/#track): Live status lookup by Reference Number (`PL-YYMM-XXXXXXXX`).
+- [Mobile Accessories](https://phonelabonline.com/#accessories): Filterable catalog with live stock & WhatsApp ordering.
+- [Instagram & Gallery](https://phonelabonline.com/#gallery): Latest posts, reels, repair photos & videos from `@phone_lab_00`.
+- [Customer Reviews](https://phonelabonline.com/#reviews): Google Maps customer reviews and direct review link.
+- [Branches](https://phonelabonline.com/#branches): Branch addresses, call/WhatsApp links, and Google Maps directions.
+- [FAQ](https://phonelabonline.com/#faq): Common questions in English and Malayalam.
+- [Full AI Context](https://phonelabonline.com/llms-full.txt): Expanded guide including FAQs and service workflow.
+- [Sitemap](https://phonelabonline.com/sitemap.xml)
 
 ## Pricing Note
 Exact repair prices depend on device brand, model, and spare quality (OEM / standard alternative). The website estimator provides estimates only; Phone Lab confirms the final quote on WhatsApp before starting repair work.

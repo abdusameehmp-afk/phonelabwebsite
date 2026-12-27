@@ -31,4 +31,4 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://phonelabonline.netlify.app/sitemap.xml
+Sitemap: https://phonelabonline.com/sitemap.xml

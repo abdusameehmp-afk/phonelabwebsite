@@ -7,7 +7,7 @@
 - Region: Alappuzha District, Kerala, India
 - Languages Supported on Website: English (en-IN) and Malayalam (ml-IN)
 - Service Areas: Pallana, Kumarakodi, Panoor Pallimukku, KV Jetty, Karthikappally, Haripad, and nearby Alappuzha areas.
-- Website: https://phonelabonline.netlify.app/
+- Website: https://phonelabonline.com/
 - Phone: +91 9744110848
 - WhatsApp: +91 9645650560 (https://wa.me/919645650560)
 - Instagram: https://www.instagram.com/phone_lab_00/
@@ -21,7 +21,7 @@
 5. Check & pay after testing the repaired device.
 
 ## Online Repair Tracking
-Customers who submit a booking online receive a unique Reference Number (format: `PL-YYMM-XXXXXXXX`) and can check live status (`New`, `Quoted`, `In Progress`, `Completed`, `Cancelled`) at https://phonelabonline.netlify.app/#track. No personal details (name, phone, address) are exposed in the public tracker.
+Customers who submit a booking online receive a unique Reference Number (format: `PL-YYMM-XXXXXXXX`) and can check live status (`New`, `Quoted`, `In Progress`, `Completed`, `Cancelled`) at https://phonelabonline.com/#track. No personal details (name, phone, address) are exposed in the public tracker.
 
 ## Frequently Asked Questions
 - **How much does a mobile repair cost at Phone Lab?** Exact pricing depends on the brand, model, and spare quality (OEM / quality alternative). Visitors can select their brand and issue on the website to request a quote on WhatsApp before work begins.
