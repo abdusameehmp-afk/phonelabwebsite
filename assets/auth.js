@@ -17,7 +17,7 @@
     if (!user) return null;
     const { data, error } = await sb()
       .from('admin_users')
-      .select('user_id, email, role, created_at')
+      .select('user_id, email, role, branch_id, display_name, created_at')
       .eq('user_id', user.id)
       .maybeSingle();
     if (error) {

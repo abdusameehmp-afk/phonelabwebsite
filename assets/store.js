@@ -114,7 +114,7 @@
     instagramUrl: 'https://www.instagram.com/phone_lab_00/',
     facebookUrl: 'https://www.facebook.com/profile.php?id=61581004570133',
     discountPercent: 5,
-    websiteDisplay: 'phoneslabsince2018.com',
+    websiteDisplay: 'phonelabonline.com',
     heroBadgeEn: 'Live Repair & Free Doorstep Pickup in Alappuzha',
     heroBadgeMl: 'ആലപ്പുഴയിൽ തത്സമയ റിപ്പയർ & ഫ്രീ ഡോർസ്റ്റെപ്പ് പിക്കപ്പ്',
     activeTheme: 'default',
@@ -231,6 +231,11 @@
     if (v === null || v === undefined || v === '') return '';
     return String(v).replace(/\.00$/, '');
   }
+  function safeHttpUrl(url) {
+    const clean = String(url || '').trim();
+    if (!clean) return '';
+    return /^https?:\/\//i.test(clean) ? clean : '';
+  }
   function safeImgUrl(url) {
     const clean = String(url || '').trim();
     if (!clean) return '';
@@ -241,6 +246,39 @@
     if (gdIdMatch) return 'https://drive.google.com/thumbnail?id=' + gdIdMatch[1] + '&sz=w1000';
     if (/^https?:\/\//i.test(clean) || clean.startsWith('assets/')) return clean;
     return '';
+  }
+  function parseMediaUrl(url, preferredType) {
+    const clean = String(url || '').trim();
+    if (!clean) return { kind: 'invalid', src: '', embedUrl: '', origUrl: '' };
+    const safeOrig = safeHttpUrl(clean) || (clean.startsWith('assets/') ? clean : '');
+    if (!safeOrig) return { kind: 'invalid', src: '', embedUrl: '', origUrl: '' };
+
+    const igMatch = clean.match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[a-zA-Z0-9._-]+\/)?(p|reel|tv)\/([a-zA-Z0-9_-]+)/i);
+    if (igMatch && (preferredType === 'auto' || !preferredType || preferredType === 'instagram')) {
+      return {
+        kind: 'instagram',
+        src: '',
+        embedUrl: 'https://www.instagram.com/' + igMatch[1].toLowerCase() + '/' + igMatch[2] + '/embed/captioned/',
+        origUrl: 'https://www.instagram.com/' + igMatch[1].toLowerCase() + '/' + igMatch[2] + '/'
+      };
+    }
+    const ytMatch = clean.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,15})/i);
+    if (ytMatch && (preferredType === 'auto' || !preferredType || preferredType === 'video' || preferredType === 'youtube')) {
+      return {
+        kind: 'youtube',
+        src: '',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1],
+        origUrl: safeOrig
+      };
+    }
+    if (preferredType === 'video' || /\.(mp4|webm|ogg|mov)(?:[?#]|$)/i.test(clean)) {
+      return { kind: 'video', src: safeOrig, embedUrl: '', origUrl: safeOrig };
+    }
+    const imgSrc = safeImgUrl(clean);
+    if (imgSrc) {
+      return { kind: 'image', src: imgSrc, embedUrl: '', origUrl: safeOrig };
+    }
+    return { kind: 'invalid', src: '', embedUrl: '', origUrl: '' };
   }
   function escapeHtml(str) {
     return String(str === null || str === undefined ? '' : str).replace(/[&<>"']/g, function (m) {
@@ -811,7 +849,7 @@
       addr_ml: b.addrMl || b.addrEn || '',
       hours_en: b.hoursEn || 'Timings: Call or WhatsApp to confirm',
       hours_ml: b.hoursMl || 'സമയം: വിളിച്ചോ വാട്സ്ആപ്പിലോ ഉറപ്പാക്കൂ',
-      map_url: b.mapUrl || 'https://maps.google.com',
+      map_url: safeHttpUrl(b.mapUrl) || 'https://maps.google.com',
       wa_label: b.waLabel || b.titleEn,
       call_number: sanitizeDigits(b.callNumber) || null,
       whatsapp_number: sanitizeDigits(b.whatsappNumber) || null
@@ -898,12 +936,17 @@
     };
   }
 
-  function csvCell(v) { return '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"'; }
+  function csvCell(v) {
+    let s = String(v === null || v === undefined ? '' : v);
+    // Neutralize spreadsheet formula injection (Excel / Google Sheets)
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
   function buildEnquiriesCsv(rows) {
-    const header = ['ID','Timestamp','Source','Type','Status','Language','Customer Name','Customer Phone','Place','Brand','Model','Issues','Service Mode','Branch ID','Accessory','Target Number','Instagram Discount','Estimated Amount','Notes'];
+    const header = ['ID','Ref Code','Timestamp','Source','Type','Status','Language','Customer Name','Customer Phone','Place','Brand','Model','Issues','Service Mode','Branch ID','Preferred Slot','Pickup Address','Device Condition','Live Status Note','Accessory','Target Number','Instagram Discount','Estimated Amount','Notes'];
     const lines = [header.map(csvCell).join(',')];
     rows.forEach(function (r) {
-      lines.push([r.id,r.timestamp,r.source,r.type,r.status,r.lang,r.customerName,r.customerPhone,r.place,r.brand,r.model,Array.isArray(r.issues)?r.issues.join('; '):r.issues,r.serviceMode,r.branchId,r.accessoryName,r.targetNumber,r.instaDiscount?'Yes':'No',r.estimatedAmount,r.notes].map(csvCell).join(','));
+      lines.push([r.id,r.refCode||'',r.timestamp,r.source,r.type,r.status,r.lang,r.customerName,r.customerPhone,r.place,r.brand,r.model,Array.isArray(r.issues)?r.issues.join('; '):r.issues,r.serviceMode,r.branchId,r.preferredSlot||'',r.pickupAddress||'',r.deviceCondition||'',r.statusNote||'',r.accessoryName,r.targetNumber,r.instaDiscount?'Yes':'No',r.estimatedAmount,r.notes].map(csvCell).join(','));
     });
     return lines.join('\r\n');
   }
@@ -955,7 +998,7 @@
 
   global.PhoneLabStore = {
     KEYS, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, ACC_CATEGORIES, DEFAULT_ACCESSORIES, DEFAULT_BRANDS, BRAND_COLORS, EVENT_THEMES, THEME_PRESETS, DEFAULT_WA_TEMPLATES, REPAIR_ISSUE_OPTIONS,
-    sanitizeDigits, slugify, makeId, escapeHtml, safeImgUrl, fmtMoney, renderTemplate,
+    sanitizeDigits, slugify, makeId, escapeHtml, safeHttpUrl, safeImgUrl, parseMediaUrl, fmtMoney, renderTemplate,
     getSettings, saveSettings, getCategories, getSubcategories, getBrands, getAccessories, saveAccessories, getEnquiries, getAdminLog, getRepairRates,
     syncPublicData, recordEnquiry, submitWebsiteBookingCloud, trackRepairByRefCloud, fetchAdminBundle, logAdminActionCloud,
     saveCategoryCloud, deleteCategoryCloud,
