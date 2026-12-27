@@ -77,11 +77,12 @@
     body[data-theme] #brands,
     body[data-theme] #track,
     body[data-theme] #services,
-    body[data-theme] #branches { background-color: var(--theme-card); transition: background-color 0.35s ease; }
+    body[data-theme] #branches,
+    body[data-theme] #faq { background-color: var(--theme-card); transition: background-color 0.35s ease; }
     body[data-theme] #book,
     body[data-theme] #accessories,
     body[data-theme] #how-it-works,
-    body[data-theme] #faq { background-color: var(--theme-section-alt); transition: background-color 0.35s ease; }
+    body[data-theme] #reviews { background-color: var(--theme-section-alt); transition: background-color 0.35s ease; }
     body[data-theme] header { background-color: color-mix(in srgb, var(--theme-card) 93%, transparent); }
     body[data-theme] #why-phone-lab { background: linear-gradient(135deg, var(--theme-bar), #0f172a 78%); transition: background 0.35s ease; }
     body[data-theme] footer { background-color: #0f172a; background-image: linear-gradient(180deg, color-mix(in srgb, var(--theme-bar) 32%, #0f172a), #0f172a); transition: background 0.35s ease; }
@@ -129,25 +130,29 @@
     body[data-card-style="elevated"] #servicesGrid > div,
     body[data-card-style="elevated"] #stepsGrid > div,
     body[data-card-style="elevated"] #branchesGrid > div,
-    body[data-card-style="elevated"] #faqList > div { box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22); }
+    body[data-card-style="elevated"] #faqList > div,
+    body[data-card-style="elevated"] .review-card { box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22); }
     body[data-card-style="glass"] .brand-card,
     body[data-card-style="glass"] .acc-card,
     body[data-card-style="glass"] #servicesGrid > div,
     body[data-card-style="glass"] #stepsGrid > div,
     body[data-card-style="glass"] #branchesGrid > div,
-    body[data-card-style="glass"] #faqList > div { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.72); box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.2); }
+    body[data-card-style="glass"] #faqList > div,
+    body[data-card-style="glass"] .review-card { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.72); box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.2); }
     body[data-card-style="bold-border"] .brand-card,
     body[data-card-style="bold-border"] .acc-card,
     body[data-card-style="bold-border"] #servicesGrid > div,
     body[data-card-style="bold-border"] #stepsGrid > div,
     body[data-card-style="bold-border"] #branchesGrid > div,
-    body[data-card-style="bold-border"] #faqList > div { border-width: 2px; border-color: var(--theme-accent); }
+    body[data-card-style="bold-border"] #faqList > div,
+    body[data-card-style="bold-border"] .review-card { border-width: 2px; border-color: var(--theme-accent); }
     body[data-card-style="clean"] .brand-card,
     body[data-card-style="clean"] .acc-card,
     body[data-card-style="clean"] #servicesGrid > div,
     body[data-card-style="clean"] #stepsGrid > div,
     body[data-card-style="clean"] #branchesGrid > div,
-    body[data-card-style="clean"] #faqList > div { box-shadow: none; }
+    body[data-card-style="clean"] #faqList > div,
+    body[data-card-style="clean"] .review-card { box-shadow: none; }
     body[data-radius="pill"] a.rounded-xl,
     body[data-radius="pill"] button.rounded-xl { border-radius: 9999px !important; }
     body[data-radius="sharp"] .rounded-2xl,
@@ -222,6 +227,7 @@
         <a href="#accessories" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navAccessories">Accessories</a>
         <a href="#how-it-works" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navHow">How It Works</a>
         <a href="#branches" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navBranches">Branches</a>
+        <a href="#reviews" class="hover:text-brand-700 transition whitespace-nowrap">Reviews</a>
         <a href="#faq" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navFaq">FAQ</a>
       </nav>
 
@@ -252,6 +258,7 @@
       <a href="#accessories" class="block py-1.5 hover:text-brand-700" data-i18n="navAccessories">Accessories</a>
       <a href="#how-it-works" class="block py-1.5 hover:text-brand-700" data-i18n="navHow">How It Works</a>
       <a href="#branches" class="block py-1.5 hover:text-brand-700" data-i18n="navBranches">Branches</a>
+      <a href="#reviews" class="block py-1.5 hover:text-brand-700">Reviews</a>
       <a href="#faq" class="block py-1.5 hover:text-brand-700" data-i18n="navFaq">FAQ</a>
       <div class="pt-2 border-t border-slate-100 flex items-center gap-3">
         <a href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-600 hover:text-pink-700">
@@ -728,8 +735,53 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="py-14 sm:py-16 bg-slate-50 border-t border-slate-200">
+    <!-- Google Maps Reviews Section (Real-Time Managed from Admin -> Reviews & FAQ) -->
+    <section id="reviews" class="py-14 sm:py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="max-w-2xl">
+            <p id="revEyebrow" class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1">Google Reviews</p>
+            <h2 id="revHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">What Our Customers Say</h2>
+            <p id="revSub" class="text-sm text-slate-600 mt-1.5">Real feedback from Phone Lab customers across Alappuzha — updated live from Admin.</p>
+          </div>
+          <!-- Overall Google Rating Summary Card -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:px-5 shadow-sm flex flex-wrap items-center gap-4 shrink-0">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span id="revAvgScore" class="text-xl font-extrabold text-slate-900">5.0</span>
+                  <span id="revAvgStars" class="text-amber-400 text-sm tracking-tight" aria-label="Average star rating">★★★★★</span>
+                </div>
+                <div id="revTotalCount" class="text-[11px] font-semibold text-slate-500">Google Maps Reviews</div>
+              </div>
+            </div>
+            <a id="revWriteBtn" href="https://www.google.com/maps/search/?api=1&query=Phone+Lab+Kumarakodi+Pallana+Alappuzha" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition whitespace-nowrap shadow-sm">
+              <i data-lucide="star" class="w-3.5 h-3.5"></i>
+              <span id="revWriteLabel">Write a Review</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="revBranchFilters" class="hidden flex flex-wrap gap-2"></div>
+        <div id="reviewsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="reviewsEmpty" class="hidden bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center space-y-2 text-sm text-slate-600">
+          <div class="text-amber-400 text-xl">★★★★★</div>
+          <p class="font-semibold text-slate-800">Visited Phone Lab recently?</p>
+          <p class="text-xs text-slate-500">Share your experience on Google Maps — customer reviews added in Admin appear here live.</p>
+          <a id="revEmptyCta" href="https://www.google.com/maps/search/?api=1&query=Phone+Lab+Kumarakodi+Pallana+Alappuzha" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 mt-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+            Rate us on Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Live-Editable from Admin -> Reviews & FAQ) -->
+    <section id="faq" class="py-14 sm:py-16 bg-white border-t border-slate-200">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10">
           <p class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1" data-i18n="faqEyebrow">Got Questions?</p>
@@ -1497,6 +1549,8 @@
       window.__plPickupPopupEnabled = activeTokens.pickupPopupEnabled !== false;
       if (typeof updatePickupPopupLang === 'function') updatePickupPopupLang();
       if (typeof renderEventCountdown === 'function') renderEventCountdown(activeTokens.countdown);
+      if (typeof renderReviews === 'function') renderReviews();
+      if (typeof renderFaqs === 'function') renderFaqs();
       const bannerEl = document.getElementById('eventBanner');
       const bannerMsg = state.lang === 'ml' ? (s.eventBannerMl || s.eventBannerEn) : (s.eventBannerEn || s.eventBannerMl);
       if (bannerEl) {
@@ -1776,20 +1830,33 @@
       `).join('');
     }
 
+    function getActiveFaqs() {
+      const custom = state.settings && state.settings.customThemeJson && state.settings.customThemeJson.faqItems;
+      if (Array.isArray(custom) && custom.length) {
+        const visible = custom.filter(f => f && f.isVisible !== false && (f.enQ || f.mlQ));
+        if (visible.length) return visible;
+      }
+      return FAQS;
+    }
+
     function renderFaqs() {
       const list = document.getElementById('faqList');
-      list.innerHTML = FAQS.map((f, idx) => {
+      if (!list) return;
+      const items = getActiveFaqs();
+      list.innerHTML = items.map((f, idx) => {
         const isOpen = idx === 0;
         const bodyId = `faq-panel-${idx}`;
+        const q = state.lang === 'ml' ? (f.mlQ || f.enQ || '') : (f.enQ || f.mlQ || '');
+        const a = state.lang === 'ml' ? (f.mlA || f.enA || '') : (f.enA || f.mlA || '');
         return `
         <div class="faq-item ${isOpen ? 'open' : ''} bg-white border border-slate-200 rounded-2xl overflow-hidden">
           <button type="button" aria-expanded="${isOpen}" aria-controls="${bodyId}" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-4 text-left font-bold text-sm text-slate-900 hover:bg-slate-50 transition">
-            <span>${state.lang === 'ml' ? f.mlQ : f.enQ}</span>
+            <span>${escapeHtml(q)}</span>
             <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-500 shrink-0"></i>
           </button>
           <div id="${bodyId}" class="faq-body">
             <div class="faq-inner">
-              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">${state.lang === 'ml' ? f.mlA : f.enA}</p>
+              <p class="px-5 pb-4 text-sm text-slate-600 leading-relaxed">${escapeHtml(a)}</p>
             </div>
           </div>
         </div>
@@ -1803,6 +1870,115 @@
           btn.setAttribute('aria-expanded', String(open));
         });
       });
+    }
+
+    function renderReviews() {
+      const sec = document.getElementById('reviews');
+      const grid = document.getElementById('reviewsGrid');
+      const empty = document.getElementById('reviewsEmpty');
+      if (!sec || !grid || !empty) return;
+      const custom = (state.settings && state.settings.customThemeJson) || {};
+      const cfg = (custom.reviewsConfig && typeof custom.reviewsConfig === 'object') ? custom.reviewsConfig : {};
+      const rawList = Array.isArray(custom.reviewsList) ? custom.reviewsList : [];
+      const ml = state.lang === 'ml';
+
+      const ey = document.getElementById('revEyebrow');
+      const hd = document.getElementById('revHeading');
+      const sb = document.getElementById('revSub');
+      const wl = document.getElementById('revWriteLabel');
+      if (ey) ey.textContent = ml ? 'Google റിവ്യൂകൾ' : 'Google Reviews';
+      if (hd) hd.textContent = ml ? 'ഞങ്ങളുടെ ഉപഭോക്താക്കൾ പറയുന്നത്' : 'What Our Customers Say';
+      if (sb) sb.textContent = ml ? 'ആലപ്പുഴയിലെ Phone Lab ഉപഭോക്താക്കളുടെ യഥാർത്ഥ അനുഭവങ്ങൾ — തത്സമയം അപ്ഡേറ്റ് ചെയ്യപ്പെടുന്നു.' : 'Verified feedback from Phone Lab customers across Alappuzha — synced live from Admin.';
+      if (wl) wl.textContent = ml ? 'Google-ൽ റിവ്യൂ എഴുതൂ' : 'Write a Review';
+
+      if (cfg.enabled === false) { sec.classList.add('hidden'); return; }
+      sec.classList.remove('hidden');
+
+      const defaultMap = (state.settings && state.settings.branches && state.settings.branches[0] && state.settings.branches[0].mapUrl) || 'https://www.google.com/maps/search/?api=1&query=Phone+Lab+Kumarakodi+Pallana+Alappuzha';
+      const reviewUrl = STORE.safeHttpUrl(cfg.googleReviewUrl) || STORE.safeHttpUrl(defaultMap) || 'https://maps.google.com';
+      const writeBtn = document.getElementById('revWriteBtn');
+      const emptyCta = document.getElementById('revEmptyCta');
+      if (writeBtn) writeBtn.href = reviewUrl;
+      if (emptyCta) emptyCta.href = reviewUrl;
+
+      const visibleAll = rawList.filter(r => r && r.isVisible !== false && r.author && r.text);
+      const selectedBranch = window.__plReviewBranchFilter || 'all';
+      const filtered = selectedBranch === 'all' ? visibleAll : visibleAll.filter(r => (r.branchId || '') === selectedBranch);
+
+      // Summary stats
+      const computedAvg = visibleAll.length ? (visibleAll.reduce((sum, r) => sum + Math.min(5, Math.max(1, Number(r.rating) || 5)), 0) / visibleAll.length) : 5;
+      const showAvg = cfg.averageRating !== undefined && cfg.averageRating !== '' && Number(cfg.averageRating) > 0 ? Number(cfg.averageRating) : computedAvg;
+      const showTotal = cfg.totalReviews !== undefined && cfg.totalReviews !== '' && Number(cfg.totalReviews) >= 0 ? Number(cfg.totalReviews) : visibleAll.length;
+      const avgEl = document.getElementById('revAvgScore');
+      const starsEl = document.getElementById('revAvgStars');
+      const cntEl = document.getElementById('revTotalCount');
+      if (avgEl) avgEl.textContent = showAvg.toFixed(1);
+      if (starsEl) {
+        const rounded = Math.round(showAvg);
+        starsEl.textContent = '★'.repeat(Math.min(5, rounded)) + '☆'.repeat(Math.max(0, 5 - rounded));
+      }
+      if (cntEl) cntEl.textContent = showTotal > 0 ? (ml ? `${showTotal} Google റിവ്യൂകൾ` : `Based on ${showTotal} Google review${showTotal === 1 ? '' : 's'}`) : (ml ? 'Google Maps റിവ്യൂകൾ' : 'Google Maps Reviews');
+
+      // Branch filter pills (shown when reviews span multiple branches)
+      const fWrap = document.getElementById('revBranchFilters');
+      const branchIds = [...new Set(visibleAll.map(r => r.branchId).filter(Boolean))];
+      if (fWrap) {
+        if (branchIds.length > 1) {
+          fWrap.classList.remove('hidden');
+          const brMap = {};
+          (state.settings.branches || []).forEach(b => { brMap[b.id] = ml ? (b.badgeMl || b.titleMl || b.badgeEn) : (b.badgeEn || b.titleEn); });
+          fWrap.innerHTML = `<button type="button" data-rev-br="all" class="acc-filter ${selectedBranch === 'all' ? 'active' : ''} text-xs font-semibold px-3.5 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 transition">${ml ? 'എല്ലാം' : 'All Branches'}</button>` +
+            branchIds.map(id => `<button type="button" data-rev-br="${escapeHtml(id)}" class="acc-filter ${selectedBranch === id ? 'active' : ''} text-xs font-semibold px-3.5 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 transition">${escapeHtml(brMap[id] || id)}</button>`).join('');
+          fWrap.querySelectorAll('[data-rev-br]').forEach(btn => btn.addEventListener('click', () => {
+            window.__plReviewBranchFilter = btn.dataset.revBr;
+            renderReviews();
+          }));
+        } else {
+          fWrap.classList.add('hidden');
+          fWrap.innerHTML = '';
+        }
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      const brLabelMap = {};
+      (state.settings.branches || []).forEach(b => { brLabelMap[b.id] = ml ? (b.badgeMl || b.badgeEn || b.titleMl) : (b.badgeEn || b.titleEn); });
+
+      grid.innerHTML = filtered.map(r => {
+        const rating = Math.min(5, Math.max(1, Math.round(Number(r.rating) || 5)));
+        const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        const initials = String(r.author || 'P').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        const brTag = r.branchId && brLabelMap[r.branchId] ? brLabelMap[r.branchId] : '';
+        return `
+          <article class="review-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between gap-4 transition hover:-translate-y-0.5">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-extrabold text-xs flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(r.author)}</div>
+                    <div class="flex items-center gap-1.5 text-[11px] text-slate-500 flex-wrap">
+                      <span>${escapeHtml(r.date || 'Google Maps')}</span>
+                      ${brTag ? `<span>· ${escapeHtml(brTag)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 shrink-0">${escapeHtml(r.source || 'Google')}</span>
+              </div>
+              <div class="text-amber-400 text-sm tracking-tight" aria-label="${rating} out of 5 stars">${stars}</div>
+              <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">“${escapeHtml(r.text)}”</p>
+            </div>
+            ${r.ownerReply ? `
+              <div class="bg-slate-50 border-l-2 border-brand-600 rounded-r-xl px-3 py-2 text-xs text-slate-600">
+                <div class="font-bold text-slate-800 text-[11px] mb-0.5">${ml ? 'Phone Lab മറുപടി' : 'Response from Phone Lab'}</div>
+                <div class="leading-relaxed">${escapeHtml(r.ownerReply)}</div>
+              </div>` : ''}
+          </article>`;
+      }).join('');
     }
 
     function getSelectedIssueLabels() {
