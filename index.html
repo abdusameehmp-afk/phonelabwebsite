@@ -947,6 +947,10 @@
         phonePh: 'e.g. 9876543210',
         lblPlace: 'Area / Landmark (Optional)',
         placePh: 'e.g. Pallana, Haripad',
+        lblSlot: 'Preferred Time Slot (Optional)',
+        lblCondition: 'Device Condition / Notes (Optional)',
+        lblPickupAddr: 'Pickup Address / Directions (Optional)',
+        btnBookRef: 'Submit & Get Tracking Ref #',
         instaCheck: 'I follow <strong>@phone_lab_00</strong> on Instagram — include my <strong>5% follower discount</strong> request!',
         sumTitle: 'Repair Request Summary',
         sumBadge: 'Quote on WhatsApp',
@@ -1107,6 +1111,10 @@
         phonePh: 'ഉദാ: 9876543210',
         lblPlace: 'സ്ഥലം / ലാൻഡ്‌മാർക്ക് (ഐച്ഛികം)',
         placePh: 'ഉദാ: പല്ലന, ഹരിപ്പാട്',
+        lblSlot: 'ഇഷ്ട സമയം (ഐച്ഛികം)',
+        lblCondition: 'ഫോണിന്റെ അവസ്ഥ / കുറിപ്പ് (ഐച്ഛികം)',
+        lblPickupAddr: 'പിക്കപ്പ് വിലാസം / വഴി (ഐച്ഛികം)',
+        btnBookRef: 'സബ്മിറ്റ് ചെയ്ത് ട്രാക്കിംഗ് Ref # നേടൂ',
         instaCheck: 'ഞാൻ Instagram-ൽ <strong>@phone_lab_00</strong> ഫോളോ ചെയ്യുന്നു — <strong>5% ഡിസ്കൗണ്ട്</strong> ഉൾപ്പെടുത്തൂ!',
         sumTitle: 'റിപ്പയർ ബുക്കിംഗ് വിവരങ്ങൾ',
         sumBadge: 'വാട്സ്ആപ്പ് ക്വോട്ട്',
@@ -2601,11 +2609,10 @@
     });
 
     // Live Event / New Year Countdown Card (controlled from Admin)
-    let __plCountdownTimer = null;
     function renderEventCountdown(cfg) {
       const sec = document.getElementById('eventCountdownSection');
       const box = document.getElementById('eventCountdownBox');
-      if (__plCountdownTimer) { clearInterval(__plCountdownTimer); __plCountdownTimer = null; }
+      if (window.__plCountdownTimer) { clearInterval(window.__plCountdownTimer); window.__plCountdownTimer = null; }
       if (!sec || !box) return;
       if (!cfg || typeof cfg !== 'object' || !cfg.enabled || !cfg.targetIso) {
         sec.classList.add('hidden');
@@ -2633,7 +2640,7 @@
           if (cfg.autoHideOnEnd) {
             sec.classList.add('hidden');
             box.innerHTML = '';
-            if (__plCountdownTimer) { clearInterval(__plCountdownTimer); __plCountdownTimer = null; }
+            if (window.__plCountdownTimer) { clearInterval(window.__plCountdownTimer); window.__plCountdownTimer = null; }
             return;
           }
           sec.classList.remove('hidden');
@@ -2646,7 +2653,7 @@
               </div>
               ${ctaLabel && ctaUrl ? `<a href="${escapeHtml(ctaUrl)}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold shadow-sm transition shrink-0">${escapeHtml(ctaLabel)}</a>` : ''}
             </div>`;
-          if (__plCountdownTimer) { clearInterval(__plCountdownTimer); __plCountdownTimer = null; }
+          if (window.__plCountdownTimer) { clearInterval(window.__plCountdownTimer); window.__plCountdownTimer = null; }
           return;
         }
 
@@ -2697,12 +2704,12 @@
       };
 
       draw();
-      __plCountdownTimer = setInterval(draw, 1000);
+      window.__plCountdownTimer = setInterval(draw, 1000);
     }
 
-    const QP_SESSION_KEY = 'pl_pickup_popup_closed_session';
-    const QP_DAY_KEY = 'pl_pickup_popup_hide_day';
-    let lastPickupTrigger = null;
+    var QP_SESSION_KEY = 'pl_pickup_popup_closed_session';
+    var QP_DAY_KEY = 'pl_pickup_popup_hide_day';
+    var lastPickupTrigger = null;
 
     function getTodayKey() {
       const d = new Date();
