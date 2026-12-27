@@ -8,17 +8,17 @@
   "theme_color": "#4d5270",
   "icons": [
     {
-      "src": "assets/favicon.png",
+      "src": "assets/branding/favicon.png",
       "sizes": "64x64",
       "type": "image/png"
     },
     {
-      "src": "assets/apple-touch-icon.png",
+      "src": "assets/branding/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "assets/logo-mark.png",
+      "src": "assets/branding/logo-mark.png",
       "sizes": "256x256",
       "type": "image/png"
     }
