@@ -7,7 +7,7 @@
   <meta name="description" content="Trusted mobile and laptop repair in Alappuzha, Kerala. Live display and battery replacement, free doorstep pickup &amp; delivery, accessories, and SIM services at Kumarakodi (Pallana), Panoor Pallimukku, and KV Jetty." />
   <meta name="keywords" content="Phone Lab, mobile repair Alappuzha, phone repair Pallana, doorstep mobile repair, live screen replacement, battery replacement, laptop repair Alappuzha, mobile accessories, Panoor Pallimukku, KV Jetty" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="theme-color" content="#4d5270" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Phone Lab — Live Mobile &amp; Laptop Repair in Alappuzha" />
   <meta property="og:description" content="Live display &amp; battery replacement, free doorstep pickup &amp; delivery, mobile accessories &amp; SIM services across 3 branches in Alappuzha." />
@@ -25,8 +25,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=9"></script>
-  <script src="assets/store.js?v=9"></script>
+  <script src="assets/supabase-config.js?v=10"></script>
+  <script src="assets/store.js?v=10"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -1445,7 +1445,7 @@
         if (titleEl) titleEl.textContent = state.lang === 'ml' ? b.titleMl : b.titleEn;
         if (addrEl) addrEl.textContent = state.lang === 'ml' ? b.addrMl : b.addrEn;
         if (hoursEl) hoursEl.textContent = state.lang === 'ml' ? b.hoursMl : b.hoursEn;
-        if (mapEl && b.mapUrl) mapEl.href = b.mapUrl;
+        if (mapEl && STORE.safeHttpUrl(b.mapUrl)) mapEl.href = STORE.safeHttpUrl(b.mapUrl);
       });
 
       // Website domain text in footer
@@ -1553,7 +1553,7 @@
                    class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
                   <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i> <span>${t('brWa')}</span>
                 </a>
-                <a href="${escapeHtml(b.mapUrl || 'https://maps.google.com')}" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="${escapeHtml(b.id)}"
+                <a href="${escapeHtml(STORE.safeHttpUrl(b.mapUrl) || 'https://maps.google.com')}" target="_blank" rel="noopener noreferrer" data-track-type="maps_click" data-branch-id="${escapeHtml(b.id)}"
                    class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-2.5 rounded-xl transition whitespace-nowrap">
                   <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> <span>${t('brMap')}</span>
                 </a>
