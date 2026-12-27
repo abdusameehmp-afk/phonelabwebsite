@@ -25,8 +25,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=10"></script>
-  <script src="assets/store.js?v=10"></script>
+  <script src="assets/supabase-config.js?v=11"></script>
+  <script src="assets/store.js?v=11"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -78,11 +78,12 @@
     body[data-theme] #track,
     body[data-theme] #services,
     body[data-theme] #branches,
-    body[data-theme] #faq { background-color: var(--theme-card); transition: background-color 0.35s ease; }
+    body[data-theme] #reviews { background-color: var(--theme-card); transition: background-color 0.35s ease; }
     body[data-theme] #book,
     body[data-theme] #accessories,
     body[data-theme] #how-it-works,
-    body[data-theme] #reviews { background-color: var(--theme-section-alt); transition: background-color 0.35s ease; }
+    body[data-theme] #gallery,
+    body[data-theme] #faq { background-color: var(--theme-section-alt); transition: background-color 0.35s ease; }
     body[data-theme] header { background-color: color-mix(in srgb, var(--theme-card) 93%, transparent); }
     body[data-theme] #why-phone-lab { background: linear-gradient(135deg, var(--theme-bar), #0f172a 78%); transition: background 0.35s ease; }
     body[data-theme] footer { background-color: #0f172a; background-image: linear-gradient(180deg, color-mix(in srgb, var(--theme-bar) 32%, #0f172a), #0f172a); transition: background 0.35s ease; }
@@ -131,28 +132,32 @@
     body[data-card-style="elevated"] #stepsGrid > div,
     body[data-card-style="elevated"] #branchesGrid > div,
     body[data-card-style="elevated"] #faqList > div,
-    body[data-card-style="elevated"] .review-card { box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22); }
+    body[data-card-style="elevated"] .review-card,
+    body[data-card-style="elevated"] .gallery-card { box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.22); }
     body[data-card-style="glass"] .brand-card,
     body[data-card-style="glass"] .acc-card,
     body[data-card-style="glass"] #servicesGrid > div,
     body[data-card-style="glass"] #stepsGrid > div,
     body[data-card-style="glass"] #branchesGrid > div,
     body[data-card-style="glass"] #faqList > div,
-    body[data-card-style="glass"] .review-card { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.72); box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.2); }
+    body[data-card-style="glass"] .review-card,
+    body[data-card-style="glass"] .gallery-card { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.72); box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.2); }
     body[data-card-style="bold-border"] .brand-card,
     body[data-card-style="bold-border"] .acc-card,
     body[data-card-style="bold-border"] #servicesGrid > div,
     body[data-card-style="bold-border"] #stepsGrid > div,
     body[data-card-style="bold-border"] #branchesGrid > div,
     body[data-card-style="bold-border"] #faqList > div,
-    body[data-card-style="bold-border"] .review-card { border-width: 2px; border-color: var(--theme-accent); }
+    body[data-card-style="bold-border"] .review-card,
+    body[data-card-style="bold-border"] .gallery-card { border-width: 2px; border-color: var(--theme-accent); }
     body[data-card-style="clean"] .brand-card,
     body[data-card-style="clean"] .acc-card,
     body[data-card-style="clean"] #servicesGrid > div,
     body[data-card-style="clean"] #stepsGrid > div,
     body[data-card-style="clean"] #branchesGrid > div,
     body[data-card-style="clean"] #faqList > div,
-    body[data-card-style="clean"] .review-card { box-shadow: none; }
+    body[data-card-style="clean"] .review-card,
+    body[data-card-style="clean"] .gallery-card { box-shadow: none; }
     body[data-radius="pill"] a.rounded-xl,
     body[data-radius="pill"] button.rounded-xl { border-radius: 9999px !important; }
     body[data-radius="sharp"] .rounded-2xl,
@@ -227,6 +232,7 @@
         <a href="#accessories" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navAccessories">Accessories</a>
         <a href="#how-it-works" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navHow">How It Works</a>
         <a href="#branches" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navBranches">Branches</a>
+        <a href="#gallery" class="hover:text-brand-700 transition whitespace-nowrap">Gallery</a>
         <a href="#reviews" class="hover:text-brand-700 transition whitespace-nowrap">Reviews</a>
         <a href="#faq" class="hover:text-brand-700 transition whitespace-nowrap" data-i18n="navFaq">FAQ</a>
       </nav>
@@ -258,6 +264,7 @@
       <a href="#accessories" class="block py-1.5 hover:text-brand-700" data-i18n="navAccessories">Accessories</a>
       <a href="#how-it-works" class="block py-1.5 hover:text-brand-700" data-i18n="navHow">How It Works</a>
       <a href="#branches" class="block py-1.5 hover:text-brand-700" data-i18n="navBranches">Branches</a>
+      <a href="#gallery" class="block py-1.5 hover:text-brand-700">Gallery &amp; Instagram</a>
       <a href="#reviews" class="block py-1.5 hover:text-brand-700">Reviews</a>
       <a href="#faq" class="block py-1.5 hover:text-brand-700" data-i18n="navFaq">FAQ</a>
       <div class="pt-2 border-t border-slate-100 flex items-center gap-3">
@@ -735,8 +742,32 @@
       </div>
     </section>
 
+    <!-- Instagram Posts & Media Gallery (Real-Time Managed from Admin -> Gallery & IG) -->
+    <section id="gallery" class="py-14 sm:py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p id="galEyebrow" class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1">Instagram &amp; Gallery</p>
+            <h2 id="galHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Latest from @phone_lab_00</h2>
+            <p id="galSub" class="text-sm text-slate-600 mt-1.5">Real repair posts, reels, shop photos &amp; videos from Phone Lab — follow us on Instagram for 5% OFF!</p>
+          </div>
+          <a id="galProfileBtn" href="https://www.instagram.com/phone_lab_00/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:opacity-95 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md transition whitespace-nowrap shrink-0">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span id="galProfileLabel">Follow @phone_lab_00</span>
+          </a>
+        </div>
+
+        <div id="galFilterBar" class="hidden flex flex-wrap gap-2"></div>
+        <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start"></div>
+        <div id="galleryEmpty" class="hidden bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">
+          No gallery items in this filter yet.
+        </div>
+      </div>
+    </section>
+
     <!-- Google Maps Reviews Section (Real-Time Managed from Admin -> Reviews & FAQ) -->
-    <section id="reviews" class="py-14 sm:py-16 bg-slate-50 border-t border-slate-200">
+    <section id="reviews" class="py-14 sm:py-16 bg-white border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div class="max-w-2xl">
@@ -1549,6 +1580,7 @@
       window.__plPickupPopupEnabled = activeTokens.pickupPopupEnabled !== false;
       if (typeof updatePickupPopupLang === 'function') updatePickupPopupLang();
       if (typeof renderEventCountdown === 'function') renderEventCountdown(activeTokens.countdown);
+      if (typeof renderGallery === 'function') renderGallery();
       if (typeof renderReviews === 'function') renderReviews();
       if (typeof renderFaqs === 'function') renderFaqs();
       const bannerEl = document.getElementById('eventBanner');
@@ -1828,6 +1860,126 @@
           <p class="text-xs text-slate-600 leading-relaxed">${state.lang === 'ml' ? st.mlD : st.enD}</p>
         </div>
       `).join('');
+    }
+
+    const DEFAULT_GALLERY_ITEMS = [
+      {
+        id: 'ig-default-1',
+        type: 'instagram',
+        url: 'https://www.instagram.com/p/DcpaiXTBsZ8/',
+        title: 'Phone Lab — Latest Update',
+        caption: 'Watch live repairs & updates on @phone_lab_00',
+        isPinned: true,
+        isVisible: true
+      }
+    ];
+
+    function renderGallery() {
+      const sec = document.getElementById('gallery');
+      const grid = document.getElementById('galleryGrid');
+      const empty = document.getElementById('galleryEmpty');
+      if (!sec || !grid || !empty) return;
+      const custom = (state.settings && state.settings.customThemeJson) || {};
+      const cfg = (custom.galleryConfig && typeof custom.galleryConfig === 'object') ? custom.galleryConfig : {};
+      const rawItems = Array.isArray(custom.galleryItems) ? custom.galleryItems : DEFAULT_GALLERY_ITEMS;
+      const ml = state.lang === 'ml';
+
+      if (cfg.enabled === false) { sec.classList.add('hidden'); return; }
+      sec.classList.remove('hidden');
+
+      const handle = (state.settings && state.settings.instagramHandle) || 'phone_lab_00';
+      const igUrl = STORE.safeHttpUrl(cfg.profileUrl) || STORE.safeHttpUrl(state.settings && state.settings.instagramUrl) || `https://www.instagram.com/${handle}/`;
+      const ey = document.getElementById('galEyebrow');
+      const hd = document.getElementById('galHeading');
+      const sb = document.getElementById('galSub');
+      const pb = document.getElementById('galProfileBtn');
+      const pl = document.getElementById('galProfileLabel');
+      if (ey) ey.textContent = ml ? 'Instagram & ഗാലറി' : 'Instagram & Gallery';
+      if (hd) hd.textContent = ml ? (cfg.titleMl || `@${handle}-ൽ നിന്നുള്ള പുതിയ പോസ്റ്റുകൾ`) : (cfg.titleEn || `Latest from @${handle}`);
+      if (sb) sb.textContent = ml ? (cfg.subtitleMl || 'ലൈവ് റിപ്പയർ പോസ്റ്റുകൾ, റീലുകൾ, ഷോപ്പ് ഫോട്ടോകൾ & വീഡിയോകൾ — Instagram ഫോളോ ചെയ്ത് 5% OFF നേടൂ!') : (cfg.subtitleEn || 'Real repair posts, reels, shop photos & videos from Phone Lab — follow us on Instagram for 5% OFF!');
+      if (pb) pb.href = igUrl;
+      if (pl) pl.textContent = ml ? `@${handle} ഫോളോ ചെയ്യൂ` : `Follow @${handle}`;
+
+      const showCaptions = cfg.showCaptions !== false;
+      const cols = Number(cfg.columns) === 4 ? 'lg:grid-cols-4' : (Number(cfg.columns) === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3');
+      grid.className = `grid sm:grid-cols-2 ${cols} gap-5 items-start`;
+
+      const visibleAll = rawItems
+        .filter(item => item && item.isVisible !== false && item.url)
+        .map(item => Object.assign({}, item, { parsed: STORE.parseMediaUrl(item.url, item.type || 'auto') }))
+        .filter(item => item.parsed.kind !== 'invalid')
+        .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
+
+      const fBar = document.getElementById('galFilterBar');
+      const activeFilter = window.__plGalleryFilter || 'all';
+      const hasIg = visibleAll.some(x => x.parsed.kind === 'instagram');
+      const hasImg = visibleAll.some(x => x.parsed.kind === 'image');
+      const hasVid = visibleAll.some(x => x.parsed.kind === 'video' || x.parsed.kind === 'youtube');
+      const kindsCount = (hasIg ? 1 : 0) + (hasImg ? 1 : 0) + (hasVid ? 1 : 0);
+      if (fBar) {
+        if (cfg.showFilters !== false && kindsCount > 1) {
+          fBar.classList.remove('hidden');
+          const tabs = [
+            { id: 'all', label: ml ? 'എല്ലാം' : 'All' },
+            hasIg ? { id: 'instagram', label: 'Instagram' } : null,
+            hasImg ? { id: 'image', label: ml ? 'ഫോട്ടോകൾ' : 'Photos' } : null,
+            hasVid ? { id: 'video', label: ml ? 'വീഡിയോകൾ' : 'Videos' } : null
+          ].filter(Boolean);
+          fBar.innerHTML = tabs.map(t => `<button type="button" data-gal-filter="${t.id}" class="acc-filter ${activeFilter === t.id ? 'active' : ''} text-xs font-semibold px-3.5 py-1.5 rounded-full border border-slate-300 bg-white text-slate-700 transition">${escapeHtml(t.label)}</button>`).join('');
+          fBar.querySelectorAll('[data-gal-filter]').forEach(btn => btn.addEventListener('click', () => {
+            window.__plGalleryFilter = btn.dataset.galFilter;
+            renderGallery();
+          }));
+        } else {
+          fBar.classList.add('hidden');
+          fBar.innerHTML = '';
+        }
+      }
+
+      const filtered = visibleAll.filter(x => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'video') return x.parsed.kind === 'video' || x.parsed.kind === 'youtube';
+        return x.parsed.kind === activeFilter;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const p = item.parsed;
+        const badgeLabel = p.kind === 'instagram' ? 'Instagram' : (p.kind === 'image' ? (ml ? 'ഫോട്ടോ' : 'Photo') : (ml ? 'വീഡിയോ' : 'Video'));
+        let mediaHtml = '';
+        if (p.kind === 'instagram') {
+          mediaHtml = `<iframe src="${escapeHtml(p.embedUrl)}" loading="lazy" allowtransparency="true" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="${escapeHtml(item.title || 'Instagram post')}" class="w-full h-[520px] border-0 bg-white"></iframe>`;
+        } else if (p.kind === 'youtube') {
+          mediaHtml = `<div class="aspect-video bg-black"><iframe src="${escapeHtml(p.embedUrl)}" loading="lazy" allowfullscreen title="${escapeHtml(item.title || 'Video')}" class="w-full h-full border-0"></iframe></div>`;
+        } else if (p.kind === 'video') {
+          mediaHtml = `<video src="${escapeHtml(p.src)}" controls playsinline preload="metadata" class="w-full max-h-[420px] bg-black"></video>`;
+        } else {
+          mediaHtml = `<img src="${escapeHtml(p.src)}" alt="${escapeHtml(item.title || 'Phone Lab gallery photo')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.alt='Image unavailable — check link sharing'" class="w-full h-64 object-cover bg-slate-100" />`;
+        }
+        return `
+          <article class="gallery-card bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative">${mediaHtml}
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 pointer-events-none">
+                ${item.isPinned ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white shadow">Pinned</span>` : ''}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white backdrop-blur">${escapeHtml(badgeLabel)}</span>
+              </div>
+            </div>
+            ${showCaptions && (item.title || item.caption) ? `
+              <div class="p-4 flex items-start justify-between gap-2 border-t border-slate-100">
+                <div class="min-w-0">
+                  ${item.title ? `<div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.title)}</div>` : ''}
+                  ${item.caption ? `<p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(item.caption)}</p>` : ''}
+                </div>
+                <a href="${escapeHtml(p.origUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open original post" class="text-[11px] font-bold text-brand-700 hover:underline shrink-0 whitespace-nowrap">${ml ? 'തുറക്കുക ↗' : 'Open ↗'}</a>
+              </div>` : ''}
+          </article>`;
+      }).join('');
     }
 
     function getActiveFaqs() {

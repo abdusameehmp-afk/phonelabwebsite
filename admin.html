@@ -17,9 +17,9 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js"></script>
-  <script src="assets/supabase-config.js?v=10"></script>
-  <script src="assets/store.js?v=10"></script>
-  <script src="assets/auth.js?v=10"></script>
+  <script src="assets/supabase-config.js?v=11"></script>
+  <script src="assets/store.js?v=11"></script>
+  <script src="assets/auth.js?v=11"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -447,6 +447,11 @@
             <i data-lucide="star" class="w-4 h-4 shrink-0"></i>
             <span class="flex-1 text-left">Reviews &amp; FAQ</span>
             <span id="tabRevCount" class="nav-badge bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
+          </button>
+          <button type="button" data-tab="gallery" class="tab-btn inline-flex items-center gap-2.5 text-xs font-bold px-3 py-2.5 whitespace-nowrap">
+            <i data-lucide="instagram" class="w-4 h-4 shrink-0"></i>
+            <span class="flex-1 text-left">Gallery &amp; IG</span>
+            <span id="tabGalCount" class="nav-badge bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
           </button>
           <button type="button" data-tab="logs" class="tab-btn inline-flex items-center gap-2.5 text-xs font-bold px-3 py-2.5 whitespace-nowrap">
             <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
@@ -1225,6 +1230,74 @@
         </div>
       </section>
 
+      <!-- TAB: GALLERY & INSTAGRAM POSTS -->
+      <section id="tab-gallery" class="tab-panel space-y-5">
+        <div class="saas-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="section-title text-xl flex items-center gap-2"><i data-lucide="instagram" class="w-5 h-5 text-pink-600"></i> Instagram &amp; Media Gallery Settings</h2>
+              <p class="section-subtitle">Show real <strong>@phone_lab_00</strong> Instagram posts/reels, shop photos (Google Drive auto-converts!), and videos live on <code>index.html</code>.</p>
+            </div>
+            <button type="button" id="saveGalCfgBtn" class="btn-primary-ui">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i> Save Gallery Settings
+            </button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap gap-4 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-slate-800">
+                <input id="galCfgEnabled" type="checkbox" checked class="rounded border-slate-300 text-brand-700 focus:ring-brand-600 w-4 h-4" />
+                Show Gallery &amp; Instagram section on website
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-slate-800">
+                <input id="galCfgCaptions" type="checkbox" checked class="rounded border-slate-300 text-brand-700 focus:ring-brand-600 w-4 h-4" />
+                Show captions &amp; Open link
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-slate-800">
+                <input id="galCfgFilters" type="checkbox" checked class="rounded border-slate-300 text-brand-700 focus:ring-brand-600 w-4 h-4" />
+                Show All / Instagram / Photos / Videos filter pills
+              </label>
+            </div>
+            <div>
+              <label for="galCfgTitleEn" class="ui-label">Heading (EN)</label>
+              <input id="galCfgTitleEn" type="text" placeholder="Latest from @phone_lab_00" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="galCfgTitleMl" class="ui-label">Heading (ML)</label>
+              <input id="galCfgTitleMl" type="text" placeholder="@phone_lab_00-ൽ നിന്നുള്ള പോസ്റ്റുകൾ" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label for="galCfgColumns" class="ui-label">Grid Columns (Desktop)</label>
+              <select id="galCfgColumns" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl">
+                <option value="2">2 Columns (Large)</option>
+                <option value="3" selected>3 Columns (Balanced)</option>
+                <option value="4">4 Columns (Compact)</option>
+              </select>
+            </div>
+            <div>
+              <label for="galCfgProfileUrl" class="ui-label">Instagram Profile URL</label>
+              <input id="galCfgProfileUrl" type="url" placeholder="https://www.instagram.com/phone_lab_00/" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+        </div>
+
+        <div class="saas-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="section-title">Posts, Photos &amp; Videos</h3>
+              <p class="section-subtitle">Paste any Instagram post/reel link (<code>/p/...</code> or <code>/reel/...</code>), YouTube/Shorts link, direct <code>.mp4</code> video, or image URL (Google Drive supported).</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="addStarterIgBtn" class="btn-outline-ui">Load @phone_lab_00 Starter</button>
+              <button type="button" id="openAddGalBtn" class="btn-primary-ui">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Post / Media
+              </button>
+            </div>
+          </div>
+          <div id="adminGalGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          <div id="adminGalEmpty" class="hidden py-10 text-center text-xs text-slate-500">Showing your starter Instagram post (<code>DcpaiXTBsZ8</code>) on the website. Click <strong>Load @phone_lab_00 Starter</strong> or <strong>Add Post / Media</strong> to manage your gallery.</div>
+        </div>
+      </section>
+
       <!-- TAB: ADMIN LOG -->
       <section id="tab-logs" class="tab-panel space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1721,6 +1794,62 @@
         <div class="pt-1 flex justify-end gap-2">
           <button type="button" data-close-modal="faqModal" class="btn-outline-ui">Cancel</button>
           <button type="submit" class="btn-primary-ui">Save FAQ Live</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Gallery / Instagram Item -->
+  <div id="galModal" role="dialog" aria-modal="true" aria-labelledby="galModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0">
+        <h3 id="galModalTitle" class="font-extrabold text-base text-slate-900">Add Instagram Post / Media</h3>
+        <button type="button" data-close-modal="galModal" aria-label="Close" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="galForm" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="galEditId" />
+        <div>
+          <label for="galUrl" class="ui-label">Instagram Post / Reel, Image, or Video URL *</label>
+          <input id="galUrl" type="url" required placeholder="https://www.instagram.com/p/DcpaiXTBsZ8/ or image/video URL" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl" />
+          <p id="galDetectHint" class="text-[11px] text-slate-500 mt-1">Auto-detects Instagram embeds, YouTube/Shorts, MP4 videos, and images (including Google Drive links).</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label for="galType" class="ui-label">Media Type</label>
+            <select id="galType" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <option value="auto">Auto Detect</option>
+              <option value="instagram">Instagram Post/Reel</option>
+              <option value="image">Image Photo</option>
+              <option value="video">Video / YouTube</option>
+            </select>
+          </div>
+          <div>
+            <label for="galPinned" class="ui-label">Featured / Pin</label>
+            <select id="galPinned" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <option value="0">Normal Order</option>
+              <option value="1">Pin to Top</option>
+            </select>
+          </div>
+          <div>
+            <label for="galVisible" class="ui-label">Visibility</label>
+            <select id="galVisible" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <option value="1">Visible</option>
+              <option value="0">Hidden</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="galTitle" class="ui-label">Title (Optional)</label>
+          <input id="galTitle" type="text" placeholder="e.g. Live iPhone 13 Display Replacement" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+        </div>
+        <div>
+          <label for="galCaption" class="ui-label">Caption / Short Note (Optional)</label>
+          <textarea id="galCaption" rows="2" placeholder="Done live in front of the customer at Pallana branch!" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+        </div>
+        <img id="galImgPreview" alt="Preview" referrerpolicy="no-referrer" class="hidden w-full h-36 object-cover rounded-xl border border-slate-200 bg-slate-50" />
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" data-close-modal="galModal" class="btn-outline-ui">Cancel</button>
+          <button type="submit" class="btn-primary-ui">Save to Gallery Live</button>
         </div>
       </form>
     </div>
@@ -2547,6 +2676,7 @@
         renderStaffList();
         renderReviewsAdmin();
         renderFaqsAdmin();
+        renderGalleryAdmin();
         renderLogs();
         renderSecurityStatus();
         document.getElementById('lastUpdatedBadge').textContent = 'Synced ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -2610,11 +2740,11 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.gotoTab)));
       document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
-      ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal', 'branchModal', 'reviewModal', 'faqModal'].forEach(id => {
+      ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal', 'branchModal', 'reviewModal', 'faqModal', 'galModal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal', 'branchModal', 'reviewModal', 'faqModal'].forEach(closeModal); }
+        if (e.key === 'Escape') { ['accModal', 'enqModal', 'twoFaModal', 'catModal', 'subModal', 'brandModal', 'rateModal', 'branchModal', 'reviewModal', 'faqModal', 'galModal'].forEach(closeModal); }
       });
 
       document.getElementById('openAddBranchBtn').addEventListener('click', () => openBranchEditor(''));
@@ -3018,6 +3148,8 @@
           if (curJson.reviewsConfig) preset.reviewsConfig = curJson.reviewsConfig;
           if (curJson.reviewsList) preset.reviewsList = curJson.reviewsList;
           if (curJson.faqItems) preset.faqItems = curJson.faqItems;
+          if (curJson.galleryConfig) preset.galleryConfig = curJson.galleryConfig;
+          if (curJson.galleryItems) preset.galleryItems = curJson.galleryItems;
           document.getElementById('setCustomThemeJson').value = JSON.stringify(preset, null, 2);
           syncThemeControlsFromObj(preset);
         }
@@ -3065,6 +3197,8 @@
         if (!parsedThemeJson.reviewsConfig && curJson.reviewsConfig) parsedThemeJson.reviewsConfig = curJson.reviewsConfig;
         if (!parsedThemeJson.reviewsList && curJson.reviewsList) parsedThemeJson.reviewsList = curJson.reviewsList;
         if (!parsedThemeJson.faqItems && curJson.faqItems) parsedThemeJson.faqItems = curJson.faqItems;
+        if (!parsedThemeJson.galleryConfig && curJson.galleryConfig) parsedThemeJson.galleryConfig = curJson.galleryConfig;
+        if (!parsedThemeJson.galleryItems && curJson.galleryItems) parsedThemeJson.galleryItems = curJson.galleryItems;
         const next = Object.assign({}, cache.settings, {
           activeTheme: themeId,
           animationMode: document.getElementById('setAnimMode').value || 'subtle',
@@ -3405,6 +3539,8 @@
         if (!parsedThemeJson.reviewsConfig && curJson.reviewsConfig) parsedThemeJson.reviewsConfig = curJson.reviewsConfig;
         if (!parsedThemeJson.reviewsList && curJson.reviewsList) parsedThemeJson.reviewsList = curJson.reviewsList;
         if (!parsedThemeJson.faqItems && curJson.faqItems) parsedThemeJson.faqItems = curJson.faqItems;
+        if (!parsedThemeJson.galleryConfig && curJson.galleryConfig) parsedThemeJson.galleryConfig = curJson.galleryConfig;
+        if (!parsedThemeJson.galleryItems && curJson.galleryItems) parsedThemeJson.galleryItems = curJson.galleryItems;
         const next = Object.assign({}, cur, {
           callNumber: S.sanitizeDigits(document.getElementById('setCallNumber').value) || cur.callNumber,
           whatsappNumber: S.sanitizeDigits(document.getElementById('setWaNumber').value) || cur.whatsappNumber,
@@ -3687,6 +3823,167 @@
         try {
           closeModal('faqModal');
           await saveCustomJsonPatch({ faqItems: nextFaqs }, editId ? 'FAQ updated live' : 'FAQ added live');
+        } catch (err) { showToast(err.message, true); }
+      });
+
+      // ---- Instagram & Media Gallery Manager (stored in site_settings.custom_theme_json) ----
+      const STARTER_IG_ITEMS = [
+        { id: 'ig-default-1', type: 'instagram', url: 'https://www.instagram.com/p/DcpaiXTBsZ8/', title: 'Phone Lab — Latest Update', caption: 'Watch live repairs & updates on @phone_lab_00', isPinned: true, isVisible: true }
+      ];
+
+      function getGalBundle() {
+        const j = (cache.settings && cache.settings.customThemeJson && typeof cache.settings.customThemeJson === 'object') ? cache.settings.customThemeJson : {};
+        return {
+          cfg: (j.galleryConfig && typeof j.galleryConfig === 'object') ? j.galleryConfig : {},
+          items: Array.isArray(j.galleryItems) ? j.galleryItems : []
+        };
+      }
+
+      function renderGalleryAdmin() {
+        const { cfg, items } = getGalBundle();
+        const badge = document.getElementById('tabGalCount');
+        if (badge) badge.textContent = items.length || 1;
+        const enEl = document.getElementById('galCfgEnabled');
+        if (!enEl) return;
+        enEl.checked = cfg.enabled !== false;
+        document.getElementById('galCfgCaptions').checked = cfg.showCaptions !== false;
+        document.getElementById('galCfgFilters').checked = cfg.showFilters !== false;
+        document.getElementById('galCfgTitleEn').value = cfg.titleEn || '';
+        document.getElementById('galCfgTitleMl').value = cfg.titleMl || '';
+        document.getElementById('galCfgColumns').value = String(cfg.columns || 3);
+        document.getElementById('galCfgProfileUrl').value = cfg.profileUrl || (cache.settings.instagramUrl || 'https://www.instagram.com/phone_lab_00/');
+
+        const grid = document.getElementById('adminGalGrid');
+        const empty = document.getElementById('adminGalEmpty');
+        if (!items.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        grid.innerHTML = items.map(it => {
+          const p = S.parseMediaUrl(it.url, it.type || 'auto');
+          const thumb = p.kind === 'image'
+            ? `<img src="${esc(p.src)}" alt="${esc(it.title || 'Photo')}" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-full h-36 object-cover bg-slate-100 border-b border-slate-100" />`
+            : `<div class="h-24 flex items-center justify-center gap-2 border-b border-slate-100 ${p.kind === 'instagram' ? 'bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 text-pink-700' : 'bg-slate-900 text-white'} font-bold text-xs">
+                 <i data-lucide="${p.kind === 'instagram' ? 'instagram' : 'play-circle'}" class="w-5 h-5"></i>
+                 <span>${p.kind === 'instagram' ? 'Instagram Embed' : (p.kind === 'youtube' ? 'YouTube Video' : 'Direct Video')}</span>
+               </div>`;
+          return `
+            <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col justify-between text-xs ${it.isVisible === false ? 'opacity-55' : ''}">
+              ${thumb}
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${esc(p.kind)}</span>
+                      ${it.isPinned ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Pinned</span>' : ''}
+                    </div>
+                    <button type="button" data-gal-toggle="${esc(it.id)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${it.isVisible === false ? 'bg-slate-100 text-slate-500 border-slate-200' : 'bg-green-50 text-green-700 border-green-200'}">${it.isVisible === false ? 'Hidden' : 'Visible'}</button>
+                  </div>
+                  <div class="font-bold text-sm text-slate-900 truncate">${esc(it.title || it.url)}</div>
+                  ${it.caption ? `<p class="text-[11px] text-slate-600 line-clamp-2">${esc(it.caption)}</p>` : ''}
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                  <button type="button" data-gal-del="${esc(it.id)}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" aria-label="Delete item"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  <div class="flex gap-1.5">
+                    <a href="${esc(p.origUrl || it.url)}" target="_blank" rel="noopener noreferrer" class="btn-outline-ui !py-1 !px-2.5" title="Open link">↗</a>
+                    <button type="button" data-gal-edit="${esc(it.id)}" class="btn-outline-ui !py-1 !px-3"><i data-lucide="pencil" class="w-3 h-3"></i> Edit</button>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-gal-toggle]').forEach(btn => btn.addEventListener('click', async () => {
+          const next = getGalBundle().items.map(it => it.id === btn.dataset.galToggle ? Object.assign({}, it, { isVisible: it.isVisible === false }) : it);
+          try { await saveCustomJsonPatch({ galleryItems: next }, 'Gallery visibility updated'); } catch (err) { showToast(err.message, true); }
+        }));
+        grid.querySelectorAll('[data-gal-edit]').forEach(btn => btn.addEventListener('click', () => openGalEditor(btn.dataset.galEdit)));
+        grid.querySelectorAll('[data-gal-del]').forEach(btn => btn.addEventListener('click', async () => {
+          if (!window.confirm('Remove this post/media from your gallery?')) return;
+          const next = getGalBundle().items.filter(it => it.id !== btn.dataset.galDel);
+          try { await saveCustomJsonPatch({ galleryItems: next }, 'Gallery item removed'); } catch (err) { showToast(err.message, true); }
+        }));
+      }
+
+      function updateGalPreviewHint() {
+        const url = document.getElementById('galUrl').value.trim();
+        const type = document.getElementById('galType').value;
+        const hint = document.getElementById('galDetectHint');
+        const imgPrev = document.getElementById('galImgPreview');
+        if (!url) {
+          hint.textContent = 'Auto-detects Instagram embeds, YouTube/Shorts, MP4 videos, and images (including Google Drive links).';
+          imgPrev.classList.add('hidden');
+          return;
+        }
+        const p = S.parseMediaUrl(url, type);
+        if (p.kind === 'instagram') { hint.textContent = 'Detected: Official Instagram Post/Reel Embed ✓'; imgPrev.classList.add('hidden'); }
+        else if (p.kind === 'youtube') { hint.textContent = 'Detected: YouTube / Shorts Video Embed ✓'; imgPrev.classList.add('hidden'); }
+        else if (p.kind === 'video') { hint.textContent = 'Detected: Direct HTML5 Video (.mp4/.webm) ✓'; imgPrev.classList.add('hidden'); }
+        else if (p.kind === 'image') { hint.textContent = 'Detected: Image Photo (Google Drive links auto-converted) ✓'; imgPrev.src = p.src; imgPrev.classList.remove('hidden'); }
+        else { hint.textContent = 'Enter a valid https:// URL.'; imgPrev.classList.add('hidden'); }
+      }
+
+      function openGalEditor(editId) {
+        const it = editId ? getGalBundle().items.find(x => x.id === editId) : null;
+        document.getElementById('galEditId').value = it ? it.id : '';
+        document.getElementById('galModalTitle').textContent = it ? 'Edit Gallery Item' : 'Add Instagram Post / Media';
+        document.getElementById('galUrl').value = it ? (it.url || '') : '';
+        document.getElementById('galType').value = it ? (it.type || 'auto') : 'auto';
+        document.getElementById('galPinned').value = it && it.isPinned ? '1' : '0';
+        document.getElementById('galVisible').value = (!it || it.isVisible !== false) ? '1' : '0';
+        document.getElementById('galTitle').value = it ? (it.title || '') : '';
+        document.getElementById('galCaption').value = it ? (it.caption || '') : '';
+        updateGalPreviewHint();
+        openModal('galModal');
+        document.getElementById('galUrl').focus();
+      }
+
+      document.getElementById('galUrl').addEventListener('input', updateGalPreviewHint);
+      document.getElementById('galType').addEventListener('change', updateGalPreviewHint);
+      document.getElementById('openAddGalBtn').addEventListener('click', () => openGalEditor(''));
+      document.getElementById('addStarterIgBtn').addEventListener('click', async () => {
+        try {
+          const cur = getGalBundle().items;
+          const exists = cur.some(x => x.url && x.url.includes('DcpaiXTBsZ8'));
+          const next = exists ? cur : [...STARTER_IG_ITEMS, ...cur];
+          await saveCustomJsonPatch({ galleryItems: next }, 'Added @phone_lab_00 starter post');
+        } catch (err) { showToast(err.message, true); }
+      });
+      document.getElementById('saveGalCfgBtn').addEventListener('click', async () => {
+        const cfg = {
+          enabled: document.getElementById('galCfgEnabled').checked,
+          showCaptions: document.getElementById('galCfgCaptions').checked,
+          showFilters: document.getElementById('galCfgFilters').checked,
+          titleEn: document.getElementById('galCfgTitleEn').value.trim(),
+          titleMl: document.getElementById('galCfgTitleMl').value.trim(),
+          columns: Number(document.getElementById('galCfgColumns').value) || 3,
+          profileUrl: document.getElementById('galCfgProfileUrl').value.trim()
+        };
+        try { await saveCustomJsonPatch({ galleryConfig: cfg }, 'Gallery settings saved live'); } catch (err) { showToast(err.message, true); }
+      });
+      document.getElementById('galForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const url = document.getElementById('galUrl').value.trim();
+        const type = document.getElementById('galType').value || 'auto';
+        const parsed = S.parseMediaUrl(url, type);
+        if (parsed.kind === 'invalid') return showToast('Enter a valid https:// URL', true);
+        const editId = document.getElementById('galEditId').value.trim();
+        const entry = {
+          id: editId || S.makeId('gal'),
+          url,
+          type,
+          isPinned: document.getElementById('galPinned').value === '1',
+          isVisible: document.getElementById('galVisible').value === '1',
+          title: document.getElementById('galTitle').value.trim(),
+          caption: document.getElementById('galCaption').value.trim()
+        };
+        const cur = getGalBundle().items;
+        const next = editId ? cur.map(x => x.id === editId ? entry : x) : [entry, ...cur];
+        try {
+          closeModal('galModal');
+          await saveCustomJsonPatch({ galleryItems: next }, editId ? 'Gallery item updated live' : 'Post added to gallery live');
         } catch (err) { showToast(err.message, true); }
       });
 

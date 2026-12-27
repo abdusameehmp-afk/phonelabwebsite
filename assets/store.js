@@ -247,6 +247,39 @@
     if (/^https?:\/\//i.test(clean) || clean.startsWith('assets/')) return clean;
     return '';
   }
+  function parseMediaUrl(url, preferredType) {
+    const clean = String(url || '').trim();
+    if (!clean) return { kind: 'invalid', src: '', embedUrl: '', origUrl: '' };
+    const safeOrig = safeHttpUrl(clean) || (clean.startsWith('assets/') ? clean : '');
+    if (!safeOrig) return { kind: 'invalid', src: '', embedUrl: '', origUrl: '' };
+
+    const igMatch = clean.match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[a-zA-Z0-9._-]+\/)?(p|reel|tv)\/([a-zA-Z0-9_-]+)/i);
+    if (igMatch && (preferredType === 'auto' || !preferredType || preferredType === 'instagram')) {
+      return {
+        kind: 'instagram',
+        src: '',
+        embedUrl: 'https://www.instagram.com/' + igMatch[1].toLowerCase() + '/' + igMatch[2] + '/embed/captioned/',
+        origUrl: 'https://www.instagram.com/' + igMatch[1].toLowerCase() + '/' + igMatch[2] + '/'
+      };
+    }
+    const ytMatch = clean.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,15})/i);
+    if (ytMatch && (preferredType === 'auto' || !preferredType || preferredType === 'video' || preferredType === 'youtube')) {
+      return {
+        kind: 'youtube',
+        src: '',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/' + ytMatch[1],
+        origUrl: safeOrig
+      };
+    }
+    if (preferredType === 'video' || /\.(mp4|webm|ogg|mov)(?:[?#]|$)/i.test(clean)) {
+      return { kind: 'video', src: safeOrig, embedUrl: '', origUrl: safeOrig };
+    }
+    const imgSrc = safeImgUrl(clean);
+    if (imgSrc) {
+      return { kind: 'image', src: imgSrc, embedUrl: '', origUrl: safeOrig };
+    }
+    return { kind: 'invalid', src: '', embedUrl: '', origUrl: '' };
+  }
   function escapeHtml(str) {
     return String(str === null || str === undefined ? '' : str).replace(/[&<>"']/g, function (m) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
@@ -965,7 +998,7 @@
 
   global.PhoneLabStore = {
     KEYS, DEFAULT_SETTINGS, DEFAULT_CATEGORIES, ACC_CATEGORIES, DEFAULT_ACCESSORIES, DEFAULT_BRANDS, BRAND_COLORS, EVENT_THEMES, THEME_PRESETS, DEFAULT_WA_TEMPLATES, REPAIR_ISSUE_OPTIONS,
-    sanitizeDigits, slugify, makeId, escapeHtml, safeHttpUrl, safeImgUrl, fmtMoney, renderTemplate,
+    sanitizeDigits, slugify, makeId, escapeHtml, safeHttpUrl, safeImgUrl, parseMediaUrl, fmtMoney, renderTemplate,
     getSettings, saveSettings, getCategories, getSubcategories, getBrands, getAccessories, saveAccessories, getEnquiries, getAdminLog, getRepairRates,
     syncPublicData, recordEnquiry, submitWebsiteBookingCloud, trackRepairByRefCloud, fetchAdminBundle, logAdminActionCloud,
     saveCategoryCloud, deleteCategoryCloud,
