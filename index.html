@@ -1964,17 +1964,22 @@
         }
         return `
           <article class="gallery-card bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
-            <div class="relative">${mediaHtml}
+            <div class="relative overflow-hidden">${mediaHtml}
+              ${p.kind !== 'instagram' ? `
               <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 pointer-events-none">
                 ${item.isPinned ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white shadow">Pinned</span>` : ''}
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/75 text-white backdrop-blur">${escapeHtml(badgeLabel)}</span>
-              </div>
+              </div>` : ''}
             </div>
-            ${showCaptions && (item.title || item.caption) ? `
+            ${showCaptions && (item.title || item.caption || p.kind === 'instagram') ? `
               <div class="p-4 flex items-start justify-between gap-2 border-t border-slate-100">
                 <div class="min-w-0">
-                  ${item.title ? `<div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.title)}</div>` : ''}
-                  ${item.caption ? `<p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(item.caption)}</p>` : ''}
+                  <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                    ${p.kind === 'instagram' ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200">${escapeHtml(badgeLabel)}</span>` : ''}
+                    ${p.kind === 'instagram' && item.isPinned ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Pinned</span>` : ''}
+                    ${item.title ? `<span class="font-bold text-sm text-slate-900 truncate">${escapeHtml(item.title)}</span>` : ''}
+                  </div>
+                  ${item.caption ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.caption)}</p>` : ''}
                 </div>
                 <a href="${escapeHtml(p.origUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open original post" class="text-[11px] font-bold text-brand-700 hover:underline shrink-0 whitespace-nowrap">${ml ? 'തുറക്കുക ↗' : 'Open ↗'}</a>
               </div>` : ''}
