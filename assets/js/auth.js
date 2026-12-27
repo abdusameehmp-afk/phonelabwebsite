@@ -1,6 +1,6 @@
 /* Phone Lab — Supabase Admin Auth + Google Authenticator (TOTP MFA) Helper
  * Server-enforced Email + Password + MFA (AAL2) via Supabase Auth.
- * Requires assets/supabase-config.js and @supabase/supabase-js v2 loaded before this script.
+ * Requires assets/js/supabase-config.js and @supabase/supabase-js v2 loaded before this script.
  */
 (function (global) {
   'use strict';
